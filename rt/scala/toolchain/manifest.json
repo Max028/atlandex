@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "toolchain": {
+    "source": "https://github.com/univalence-xyz/scala3-on-wasm",
+    "ref": "8fdbb99d312de6935bb7482624245caafac27b66",
+    "scalaVersion": "3.8.3",
+    "scalaJSVersion": "1.20.2",
+    "buildJdk": "21.0.12.1",
+    "hostVersion": "0.3.4",
+    "builtAt": "2026-09-11T11:47:06.903Z"
+  },
+  "compilerModule": "./compiler/main.js",
+  "runtimeIR": "./runtime/runtime-sjsir.zip",
+  "compilerIR": "./compiler/compiler-sjsir.zip",
+  "host": "./host/index.js",
+  "hostWorker": "./host/worker.js",
+  "classpath": [
+    {
+      "path": "/lib/rt.jar",
+      "url": "./classpath/rt.zip"
+    },
+    {
+      "path": "/lib/scala-lib.jar",
+      "url": "./classpath/scala-lib.zip"
+    },
+    {
+      "path": "/lib/scalajs-lib.jar",
+      "url": "./classpath/scalajs-lib.zip"
+    }
+  ],
+  "compressed": {
+    "./runtime/runtime-sjsir.zip": {
+      "url": "./runtime/runtime-sjsir.zip.gz",
+      "encoding": "gzip"
+    }
+  }
+}

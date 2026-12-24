@@ -1,0 +1,42 @@
+{
+  "source": "https://github.com/tothambrus11/scala-toolchain-wasm/releases/download/v0.3.4/scala-toolchain-wasm-0.3.4.tar.gz",
+  "release": "v0.3.4",
+  "tarballSha256": "b09b7c3ce748f604a1e7487e30f6f6034d51f6705b3fbdad75f38b17f58857f1",
+  "note": "classpath jars are served as .zip for CDN compatibility; host/module-loader.js is patched to use data: URLs; host/toolchain.js loads the compiler alongside the classpath; the runtime IR is repacked as a STORE zip inside a gzip",
+  "toolchain": {
+    "source": "https://github.com/univalence-xyz/scala3-on-wasm",
+    "ref": "8fdbb99d312de6935bb7482624245caafac27b66",
+    "scalaVersion": "3.8.3",
+    "scalaJSVersion": "1.20.2",
+    "buildJdk": "21.0.12.1",
+    "hostVersion": "0.3.4",
+    "builtAt": "2026-09-11T11:47:06.903Z"
+  },
+  "schema": 1,
+  "assets": {
+    "classpath/rt.zip": "007b0e4be124f2a50c2f8378a24afa7f0b883da2d0de094ca3eadc21e22c86ec",
+    "classpath/scala-lib.zip": "91e86f0800e4e237c1df2ae27479460ba280a50179f1789606693c1406468bec",
+    "classpath/scalajs-lib.zip": "784d4e6ddf8d4c39b4a2ae1402f2eb97f9da96f4996e7edc3e6cb9d050e04531",
+    "compiler/compiler-sjsir.zip": "3d5d760db8bb6618a75b16bb445f3638e826c8286402fa85bbd86ccec85973d0",
+    "compiler/main.js": "7029072eb7620c0390dd66aecb0f2e0127d7f374ee90727b2215f793ad207b8a",
+    "compiler/main.wasm": "9c80822c96c8393416c04e7a1269635fdf6a83b7cf64f72b17c4762a3f539f2a",
+    "compiler/__loader.js": "6462fcf9c2cf0c1f481b900fc4570f865dc24e64a3450ba50630b1e2def28fbe",
+    "host/client.js": "4343ac1ac8369b86c99c0815e2817c15c7786736be03625c3cb07b3d719514da",
+    "host/compressed-assets.js": "2fd18c19e8ad35f66668fc45ec221aca6ac2695a4cf4d7ebc651ec7a050c7524",
+    "host/diagnostics.js": "157822a14874b6d13bf128a010f53289fea89ab3a909f874dca20012df15c236",
+    "host/index.js": "1550fd3b7b1a2b8fa944855690bda03e3c29672ad4ecb3798a6a6b5817abe5d3",
+    "host/jszip-compat.js": "685a47ac0855b1121387496febc6f857f1eeda1c36228c19d75adc68771a5dd4",
+    "host/macros.js": "8a5eccdf077666bf6bff4629b66ab46bec4647ca404f4ac7852841e0e2ab0d25",
+    "host/memory-fs.js": "0148024cbf19cd07b6d852acbb58541d1796eeda6b173bceb7a5a3adb47e8667",
+    "host/module-loader.js": "cc55f29ed69845b03c4be83fbe7307b72fe05dcca27097d0028ceaabd922ec59",
+    "host/net.js": "7fb41bee11afb20506a7520a8b00be9e989fb16ae8b147da02854540a933c7ec",
+    "host/toolchain.js": "12cfbc3644e0786b26bf7b8a4b34b11acf73dcdbf329e7bad99ce047b76c80ba",
+    "host/worker.js": "8c751fed470275f738bfee46142c8cf5dc6820539da0c554c0ec6e8438806189",
+    "host/zip.js": "0a8f1ff8d8848c2ee724d08809d2f97c6e55bfa841bd0796c1c53ece618512bd",
+    "manifest.json": "ca5d9635fd71500e3deb50903e4e95af1f0a3a902610b09f0bd58d3921636c29",
+    "runtime/runtime-sjsir.zip.gz": "bb6efb0b4e07c948007daf062350ac5ca5db84daf905aed7008c41645d19b2fb",
+    "vendor/jszip-compat.js": "685a47ac0855b1121387496febc6f857f1eeda1c36228c19d75adc68771a5dd4",
+    "vendor/jszip-wrapper.js": "0592d3b89bfecaa31029249a65a0b7f897832dd88eebc8029c0d0c0b5973ebbb",
+    "vendor/zip.js": "0a8f1ff8d8848c2ee724d08809d2f97c6e55bfa841bd0796c1c53ece618512bd"
+  }
+}
