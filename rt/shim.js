@@ -25,6 +25,15 @@
   const f = self.fetch.bind(self);
   // A rewritten response still reports the URL that was asked for: some loaders check it.
   const keep = (asked, r) => { if (r.url !== asked) Object.defineProperty(r, "url", { value: asked }); return r; };
+  // GitHub Pages compresses files on the way: the browser has already undone it, but the header stays,
+  // and a loader that reads it would skip unpacking a file that is itself stored gzipped (Scala's).
+  const plain = r => {
+    if (!r.headers.has("content-encoding") || !r.body) return r;
+    const h = new Headers(r.headers); h.delete("content-encoding"); h.delete("content-length");
+    const p = new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+    Object.defineProperty(p, "url", { value: r.url, configurable: true });
+    return p;
+  };
   // Files over the host's size limit are stored in numbered parts (name.0.wasm, name.1.wasm…).
   const SPLIT = { "swift/toolchain/swift-frontend.wasm.gz.wasm": 2 };
   const parts = to => {
@@ -49,18 +58,19 @@
     if (to === asked) return f(input, init);
     const joined = parts(to);
     if (joined) return joined.then(r => keep(asked, r));
-    return f(typeof input === "string" || input instanceof URL ? to : new Request(to, input), init).then(r => keep(asked, r));
+    return f(typeof input === "string" || input instanceof URL ? to : new Request(to, input), init).then(r => keep(asked, plain(r)));
   };
   if (self.XMLHttpRequest) {
     const open = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function (m, u, ...rest) { return open.call(this, m, fix(String(u)), ...rest); };
   }
   // Toolchains sometimes import a script from a data: URL, which the page's policy does not allow:
-  // evaluate those directly instead.
+  // evaluate those directly instead. An empty one is Pyodide probing for a classic worker, which it
+  // refuses to run in although it works: fail the probe on every host, as the artifact policy does.
   if (self.importScripts) {
     const imp = self.importScripts.bind(self);
     const decode = u => { const [head, data] = u.slice(5).split(/,(.*)/s); return head.includes(";base64") ? new TextDecoder().decode(Uint8Array.from(atob(data), c => c.charCodeAt(0))) : decodeURIComponent(data); };
-    self.importScripts = (...urls) => { for (const u of urls) { const s = String(u); if (s.startsWith("data:") && decode(s).trim()) (0, eval)(decode(s)); else imp(fix(s)); } };
+    self.importScripts = (...urls) => { for (const u of urls) { const s = String(u); if (!s.startsWith("data:")) imp(fix(s)); else if (decode(s).trim()) (0, eval)(decode(s)); else throw new Error("data: import"); } };
   }
   // Workers a toolchain starts get the same rewriting, by booting through a small blob script.
   const W = self.Worker;
