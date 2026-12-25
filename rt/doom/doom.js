@@ -1,5 +1,5 @@
 // Doom in the page: runs doom.wasm (GPL 2, compiled from src/ with the page's own clang) on the free
-// Freedoom levels. Provides the few WASI calls the C library needs, over files kept in memory.
+// Freedoom levels, with their music played by an emulated AdLib card. Provides the few WASI calls the C library needs, over files kept in memory.
 (() => {
   const BASE = document.currentScript.src;
   const KEYS = { ArrowRight: 0xae, ArrowLeft: 0xac, ArrowUp: 0xad, ArrowDown: 0xaf, Escape: 27, Enter: 13, NumpadEnter: 13, Tab: 9, Backspace: 0x7f, Space: 0xa2,
@@ -64,12 +64,25 @@
   }
 
   function audio() {
-    let ctx = null; const bufs = new Map(), ch = new Map();
+    const N = 2048; let ctx = null, out = null, next = 0; const bufs = new Map(), ch = new Map();
     try { ctx = new AudioContext(); } catch { /* no sound: the game goes on */ }
     const set = (c, vol, sep) => { c.gain.gain.value = vol / 127 * 0.6; c.pan.pan.value = Math.max(-1, Math.min(1, (sep - 128) / 128)); };
     const stop = n => { const c = ch.get(n); if (c) { ch.delete(n); c.src.onended = null; c.src.stop(); } };
     return {
-      ctx, stop, playing: n => ch.has(n) ? 1 : 0, params: (n, vol, sep) => { const c = ch.get(n); if (c) set(c, vol, sep); },
+      ctx, stop, musicOn: true,
+      // Keeps about a quarter of a second of music queued. render(n) returns n stereo 16-bit samples.
+      pump(render) {
+        if (!ctx || ctx.state !== "running" || !this.musicOn) return;
+        if (!out) { out = ctx.createGain(); out.gain.value = 2; out.connect(ctx.destination); }
+        if (next < ctx.currentTime) next = ctx.currentTime + 0.05;
+        while (next < ctx.currentTime + 0.25) {
+          const s = render(N), b = ctx.createBuffer(2, N, ctx.sampleRate), src = ctx.createBufferSource();
+          for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < N; i++) d[i] = s[2 * i + c] / 32768; }
+          src.buffer = b; src.connect(out); src.start(next); next += N / ctx.sampleRate;
+        }
+      },
+      setMusic(on) { this.musicOn = on; if (!on && out) { out.disconnect(); out = null; next = 0; } },
+      playing: n => ch.has(n) ? 1 : 0, params: (n, vol, sep) => { const c = ch.get(n); if (c) set(c, vol, sep); },
       start(id, bytes, rate, n, vol, sep) {
         if (!ctx) return;
         stop(n);
@@ -86,12 +99,12 @@
   // Starts the game on a <canvas>. onEnd(errorText or "") is called once, when it closes for any reason.
   self.avviaDoom = async (canvas, { onProgress, onStart, onEnd }) => {
     const snd = audio();  // made at once: browsers allow sound only right after a click
-    let ended = false, raf = 0, last = "";
+    let ended = false, raf = 0, pumping = 0, last = "";
     const queue = [], held = new Set(), ac = new AbortController(), g = canvas.getContext("2d");
     const press = (k, down) => { if (!k || down === held.has(k)) return; down ? held.add(k) : held.delete(k); queue.push((down ? 256 : 0) | k); };
     const release = () => { for (const k of [...held]) press(k, false); };
-    const end = msg => { if (ended) return; ended = true; cancelAnimationFrame(raf); ac.abort(); if (snd.ctx) snd.ctx.close(); onEnd(msg); };
-    const game = { end: () => end(""), press, release };
+    const end = msg => { if (ended) return; ended = true; cancelAnimationFrame(raf); clearInterval(pumping); ac.abort(); if (snd.ctx) snd.ctx.close(); onEnd(msg); };
+    const game = { end: () => end(""), press, release, music: on => snd.setMusic(on) };
     (async () => {
       const got = [0, 0], tell = i => n => { got[i] = n; onProgress(got[0] + got[1]); };
       const [code, wad] = await Promise.all([load("doom.wasm", tell(0)), load("freedoom1.wad.gz.wasm", tell(1))]);
@@ -109,7 +122,7 @@
       if (ended) return;
       x = instance.exports;
       const guard = fn => { try { fn(); return true; } catch (e) { end(e instanceof Exit ? (/error|not found|failed/i.test(last) ? last.trim() : "") : String(e && e.message || e)); return false; } };
-      if (!guard(() => { x.__wasm_call_ctors(); x.start(); })) return;
+      if (!guard(() => { x.__wasm_call_ctors(); x.start(snd.ctx ? snd.ctx.sampleRate : 0); })) return;
       onStart();
       const on = (t, ev, fn) => t.addEventListener(ev, fn, { signal: ac.signal });
       on(canvas, "keydown", e => { const k = keyOf(e); if (!k || e.metaKey || (e.code === "Tab" && e.shiftKey)) return; e.preventDefault(); e.stopPropagation(); /* the page changes card with the arrows */ if (!e.repeat) press(k, true); });
@@ -118,8 +131,11 @@
       on(canvas, "pointerdown", e => { canvas.focus(); if (e.pointerType === "mouse" && e.button === 0) press(0xa3, true); });
       on(window, "pointerup", e => { if (e.pointerType === "mouse") press(0xa3, false); });
       // Doom runs at 35 tics a second: one call per tic, whatever the screen's refresh rate.
+      const render = n => new Int16Array(mem().buffer, x.music(n), n * 2);
       let tic = x.I_GetTime();
       const step = () => { raf = requestAnimationFrame(step); const t = x.I_GetTime(); if (t !== tic) { tic = t; guard(x.tick); } };
+      // On its own timer, so a slow screen does not break the music. A hidden page stops the game, so the music too.
+      pumping = setInterval(() => { if (!document.hidden) guard(() => snd.pump(render)); }, 50);
       raf = requestAnimationFrame(step); canvas.focus({ preventScroll: true });
     })().catch(e => end(String(e && e.message || e)));
     return game;

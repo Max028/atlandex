@@ -29,7 +29,7 @@ I motori sono opera dei rispettivi progetti e restano sotto le loro licenze.
 | Go | [Go](https://go.dev/) 1.12 | BSD |
 | C, C++ | [LLVM / clang](https://llvm.org/) | Apache 2.0 con eccezioni LLVM |
 | Objective-C | clang con [libobjc2](https://github.com/gnustep/libobjc2) | MIT |
-| C, il gioco Doom | [Doom](https://github.com/id-Software/DOOM) di id Software con [doomgeneric](https://github.com/ozkl/doomgeneric), sorgente modificato in [`rt/doom/src`](rt/doom/src); livelli di [Freedoom](https://freedoom.github.io/) | GPL 2; BSD |
+| C, il gioco Doom | [Doom](https://github.com/id-Software/DOOM) di id Software con [doomgeneric](https://github.com/ozkl/doomgeneric), musica AdLib da [Chocolate Doom](https://www.chocolate-doom.org/) e Nuked OPL3, sorgente modificato in [`rt/doom/src`](rt/doom/src); livelli e musiche di [Freedoom](https://freedoom.github.io/) | GPL 2; BSD |
 | C#, Visual Basic | [.NET e Roslyn](https://github.com/dotnet) | MIT |
 | Java | javac di [OpenJDK](https://openjdk.org/), [TeaVM](https://teavm.org/) | GPL 2 con Classpath Exception, Apache 2.0 |
 | Kotlin | [Kotlin](https://kotlinlang.org/) | Apache 2.0 |

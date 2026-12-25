@@ -131,7 +131,7 @@ static void InitSfxModule(boolean use_sfx_prefix)
 static void InitMusicModule(void)
 {
 #ifdef FEATURE_SOUND
-    // Atlandex: no music module
+    music_module = &music_opl_module;  // Atlandex: AdLib, from Chocolate Doom
 #endif /* FEATURE_SOUND */
 }
 

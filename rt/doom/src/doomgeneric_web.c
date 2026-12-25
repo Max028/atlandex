@@ -71,9 +71,10 @@ static void s_cache(sfxinfo_t *s, int n) { (void)s; (void)n; }
 static snddevice_t devices[] = { SNDDEVICE_SB };
 sound_module_t DG_sound_module = { devices, 1, s_init, s_none, s_lump, s_none, js_params, s_start, js_stop, s_playing, s_cache };
 
-__attribute__((export_name("start"))) void web_start(void)
+__attribute__((export_name("start"))) void web_start(int rate)  // 0 = no sound at all
 {
-    static char *argv[] = { "doom", "-iwad", "freedoom1.wad", "-mb", "16", "-nomusic", NULL };
-    doomgeneric_Create(6, argv);
+    static char *argv[] = { "doom", "-iwad", "freedoom1.wad", "-mb", "16", "-nosound", NULL };
+    if (rate) snd_samplerate = rate;
+    doomgeneric_Create(rate ? 5 : 6, argv);
 }
 __attribute__((export_name("tick"))) void web_tick(void) { doomgeneric_Tick(); }
