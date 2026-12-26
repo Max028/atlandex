@@ -4,7 +4,7 @@
 
 → **[Apri l'atlante](https://max028.github.io/atlandex/)**
 
-85 schede su linguaggi e formati, dai pionieri degli anni '40 a oggi. Ognuna racconta storia, uso, pregi e difetti, ha comandi ed esempi, e si veste nello stile del suo linguaggio. 42 schede eseguono codice vero nel browser, senza installare niente.
+86 schede su linguaggi e formati, dai pionieri degli anni '40 a oggi. Ognuna racconta storia, uso, pregi e difetti, ha comandi ed esempi, e si veste nello stile del suo linguaggio. 42 schede eseguono codice vero nel browser, senza installare niente.
 
 È un progetto amatoriale e dimostrativo, pensato per chi comincia e per gli appassionati. Non è affiliato a chi ha creato i linguaggi: nomi, loghi e marchi appartengono ai rispettivi proprietari.
 
