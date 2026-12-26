@@ -2,11 +2,44 @@
 
 **Atlante dei linguaggi di programmazione e non solo.**
 
-→ **[Apri l'atlante](https://max028.github.io/atlandex/)**
+[![Atlandex: Atlante regge il mondo, accanto ai nomi di alcuni linguaggi](anteprima.png)](https://max028.github.io/atlandex/)
+
+→ **[Apri l'atlante](https://max028.github.io/atlandex/)** · [Tutte le schede](https://max028.github.io/atlandex/#categorie) · [Da dove comincio?](https://max028.github.io/atlandex/#percorsi) · [Linea del tempo](https://max028.github.io/atlandex/#tempo)
 
 86 schede su linguaggi e formati, dai pionieri degli anni '40 a oggi. Ognuna racconta storia, uso, pregi e difetti, ha comandi ed esempi, e si veste nello stile del suo linguaggio. 42 schede eseguono codice vero nel browser, senza installare niente.
 
 È un progetto amatoriale e dimostrativo, pensato per chi comincia e per gli appassionati. Non è affiliato a chi ha creato i linguaggi: nomi, loghi e marchi appartengono ai rispettivi proprietari.
+
+## Ogni linguaggio ha il suo stile
+
+Colori, caratteri, forme e animazioni vengono dal logo, dai siti o dall'epoca del linguaggio. La scheda del BASIC sembra un Commodore 64, quella di Visual Basic è fatta di finestre di Windows 95, quella di HolyC copia TempleOS.
+
+![Nove schede, ognuna con uno stile diverso: BASIC, Visual Basic, HolyC, Bash, Sonic Pi, Scratch, LaTeX, GLSL e Python](schede.jpg)
+
+## Cosa c'è dentro
+
+- **[86 schede](https://max028.github.io/atlandex/#categorie)** divise per categoria: storia, a cosa serve, curiosità, pregi e difetti, strumenti, comandi ed esempi.
+- **Parentele**: da quali linguaggi deriva ognuno e che cosa ne ha preso.
+- **[Nove percorsi](https://max028.github.io/atlandex/#percorsi)** per scegliere da dove partire: da zero, come alle superiori, siti, videogiochi, app per il telefono…
+- **[Prima dei linguaggi](https://max028.github.io/atlandex/#prefazione)**: dal telaio Jacquard al Fortran, passando per i cavi dell'ENIAC.
+- **[Linea del tempo](https://max028.github.io/atlandex/#tempo)** con gli alberi di famiglia, **[confronto](https://max028.github.io/atlandex/#confronta)** tra linguaggi e **[classifiche](https://max028.github.io/atlandex/#classifiche)** di popolarità.
+- **Ricerca** in tutto l'atlante: si apre anche con il tasto `/`.
+
+## Programmi storici da provare
+
+Ognuno sta nella scheda del linguaggio con cui è stato scritto, con la sua storia.
+
+| Programma | Anno | Scheda |
+|---|---|---|
+| [Computer dell'Apollo 11](https://max028.github.io/atlandex/#asm/gioca) | 1969 | Assembly |
+| [Hamurabi](https://max028.github.io/atlandex/#basic/gioca) | 1973 | BASIC |
+| [Zork I](https://max028.github.io/atlandex/#lisp/gioca) | 1980 | Lisp |
+| [Doom](https://max028.github.io/atlandex/#c/gioca), con i livelli liberi di Freedoom | 1993 | C |
+| [Pico's School e Happy Wheels](https://max028.github.io/atlandex/#actionscript/gioca), sui siti degli autori | 1999, 2010 | ActionScript |
+| [TempleOS](https://max028.github.io/atlandex/#holyc/gioca), un sistema operativo intero | anni 2000 | HolyC |
+| [Minecraft](https://max028.github.io/atlandex/#java/gioca), la versione del 2009 | 2009 | Java |
+| [2048](https://max028.github.io/atlandex/#javascript/gioca) | 2014 | JavaScript |
+| [Celeste Classic](https://max028.github.io/atlandex/#lua/gioca) | 2015 | Lua |
 
 ## Come funziona
 
@@ -17,6 +50,16 @@ Per provarlo in locale serve un piccolo server web, per esempio:
 ```
 python -m http.server 8000
 ```
+
+| Cartella o file | Contenuto |
+|---|---|
+| `index.html` | tutto l'atlante: testi, stili e codice |
+| `rt/` | i motori dei linguaggi e i giochi |
+| `schede/` | una pagina semplice per ogni linguaggio, per i motori di ricerca e per chi naviga senza JavaScript |
+
+## Hai trovato un errore?
+
+In fondo a ogni scheda c'è «Segnala un errore in questa scheda». Oppure [apri una segnalazione qui](https://github.com/Max028/atlandex/issues/new/choose): correzioni storiche, link rotti e problemi grafici sono i benvenuti. Se correggi una data o un fatto, indica la fonte.
 
 ## Motori e progetti usati
 
@@ -55,6 +98,8 @@ I motori sono opera dei rispettivi progetti e restano sotto le loro licenze.
 | Clojure | [Scittle](https://github.com/babashka/scittle) | EPL 1.0 |
 | Lisp | [BiwaScheme](https://www.biwascheme.org/) | MIT |
 | YAML, Markdown | [js-yaml](https://github.com/nodeca/js-yaml), [marked](https://marked.js.org/) | MIT |
+
+Tre programmi restano su altri siti e si caricano solo quando li apri; quelli di ActionScript sono semplici link: Minecraft Classic su [classic.minecraft.net](https://classic.minecraft.net/) di Mojang, TempleOS su [TempleOS-Web](https://templeosweb.netlify.app/) con l'emulatore [HEMU](https://github.com/ParkerrDev/HEMU) di ParkerrDev, Celeste Classic sulla [pagina itch.io](https://maddymakesgamesinc.itch.io/celesteclassic) di Maddy Thorson e Noel Berry. TempleOS è di Terry A. Davis, in pubblico dominio.
 
 Classifiche di popolarità: [TIOBE Index](https://www.tiobe.com/tiobe-index/) e [Stack Overflow Developer Survey](https://survey.stackoverflow.co/2026/technology).
 

@@ -1,0 +1,23 @@
+name: Segnala un errore
+description: Un fatto sbagliato, un link rotto, un problema grafico o un motore che non parte
+title: "Scheda: "
+body:
+  - type: input
+    id: scheda
+    attributes:
+      label: Dove
+      placeholder: Python, linea del tempo, ricerca…
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: Che cosa non va
+      description: Se correggi una data o un fatto, indica la fonte.
+    validations:
+      required: true
+  - type: input
+    id: dispositivo
+    attributes:
+      label: Browser e dispositivo
+      description: Serve solo per i problemi grafici o di funzionamento.
