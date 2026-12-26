@@ -30,6 +30,10 @@ I motori sono opera dei rispettivi progetti e restano sotto le loro licenze.
 | C, C++ | [LLVM / clang](https://llvm.org/) | Apache 2.0 con eccezioni LLVM |
 | Objective-C | clang con [libobjc2](https://github.com/gnustep/libobjc2) | MIT |
 | C, il gioco Doom | [Doom](https://github.com/id-Software/DOOM) di id Software con [doomgeneric](https://github.com/ozkl/doomgeneric), musica AdLib da [Chocolate Doom](https://www.chocolate-doom.org/) e Nuked OPL3, sorgente modificato in [`rt/doom/src`](rt/doom/src); livelli e musiche di [Freedoom](https://freedoom.github.io/) | GPL 2; BSD |
+| Assembly, computer dell'Apollo 11 | programma [Luminary 099](https://github.com/chrislgarry/Apollo-11); simulatore yaAGC di Ronald Burkey con [webAGC](https://github.com/michaelfranzl/webAGC) di Michael Franzl, sorgente in [`rt/giochi/src`](rt/giochi/src) | pubblico dominio; GPL 2 o successiva |
+| Lisp, il gioco Zork I | [Zork I](https://github.com/historicalsource/zork1) con [JSZM](https://github.com/DLehenbauer/jszm) | MIT; pubblico dominio |
+| BASIC, il gioco Hamurabi | listato di David H. Ahl da [BASIC Computer Games](https://github.com/coding-horror/basic-computer-games), interprete di Atlandex | pubblico dominio |
+| JavaScript, il gioco 2048 | [2048](https://github.com/gabrielecirulli/2048) di Gabriele Cirulli | MIT |
 | C#, Visual Basic | [.NET e Roslyn](https://github.com/dotnet) | MIT |
 | Java | javac di [OpenJDK](https://openjdk.org/), [TeaVM](https://teavm.org/) | GPL 2 con Classpath Exception, Apache 2.0 |
 | Kotlin | [Kotlin](https://kotlinlang.org/) | Apache 2.0 |
