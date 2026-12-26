@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APL: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Una riga di simboli vale una pagina di codice. Kenneth Iverson lo inventa a Harvard come notazione matematica e lo descrive nel libro «A Programming…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/apl/">
+<meta property="og:title" content="APL: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Una riga di simboli vale una pagina di codice. Kenneth Iverson lo inventa a Harvard come notazione matematica e lo descrive nel libro «A Programming…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/apl/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#fbf8ef;color:#1c1c1c;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#24a148;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1c1c1c}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › APL</nav><main><h1>APL</h1><p class="t">Una riga di simboli vale una pagina di codice.</p>
+<dl><dt>Categoria</dt><dd>Le origini</dd><dt>Anno</dt><dd>1966</dd><dt>Creato da</dt><dd>Kenneth E. Iverson (Harvard, poi IBM)</dd><dt>Usato per</dt><dd>Finanza, calcolo su tabelle di numeri</dd></dl>
+<a class="b" href="../../#apl">Apri la scheda completa</a>
+<h2>Storia</h2><p>Kenneth Iverson lo inventa a Harvard come notazione matematica e lo descrive nel libro «A Programming Language» del 1962, da cui il nome. Nel 1966 IBM lo fa girare davvero, con una tastiera e una testina sferica da macchina da scrivere piene di simboli speciali. Ogni simbolo lavora su intere liste e tabelle di numeri, senza bisogno di cicli.</p><h2>A cosa serve</h2><p>Si usa ancora in alcune banche, assicurazioni e società di analisi, dove servono calcoli su grandi tabelle di numeri scritti in poche righe. È anche un gioco per appassionati: risolvere un problema in un solo rigo di simboli. Per chi comincia è difficile da leggere; le sue idee vivono in linguaggi come J, K e nella libreria NumPy di Python.</p>
+<h2>Pregi</h2><ul><li>Calcoli su intere tabelle in una riga</li><li>Notazione precisa, quasi matematica</li><li>Ha influenzato J, K e le librerie per l'analisi dei dati</li></ul><h2>Difetti</h2><ul><li>Servono simboli speciali e una tastiera apposta</li><li>Codice difficilissimo da leggere per chi non lo conosce</li><li>Comunità piccola, interpreti in gran parte commerciali</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">⍝ APL: ogni simbolo lavora su intere liste
+⍝ (sotto ogni riga, la risposta dell'interprete)
+
+⍳5                  ⍝ i numeri da 1 a 5
+1 2 3 4 5
+
+(⍳5)×(⍳5)           ⍝ i quadrati, senza cicli
+1 4 9 16 25
+
++/⍳10               ⍝ / mette + tra tutti: la somma
+55
+
+voti←7 9 6 8
+(+/voti)÷⍴voti      ⍝ la media: somma diviso lunghezza
+7.5
+
+3 4⍴⍳12             ⍝ una tabella 3 × 4
+ 1  2  3  4
+ 5  6  7  8
+ 9 10 11 12
+
+(voti≥7)/voti       ⍝ solo i voti da 7 in su
+7 9 8</pre>
+<h2>Curiosità</h2><p><b>Il gioco della vita in una riga.</b> La simulazione di Conway, che in altri linguaggi chiede decine di righe, in APL ne occupa una sola.</p><p><b>Da destra a sinistra.</b> Non ci sono precedenze tra le operazioni: 2×3+4 fa 14, perché prima si calcola 3+4.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../asm/">Assembly</a></li><li><a href="../fortran/">Fortran</a></li><li><a href="../lisp/">Lisp</a></li><li><a href="../algol/">ALGOL</a></li><li><a href="../cobol/">COBOL</a></li><li><a href="../basic/">BASIC</a></li><li><a href="../simula/">Simula</a></li><li><a href="../pascal/">Pascal</a></li><li><a href="../forth/">Forth</a></li><li><a href="../smalltalk/">Smalltalk</a></li><li><a href="../prolog/">Prolog</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=APL%20(linguaggio%20di%20programmazione)">APL su Wikipedia</a></p></main></div></body></html>

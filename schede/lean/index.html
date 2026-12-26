@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il computer controlla ogni passaggio della dimostrazione. Leonardo de Moura lo avvia nel 2013 a Microsoft Research; la versione 4, stabile dal 2023, è…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/lean/">
+<meta property="og:title" content="Lean: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il computer controlla ogni passaggio della dimostrazione. Leonardo de Moura lo avvia nel 2013 a Microsoft Research; la versione 4, stabile dal 2023, è…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/lean/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#ffffff;color:#111111;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#111111;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #111111}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Lean</nav><main><h1>Lean</h1><p class="t">Il computer controlla ogni passaggio della dimostrazione.</p>
+<dl><dt>Categoria</dt><dd>Linguaggi speciali</dd><dt>Anno</dt><dd>2013</dd><dt>Creato da</dt><dd>Leonardo de Moura (Microsoft Research, poi Lean FRO)</dd><dt>Usato per</dt><dd>Dimostrazioni matematiche verificate</dd></dl>
+<a class="b" href="../../#lean">Apri la scheda completa</a>
+<h2>Storia</h2><p>Leonardo de Moura lo avvia nel 2013 a Microsoft Research; la versione 4, stabile dal 2023, è insieme un linguaggio di programmazione e un dimostratore di teoremi. In Lean si scrive una dimostrazione passo per passo e il computer verifica che ogni passaggio sia corretto. Una grande comunità di matematici sta raccogliendo la matematica moderna nella libreria Mathlib, e con Lean sono stati verificati anche risultati della ricerca di oggi.</p><h2>A cosa serve</h2><p>Si usa per scrivere dimostrazioni matematiche che il computer controlla, nella ricerca e nell'insegnamento della matematica, e per verificare che un programma sia corretto. È anche un linguaggio di programmazione vero. Richiede di conoscere bene la matematica che si vuole dimostrare.</p>
+<h2>Pregi</h2><ul><li>Dimostrazioni controllate dal computer, senza errori nascosti</li><li>Mathlib: una biblioteca enorme di matematica</li><li>È anche un vero linguaggio di programmazione</li></ul><h2>Difetti</h2><ul><li>Molto difficile per chi inizia</li><li>Le dimostrazioni formali sono lunghe</li><li>Strumenti e librerie cambiano in fretta</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">-- Lean 4: definizioni, calcoli e teoremi che il computer verifica
+
+-- una funzione definita per ricorsione: 0 + 1 + 2 + … + n
+def somma : Nat → Nat
+  | 0     =&gt; 0
+  | n + 1 =&gt; (n + 1) + somma n
+
+#eval somma 10          -- 55
+
+-- un fatto semplice, verificato facendo il calcolo
+example : 2 + 2 = 4 := rfl
+
+-- un teorema per ogni n: la somma non è mai più piccola di n.
+-- Si dimostra per induzione: caso 0, poi da k a k + 1.
+theorem somma_ge (n : Nat) : n ≤ somma n := by
+  induction n with
+  | zero =&gt; simp [somma]
+  | succ k ih =&gt; simp only [somma]; omega
+
+-- Risultato: #eval stampa 55, e il teorema viene accettato
+-- solo perché ogni passaggio della dimostrazione è corretto.</pre>
+<h2>Curiosità</h2><p><b>Scusa.</b> La parola sorry lascia un buco in una dimostrazione: Lean la accetta, ma avvisa che manca un pezzo.</p><p><b>Un campione di matematica.</b> Nel 2023 Terence Tao, medaglia Fields, coordinò la verifica in Lean di un risultato appena trovato con tre colleghi: bastarono circa tre settimane.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../regex/">Regex</a></li><li><a href="../vhdl/">VHDL</a></li><li><a href="../glsl/">GLSL</a></li><li><a href="../ladder/">Ladder</a></li><li><a href="../solidity/">Solidity</a></li><li><a href="../mermaid/">Mermaid</a></li><li><a href="../jq/">jq</a></li><li><a href="../graphql/">GraphQL</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Lean%20(dimostratore%20di%20teoremi)">Lean su Wikipedia</a></p></main></div></body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PureScript: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="La disciplina di Haskell, tradotta in JavaScript. Phil Freeman lo crea nel 2013 per scrivere applicazioni web con la sicurezza di Haskell: tipi rigorosi,…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/purescript/">
+<meta property="og:title" content="PureScript: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="La disciplina di Haskell, tradotta in JavaScript. Phil Freeman lo crea nel 2013 per scrivere applicazioni web con la sicurezza di Haskell: tipi rigorosi,…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/purescript/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f6f7f9;color:#111419;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#111419;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #111419}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › PureScript</nav><main><h1>PureScript</h1><p class="t">La disciplina di Haskell, tradotta in JavaScript.</p>
+<dl><dt>Categoria</dt><dd>Web</dd><dt>Anno</dt><dd>2013</dd><dt>Creato da</dt><dd>Phil Freeman</dd><dt>Usato per</dt><dd>Applicazioni web con tipi rigorosi</dd></dl>
+<a class="b" href="../../#purescript">Apri la scheda completa</a>
+<h2>Storia</h2><p>Phil Freeman lo crea nel 2013 per scrivere applicazioni web con la sicurezza di Haskell: tipi rigorosi, funzioni pure e nessun effetto nascosto. Invece di diventare un programma da eseguire, viene tradotto in JavaScript leggibile, che gira nel browser o con Node.js. È un linguaggio di nicchia, sviluppato da una piccola comunità di volontari.</p><h2>A cosa serve</h2><p>Si usa per applicazioni web scritte in stile funzionale con tipi rigorosi, da chi conosce o vuole imparare Haskell. Lo usano poche aziende: è uno strumento per appassionati di programmazione funzionale.</p>
+<h2>Pregi</h2><ul><li>Tipi molto rigorosi: tanti errori fermati prima di eseguire</li><li>Produce JavaScript pulito e leggibile</li><li>Usa le librerie JavaScript esistenti</li></ul><h2>Difetti</h2><ul><li>Si impara a fatica, soprattutto senza conoscere Haskell</li><li>Comunità e librerie piccole</li><li>Poche offerte di lavoro</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">-- PureScript: tipi rigorosi, funzioni pure, tradotto in JavaScript
+module Main where
+
+import Prelude
+import Data.Array (filter, range)
+import Data.Foldable (sum)
+import Effect (Effect)
+import Effect.Console (log)
+
+data Forma = Cerchio Number | Rettangolo Number Number
+
+area :: Forma -&gt; Number
+area (Cerchio r) = 3.14159 * r * r
+area (Rettangolo b h) = b * h
+
+pari :: Array Int -&gt; Array Int
+pari = filter (\n -&gt; n `mod` 2 == 0)
+
+main :: Effect Unit
+main = do
+  log (show (area (Rettangolo 2.0 3.0)))
+  log (show (pari (range 1 10)))
+  log (&quot;Somma: &quot; &lt;&gt; show (sum (range 1 100)))
+
+-- Risultato:
+-- 6.0
+-- [2,4,6,8,10]
+-- Somma: 5050</pre>
+<h2>Curiosità</h2><p><b>Figlio di Haskell in tutto.</b> Non ne riprende solo lo stile: anche il suo compilatore è scritto in Haskell.</p><p><b>Un libro gratuito.</b> L'autore ha scritto anche il manuale, «PureScript by Example», che si legge gratis in rete.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../javascript/">JavaScript</a></li><li><a href="../php/">PHP</a></li><li><a href="../ruby/">Ruby</a></li><li><a href="../actionscript/">ActionScript</a></li><li><a href="../typescript/">TypeScript</a></li><li><a href="../elm/">Elm</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=PureScript">PureScript su Wikipedia</a></p></main></div></body></html>

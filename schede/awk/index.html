@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AWK: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Un programma di una riga per ogni tabella di testo. Alfred Aho, Peter Weinberger e Brian Kernighan lo creano nel 1977 ai Bell Labs: il nome sono le…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/awk/">
+<meta property="og:title" content="AWK: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Un programma di una riga per ogni tabella di testo. Alfred Aho, Peter Weinberger e Brian Kernighan lo creano nel 1977 ai Bell Labs: il nome sono le…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/awk/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#faf8f3;color:#0a094d;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#d60000;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #0a094d}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › AWK</nav><main><h1>AWK</h1><p class="t">Un programma di una riga per ogni tabella di testo.</p>
+<dl><dt>Categoria</dt><dd>Script e automazione</dd><dt>Anno</dt><dd>1977</dd><dt>Creato da</dt><dd>Alfred Aho, Peter Weinberger e Brian Kernighan (Bell Labs)</dd><dt>Usato per</dt><dd>Elaborare testo e colonne nel terminale</dd></dl>
+<a class="b" href="../../#awk">Apri la scheda completa</a>
+<h2>Storia</h2><p>Alfred Aho, Peter Weinberger e Brian Kernighan lo creano nel 1977 ai Bell Labs: il nome sono le iniziali dei loro cognomi. AWK legge un testo riga per riga, lo divide in colonne ($1, $2…) e per ogni riga che corrisponde a uno schema esegue un'azione. È ancora installato su ogni sistema Unix, Linux e macOS, e ha ispirato Perl.</p><h2>A cosa serve</h2><p>Si usa nel terminale per lavorare su file di testo divisi in colonne: estrarre un campo, sommare una colonna, filtrare le righe di un log, spesso in un comando di una riga sola. Per elaborazioni più complesse si passa a Python o Perl.</p>
+<h2>Pregi</h2><ul><li>Programmi brevissimi per lavorare su colonne di testo</li><li>Già presente su ogni Linux e macOS</li><li>Perfetto con le pipe del terminale</li></ul><h2>Difetti</h2><ul><li>Scomodo per programmi lunghi</li><li>Sintassi criptica per chi non la conosce</li><li>Varianti diverse (awk, gawk, mawk)</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice"># AWK: per ogni riga, se lo schema corrisponde, esegue l'azione.
+# $1, $2, $3 sono le colonne; NR è il numero di righe lette.
+#
+# Testo in ingresso (voti.txt):
+#   Anna   3A  8
+#   Luca   3A  5
+#   Sara   3B  9
+#   Marco  3B  6
+
+$3 &gt;= 6   { promossi++ }
+          { somma += $3; per_classe[$2] += $3; quanti[$2]++ }
+$3 &lt; 6    { print $1, &quot;è rimandato&quot; }
+
+END {
+    printf &quot;Promossi: %d su %d\n&quot;, promossi, NR
+    printf &quot;Media: %.2f\n&quot;, somma / NR
+    for (c in per_classe)
+        printf &quot;Media %s: %.1f\n&quot;, c, per_classe[c] / quanti[c]
+}
+
+# Risultato (awk -f voti.awk voti.txt):
+# Luca è rimandato
+# Promossi: 3 su 4
+# Media: 7.00
+# Media 3A: 6.5
+# Media 3B: 7.5</pre>
+<h2>Curiosità</h2><p><b>Quattordici caratteri.</b> Il comando awk '!v[$0]++' toglie da un file tutte le righe ripetute, senza cambiarne l'ordine.</p><p><b>Un autore fedele.</b> Nel 2022 Brian Kernighan, a ottant'anni, ha aggiunto ad AWK i caratteri Unicode.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../perl/">Perl</a></li><li><a href="../bash/">Bash</a></li><li><a href="../python/">Python</a></li><li><a href="../lua/">Lua</a></li><li><a href="../powershell/">PowerShell</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=AWK">AWK su Wikipedia</a></p></main></div></body></html>

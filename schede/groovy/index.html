@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groovy: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Java senza cerimonie. James Strachan lo annuncia nel 2003 per avere un linguaggio dinamico e conciso sulla macchina virtuale Java; la versione 1.0 esce…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/groovy/">
+<meta property="og:title" content="Groovy: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Java senza cerimonie. James Strachan lo annuncia nel 2003 per avere un linguaggio dinamico e conciso sulla macchina virtuale Java; la versione 1.0 esce…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/groovy/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#ffffff;color:#1f2d36;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#619cbc;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1f2d36}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Groovy</nav><main><h1>Groovy</h1><p class="t">Java senza cerimonie.</p>
+<dl><dt>Categoria</dt><dd>Applicazioni e app</dd><dt>Anno</dt><dd>2003</dd><dt>Creato da</dt><dd>James Strachan, poi Guillaume Laforge e la Apache Software Foundation</dd><dt>Usato per</dt><dd>Script per Java, Gradle, Jenkins</dd><dt>Parentela</dt><dd>Derivato da <a href="../java/">Java</a>, di cui tiene la scrittura, con idee di <a href="../python/">Python</a>, <a href="../ruby/">Ruby</a> e <a href="../smalltalk/">Smalltalk</a></dd></dl>
+<a class="b" href="../../#groovy">Apri la scheda completa</a>
+<h2>Storia</h2><p>James Strachan lo annuncia nel 2003 per avere un linguaggio dinamico e conciso sulla macchina virtuale Java; la versione 1.0 esce nel 2007, con Guillaume Laforge alla guida del progetto. Usa le stesse librerie di Java, ma con chiusure, liste e mappe scritte in modo compatto. È il linguaggio storico dei file di Gradle e delle pipeline di Jenkins, ed è un progetto Apache.</p><h2>A cosa serve</h2><p>Oggi lo si incontra soprattutto nei file di build di Gradle e nelle pipeline di Jenkins, che automatizzano compilazione e pubblicazione dei programmi. Serve anche per script veloci in progetti Java. Per i file di Gradle molti stanno passando a Kotlin.</p>
+<h2>Pregi</h2><ul><li>Usa tutte le librerie Java</li><li>Molto più conciso di Java</li><li>Ottimo per script e piccoli linguaggi su misura (DSL)</li></ul><h2>Difetti</h2><ul><li>Più lento di Java quando è dinamico</li><li>Errori che emergono solo durante l'esecuzione</li><li>In calo: spesso sostituito da Kotlin, anche in Gradle</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// Groovy: Java con meno cerimonie
+def studenti = [
+    [nome: 'Anna', voti: [8, 9, 7]],
+    [nome: 'Luca', voti: [6, 5, 7]],
+    [nome: 'Sara', voti: [9, 10, 9]],
+]
+
+studenti.each { s -&gt;
+    def media = s.voti.sum() / s.voti.size()
+    println &quot;${s.nome}: media ${media}&quot;
+}
+
+def migliore = studenti.max { it.voti.sum() }
+println &quot;Il migliore: ${migliore.nome}&quot;
+
+def quadrati = (1..5).collect { it * it }
+println quadrati
+
+// Risultato:
+// Anna: media 8
+// Luca: media 6
+// Sara: media 9.3333333333
+// Il migliore: Sara
+// [1, 4, 9, 16, 25]</pre>
+<h2>Curiosità</h2><p><b>Il ripensamento dell'autore.</b> Nel 2009 James Strachan scrisse che, se nel 2003 gli avessero mostrato il libro su Scala, probabilmente non avrebbe mai creato Groovy.</p><p><b>Quasi tutto Java è Groovy.</b> Spesso basta cambiare l'estensione del file da .java a .groovy perché funzioni.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../java/">Java</a></li><li><a href="../csharp/">C#</a></li><li><a href="../vb/">Visual Basic</a></li><li><a href="../swift/">Swift</a></li><li><a href="../kotlin/">Kotlin</a></li><li><a href="../dart/">Dart</a></li><li><a href="../scala/">Scala</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Groovy">Groovy su Wikipedia</a></p></main></div></body></html>

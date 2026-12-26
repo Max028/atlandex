@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Semplice di proposito. Nasce in Google nel 2007 da Robert Griesemer, Rob Pike e Ken Thompson, uno dei padri di Unix, e diventa pubblico nel 2009.…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/go/">
+<meta property="og:title" content="Go: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Semplice di proposito. Nasce in Google nel 2007 da Robert Griesemer, Rob Pike e Ken Thompson, uno dei padri di Unix, e diventa pubblico nel 2009.…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/go/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#ffffff;color:#202224;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#007d9c;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #202224}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Go</nav><main><h1>Go</h1><p class="t">Semplice di proposito.</p>
+<dl><dt>Categoria</dt><dd>Sistemi e prestazioni</dd><dt>Anno</dt><dd>2009</dd><dt>Creato da</dt><dd>Google (Griesemer, Pike, Thompson)</dd><dt>Usato per</dt><dd>Servizi di rete, cloud, DevOps</dd></dl>
+<a class="b" href="../../#go">Apri la scheda completa</a>
+<h2>Storia</h2><p>Nasce in Google nel 2007 da Robert Griesemer, Rob Pike e Ken Thompson, uno dei padri di Unix, e diventa pubblico nel 2009. L'obiettivo era compilare in fretta e far lavorare bene grandi team: Docker e Kubernetes sono scritti in Go.</p><h2>A cosa serve</h2><p>Serve per servizi di rete e strumenti del cloud: server web, API, programmi che gestiscono molte richieste insieme, strumenti a riga di comando. Si impara in fretta e un programma diventa un solo file da copiare sul server. È meno adatto a interfacce grafiche, giochi e calcoli scientifici.</p>
+<h2>Pregi</h2><ul><li>Pochissime regole, si impara in fretta</li><li>Compilazione velocissima</li><li>Concorrenza facile con goroutine e canali</li></ul><h2>Difetti</h2><ul><li>Gestione degli errori ripetitiva</li><li>Poco espressivo per astrazioni complesse</li><li>Ha aspettato fino al 2022 per i generics</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// Go: goroutine e canali.
+// Questo compilatore Go 1.12 ha solo il runtime, niente fmt: println scrive su stderr.
+package main
+
+func fib(n int) int {
+	if n &lt; 2 {
+		return n
+	}
+	return fib(n-1) + fib(n-2)
+}
+
+func main() {
+	risultati := make(chan int, 10)
+	for i := 0; i &lt; 10; i++ {
+		go func(n int) { risultati &lt;- fib(n) }(i)
+	}
+	somma := 0
+	for i := 0; i &lt; 10; i++ {
+		somma += &lt;-risultati
+	}
+	println(&quot;Somma dei primi 10 numeri di Fibonacci:&quot;, somma)
+}
+</pre>
+<h2>Curiosità</h2><p><b>Mentre si aspettava.</b> L'idea nacque in Google durante una compilazione in C++ che durava circa 45 minuti.</p><p><b>Una data da imparare.</b> Per dire come scrivere una data si usa un esempio fisso, il 2 gennaio 2006 alle 15:04:05: all'americana è 1, 2, 3, 4, 5, 6.</p><p><b>Il roditore della radio.</b> Il gopher lo disegnò Renée French, e prima di Go era comparso su una maglietta per una radio del New Jersey.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../c/">C</a></li><li><a href="../cpp/">C++</a></li><li><a href="../ada/">Ada</a></li><li><a href="../objc/">Objective-C</a></li><li><a href="../rust/">Rust</a></li><li><a href="../zig/">Zig</a></li><li><a href="../nim/">Nim</a></li><li><a href="../crystal/">Crystal</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Go%20(linguaggio%20di%20programmazione)">Go su Wikipedia</a></p></main></div></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonic Pi: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Fare musica scrivendo codice, dal vivo. Sam Aaron lo crea nel 2012 all'Università di Cambridge, con il sostegno della Raspberry Pi Foundation, per…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/sonicpi/">
+<meta property="og:title" content="Sonic Pi: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Fare musica scrivendo codice, dal vivo. Sam Aaron lo crea nel 2012 all'Università di Cambridge, con il sostegno della Raspberry Pi Foundation, per…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/sonicpi/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f6f6f7;color:#333336;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#e00071;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #333336}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Sonic Pi</nav><main><h1>Sonic Pi</h1><p class="t">Fare musica scrivendo codice, dal vivo.</p>
+<dl><dt>Categoria</dt><dd>Per imparare e per gioco</dd><dt>Anno</dt><dd>2012</dd><dt>Creato da</dt><dd>Sam Aaron (Università di Cambridge)</dd><dt>Usato per</dt><dd>Musica dal vivo, scuola</dd><dt>Parentela</dt><dd>Derivato da <a href="../ruby/">Ruby</a></dd></dl>
+<a class="b" href="../../#sonicpi">Apri la scheda completa</a>
+<h2>Storia</h2><p>Sam Aaron lo crea nel 2012 all'Università di Cambridge, con il sostegno della Raspberry Pi Foundation, per avvicinare i ragazzi alla programmazione attraverso la musica. Note, ritmi e suoni registrati si scrivono in un linguaggio basato su Ruby, e il codice si può cambiare mentre suona. È usato nelle scuole e anche da musicisti nei concerti di live coding.</p><h2>A cosa serve</h2><p>Si usa per fare musica con il codice: a scuola, per imparare cicli e variabili ascoltandoli, e nei concerti di live coding, dove si programma davanti al pubblico. È gratuito per Windows, Mac, Linux e Raspberry Pi. Serve solo per la musica.</p>
+<h2>Pregi</h2><ul><li>Si sente subito il risultato</li><li>Gratuito e pensato per la scuola</li><li>La musica si cambia mentre suona</li></ul><h2>Difetti</h2><ul><li>Va installato: non gira nel browser</li><li>Utile soprattutto per la musica</li><li>Andare a tempo richiede pratica</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice"># Sonic Pi: musica scritta come codice (si basa su Ruby)
+use_bpm 100
+
+# un ritmo che si ripete all'infinito
+live_loop :batteria do
+  sample :bd_haus
+  sleep 1
+  sample :sn_dolf
+  sleep 1
+end
+
+# una melodia: quattro note, poi ricomincia
+live_loop :melodia do
+  use_synth :pluck
+  [:c4, :e4, :g4, :b4].each do |n|
+    play n, release: 0.3
+    sleep 0.5
+  end
+end
+
+# Risultato: cassa e rullante a tempo, e sopra un arpeggio
+# di do maggiore settima che si ripete. Cambiando il codice
+# mentre suona e premendo Run, la musica cambia al volo.</pre>
+<h2>Curiosità</h2><p><b>Concerti di codice.</b> Sam Aaron, il suo creatore, si esibisce scrivendo codice davanti al pubblico, con lo schermo proiettato.</p><p><b>Sei secondi famosi.</b> Tra i suoni inclusi c'è l'«Amen break», un assolo di batteria del 1969 finito in migliaia di brani hip hop e jungle.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../logo/">Logo</a></li><li><a href="../scratch/">Scratch</a></li><li><a href="../brainfuck/">Brainfuck</a></li><li><a href="../holyc/">HolyC</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Sonic%20Pi">Sonic Pi su Wikipedia</a></p></main></div></body></html>

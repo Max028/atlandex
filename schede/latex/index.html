@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaTeX: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Scrivi il contenuto: all'impaginazione pensa lui. Donald Knuth crea TeX nel 1978 perché non gli piace come vengono stampate le formule dei suoi libri. Nel…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/latex/">
+<meta property="og:title" content="LaTeX: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Scrivi il contenuto: all'impaginazione pensa lui. Donald Knuth crea TeX nel 1978 perché non gli piace come vengono stampate le formule dei suoi libri. Nel…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/latex/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f7f5ef;color:#141414;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#138a07;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #141414}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › LaTeX</nav><main><h1>LaTeX</h1><p class="t">Scrivi il contenuto: all'impaginazione pensa lui.</p>
+<dl><dt>Categoria</dt><dd>Documenti e pagine</dd><dt>Anno</dt><dd>1984</dd><dt>Creato da</dt><dd>Leslie Lamport, sopra TeX di Donald Knuth</dd><dt>Usato per</dt><dd>Tesi, articoli scientifici, formule</dd><dt>Parentela</dt><dd>Derivato da <a href="https://it.wikipedia.org/wiki/TeX">TeX</a>, a cui aggiunge comandi pronti</dd></dl>
+<a class="b" href="../../#latex">Apri la scheda completa</a>
+<h2>Storia</h2><p>Donald Knuth crea TeX nel 1978 perché non gli piace come vengono stampate le formule dei suoi libri. Nel 1984 Leslie Lamport ci costruisce sopra LaTeX, un insieme di comandi che separa il contenuto dall'aspetto: si scrive \section, non «grassetto, 14 punti». È lo standard per tesi, articoli scientifici e libri di matematica.</p><h2>A cosa serve</h2><p>Si usa per scrivere tesi, articoli scientifici, libri e appunti con molte formule, con un'impaginazione da libro stampato. Si scrive il testo con dei comandi e il programma produce il PDF; Overleaf lo fa direttamente nel browser. È un linguaggio di markup, anche se sotto c'è un motore che in teoria potrebbe calcolare qualsiasi cosa. Per una lettera o un volantino un normale programma di scrittura è più comodo.</p>
+<h2>Pregi</h2><ul><li>Formule matematiche bellissime</li><li>Impaginazione professionale automatica</li><li>Bibliografie, indici e rimandi gestiti da solo</li></ul><h2>Difetti</h2><ul><li>Si impara a fatica</li><li>Messaggi d'errore oscuri</li><li>Va compilato: il risultato non si vede mentre scrivi</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">% LaTeX: si descrive la struttura, l'aspetto lo decide lui
+\documentclass[a4paper,12pt]{article}
+\usepackage[italian]{babel}
+\usepackage{amsmath}
+
+\title{Il teorema di Pitagora}
+\author{Classe 3\textsuperscript{a}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Enunciato}
+In un triangolo rettangolo con cateti $a$, $b$ e ipotenusa $c$:
+\begin{equation}
+  a^2 + b^2 = c^2
+\end{equation}
+
+\section{Un esempio}
+Con $a = 3$ e $b = 4$ si ottiene
+\[
+  c = \sqrt{3^2 + 4^2} = \sqrt{25} = 5 .
+\]
+
+\end{document}
+
+% Risultato: un PDF con il titolo centrato, due sezioni numerate
+% e le formule impaginate, la prima con il numero (1) a destra.</pre>
+<h2>Curiosità</h2><p><b>Verso π.</b> A ogni correzione il numero di versione di TeX prende una cifra in più di pi greco: siamo a 3.141592653.</p><p><b>Un premio per ogni errore.</b> Knuth premia chi trova un errore in TeX: si partì da 2,56 dollari, «un dollaro esadecimale», fino a 327,68. Molti incorniciavano l'assegno invece di incassarlo. Dal 2008 manda certificati di una banca inventata.</p><p><b>Si legge «latec».</b> La X finale è una lettera greca, la chi.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../html/">HTML</a></li><li><a href="../css/">CSS</a></li><li><a href="../markdown/">Markdown</a></li><li><a href="../bbcode/">BBCode</a></li><li><a href="../svg/">SVG</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=LaTeX">LaTeX su Wikipedia</a></p></main></div></body></html>

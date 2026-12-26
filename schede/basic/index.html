@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BASIC: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Un computer per tutti, una riga alla volta. John Kemeny e Thomas Kurtz lo creano nel 1964 al Dartmouth College perché anche chi studia materie umanistiche…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/basic/">
+<meta property="og:title" content="BASIC: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Un computer per tutti, una riga alla volta. John Kemeny e Thomas Kurtz lo creano nel 1964 al Dartmouth College perché anche chi studia materie umanistiche…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/basic/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#2a2170;color:#c8c2ff;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#8f85f0;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #c8c2ff}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › BASIC</nav><main><h1>BASIC</h1><p class="t">Un computer per tutti, una riga alla volta.</p>
+<dl><dt>Categoria</dt><dd>Le origini</dd><dt>Anno</dt><dd>1964</dd><dt>Creato da</dt><dd>John Kemeny e Thomas Kurtz (Dartmouth College)</dd><dt>Usato per</dt><dd>Didattica, primi home computer</dd></dl>
+<a class="b" href="../../#basic">Apri la scheda completa</a>
+<h2>Storia</h2><p>John Kemeny e Thomas Kurtz lo creano nel 1964 al Dartmouth College perché anche chi studia materie umanistiche possa usare il computer. Negli anni '70 e '80 è il linguaggio di quasi tutti gli home computer: si accende la macchina e compare il prompt BASIC. Molti programmatori di oggi hanno cominciato così, copiando programmi dalle riviste.</p><h2>A cosa serve</h2><p>Oggi lo si incontra nei suoi discendenti: Visual Basic e le macro VBA di Office, QB64 e FreeBASIC per chi ama i vecchi giochi, gli emulatori dei computer degli anni '80. Resta un buon modo per vedere quanto può essere semplice un programma. Per imparare oggi si sceglie di solito Python o Scratch, più moderni e con più materiale.</p>
+<h2>Pregi</h2><ul><li>Facilissimo da cominciare</li><li>Su ogni home computer degli anni '80</li><li>Risultato immediato: scrivi RUN e parte</li></ul><h2>Difetti</h2><ul><li>GOTO e numeri di riga portano a codice «spaghetti»</li><li>Dialetti tutti diversi tra loro</li><li>Lento, perché interpretato</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">10 REM BASIC: righe numerate, GOTO e risultati immediati
+20 PRINT &quot;INDOVINA IL NUMERO&quot;
+30 LET S = 42
+40 FOR T = 1 TO 3
+50 READ G
+60 PRINT &quot;TENTATIVO &quot;; T; &quot;: &quot;; G
+70 IF G = S THEN GOTO 120
+80 IF G &lt; S THEN PRINT &quot;TROPPO BASSO&quot;
+90 IF G &gt; S THEN PRINT &quot;TROPPO ALTO&quot;
+100 NEXT T
+110 GOTO 130
+120 PRINT &quot;GIUSTO IN &quot;; T; &quot; TENTATIVI!&quot;
+130 END
+140 DATA 50, 30, 42
+150 REM RISULTATO:
+160 REM INDOVINA IL NUMERO
+170 REM TENTATIVO 1: 50
+180 REM TROPPO ALTO
+190 REM TENTATIVO 2: 30
+200 REM TROPPO BASSO
+210 REM TENTATIVO 3: 42
+220 REM GIUSTO IN 3 TENTATIVI!</pre>
+<h2>Curiosità</h2><p><b>Il primo prodotto di Microsoft.</b> Nel 1975 Bill Gates e Paul Allen scrissero un BASIC per l'Altair 8800, e fondarono l'azienda per venderlo.</p><p><b>Una riga, un libro.</b> «10 PRINT CHR$(205.5+RND(1)); : GOTO 10» riempie di labirinti lo schermo del Commodore 64. Nel 2012 gli è stato dedicato un libro intero.</p><p><b>Di dieci in dieci.</b> Le righe si numeravano 10, 20, 30 per avere posto dove aggiungerne altre in mezzo.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../asm/">Assembly</a></li><li><a href="../fortran/">Fortran</a></li><li><a href="../lisp/">Lisp</a></li><li><a href="../algol/">ALGOL</a></li><li><a href="../cobol/">COBOL</a></li><li><a href="../simula/">Simula</a></li><li><a href="../apl/">APL</a></li><li><a href="../pascal/">Pascal</a></li><li><a href="../forth/">Forth</a></li><li><a href="../smalltalk/">Smalltalk</a></li><li><a href="../prolog/">Prolog</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=BASIC">BASIC su Wikipedia</a></p></main></div></body></html>

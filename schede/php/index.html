@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHP: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il motore nascosto di mezzo web. Rasmus Lerdorf lo crea nel 1994 per gestire la sua homepage, e infatti all'inizio il nome stava per Personal Home Page.…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/php/">
+<meta property="og:title" content="PHP: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il motore nascosto di mezzo web. Rasmus Lerdorf lo crea nel 1994 per gestire la sua homepage, e infatti all'inizio il nome stava per Personal Home Page.…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/php/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f2f2f2;color:#333333;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#777bb3;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #333333}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › PHP</nav><main><h1>PHP</h1><p class="t">Il motore nascosto di mezzo web.</p>
+<dl><dt>Categoria</dt><dd>Web</dd><dt>Anno</dt><dd>1995</dd><dt>Creato da</dt><dd>Rasmus Lerdorf</dd><dt>Usato per</dt><dd>Siti web, WordPress</dd></dl>
+<a class="b" href="../../#php">Apri la scheda completa</a>
+<h2>Storia</h2><p>Rasmus Lerdorf lo crea nel 1994 per gestire la sua homepage, e infatti all'inizio il nome stava per Personal Home Page. Oggi alimenta WordPress, e quindi una grossa fetta dei siti del mondo.</p><h2>A cosa serve</h2><p>Serve a costruire le pagine sul server prima di mandarle al browser: siti, negozi online, blog, gestionali. Ci sono scritti WordPress, Wikipedia e framework come Laravel, e quasi tutti gli hosting economici lo supportano. Non serve per app per telefono o programmi da installare sul computer.</p>
+<h2>Pregi</h2><ul><li>Facilissimo da mettere online</li><li>WordPress e Laravel</li><li>Molto migliorato dalle versioni 7 e 8</li></ul><h2>Difetti</h2><ul><li>Stranezze storiche nelle funzioni</li><li>Cattiva reputazione dura a morire</li><li>Codice vecchio spesso disordinato</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">&lt;?php
+// PHP: array associativi e funzioni freccia
+$prezzi = ['pane' =&gt; 2.50, 'latte' =&gt; 1.20, 'caffè' =&gt; 4.80];
+$conIva = array_map(fn($p) =&gt; round($p * 1.22, 2), $prezzi);
+
+foreach ($conIva as $prodotto =&gt; $prezzo) {
+    printf(&quot;%s: %.2f euro\n&quot;, $prodotto, $prezzo);
+}
+echo &quot;Totale: &quot; . array_sum($conIva) . &quot; euro\n&quot;;
+echo &quot;PHP &quot; . PHP_VERSION . &quot;\n&quot;;
+</pre>
+<h2>Curiosità</h2><p><b>Un errore in ebraico.</b> I due punti doppi, ::, si chiamano ufficialmente «Paamayim Nekudotayim». Per anni la parola comparve nei messaggi di errore, senza spiegazioni.</p><p><b>L'elefante.</b> Le lettere PHP viste di lato sembrano un elefante: da lì, nel 1998, è nata la mascotte, l'elePHPant.</p><p><b>La versione fantasma.</b> PHP 6 non è mai uscito: dalla 5 si passò alla 7, ma nel frattempo erano già usciti libri sulla 6.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../javascript/">JavaScript</a></li><li><a href="../ruby/">Ruby</a></li><li><a href="../actionscript/">ActionScript</a></li><li><a href="../typescript/">TypeScript</a></li><li><a href="../elm/">Elm</a></li><li><a href="../purescript/">PureScript</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=PHP">PHP su Wikipedia</a></p></main></div></body></html>

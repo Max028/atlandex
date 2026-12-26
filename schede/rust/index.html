@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rust: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Veloce come il C, ma senza i suoi incidenti di memoria. Nasce nel 2006 come progetto personale di Graydon Hoare, un programmatore di Mozilla. Mozilla lo…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/rust/">
+<meta property="og:title" content="Rust: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Veloce come il C, ma senza i suoi incidenti di memoria. Nasce nel 2006 come progetto personale di Graydon Hoare, un programmatore di Mozilla. Mozilla lo…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/rust/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f7f4ef;color:#1b2433;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#e8590c;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1b2433}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Rust</nav><main><h1>Rust</h1><p class="t">Veloce come il C, ma senza i suoi incidenti di memoria.</p>
+<dl><dt>Categoria</dt><dd>Sistemi e prestazioni</dd><dt>Anno</dt><dd>2015 (1.0)</dd><dt>Creato da</dt><dd>Graydon Hoare, poi Mozilla</dd><dt>Usato per</dt><dd>Sistemi, browser, strumenti CLI</dd></dl>
+<a class="b" href="../../#rust">Apri la scheda completa</a>
+<h2>Storia</h2><p>Nasce nel 2006 come progetto personale di Graydon Hoare, un programmatore di Mozilla. Mozilla lo sponsorizza dal 2009 per costruire un browser più sicuro, la versione 1.0 arriva nel 2015 e da anni è il linguaggio più amato nei sondaggi tra sviluppatori.</p><h2>A cosa serve</h2><p>Si usa per programmi che devono essere veloci e sicuri insieme: parti di Firefox, di Windows e del kernel Linux, strumenti a riga di comando, servizi di rete, blockchain, programmi per il browser in WebAssembly. Il compilatore rifiuta molti errori prima che il programma giri. All'inizio è severo e richiede pazienza: non è il più facile come primo linguaggio.</p>
+<h2>Pregi</h2><ul><li>Sicurezza della memoria senza garbage collector</li><li>Prestazioni al livello di C e C++</li><li>Messaggi d'errore del compilatore chiarissimi</li></ul><h2>Difetti</h2><ul><li>Curva di apprendimento ripida</li><li>Tempi di compilazione lunghi</li><li>Il borrow checker all'inizio sembra un nemico</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// Rust: enum, pattern matching e iteratori
+#[derive(Debug)]
+enum Forma {
+    Cerchio(f64),
+    Rettangolo(f64, f64),
+}
+
+fn area(f: &amp;Forma) -&gt; f64 {
+    match f {
+        Forma::Cerchio(r) =&gt; std::f64::consts::PI * r * r,
+        Forma::Rettangolo(b, h) =&gt; b * h,
+    }
+}
+
+fn main() {
+    let forme = vec![Forma::Cerchio(1.0), Forma::Rettangolo(3.0, 4.0)];
+    for f in &amp;forme {
+        println!(&quot;{:?} ha area {:.2}&quot;, f, area(f));
+    }
+    let totale: f64 = forme.iter().map(area).sum();
+    println!(&quot;Area totale: {totale:.2}&quot;);
+}
+</pre>
+<h2>Curiosità</h2><p><b>Colpa di un ascensore.</b> Hoare cominciò dopo aver trovato guasto l'ascensore di casa: si era bloccato il programma che lo comandava.</p><p><b>Resistente come un fungo.</b> Il nome pensa anche alle ruggini, funghi parassiti difficilissimi da eliminare.</p><p><b>Ferris il granchio.</b> È la mascotte non ufficiale. Chi scrive in Rust si chiama «rustacean», come i crostacei.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../c/">C</a></li><li><a href="../cpp/">C++</a></li><li><a href="../ada/">Ada</a></li><li><a href="../objc/">Objective-C</a></li><li><a href="../go/">Go</a></li><li><a href="../zig/">Zig</a></li><li><a href="../nim/">Nim</a></li><li><a href="../crystal/">Crystal</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Rust%20(linguaggio%20di%20programmazione)">Rust su Wikipedia</a></p></main></div></body></html>

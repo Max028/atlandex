@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GLSL: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Un piccolo programma per ogni pixel, tutti insieme. GLSL, OpenGL Shading Language, arriva nel 2004 con OpenGL 2.0. Uno shader è un programma minuscolo che…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/glsl/">
+<meta property="og:title" content="GLSL: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Un piccolo programma per ogni pixel, tutti insieme. GLSL, OpenGL Shading Language, arriva nel 2004 con OpenGL 2.0. Uno shader è un programma minuscolo che…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/glsl/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#0d0b1a;color:#ece9ff;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#8b5cf6;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #ece9ff}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › GLSL</nav><main><h1>GLSL</h1><p class="t">Un piccolo programma per ogni pixel, tutti insieme.</p>
+<dl><dt>Categoria</dt><dd>Linguaggi speciali</dd><dt>Anno</dt><dd>2004</dd><dt>Creato da</dt><dd>OpenGL Architecture Review Board (proposta di 3Dlabs)</dd><dt>Usato per</dt><dd>Grafica 3D, giochi, effetti visivi</dd><dt>Parentela</dt><dd>Derivato dal <a href="../c/">C</a>, di cui riprende la scrittura</dd></dl>
+<a class="b" href="../../#glsl">Apri la scheda completa</a>
+<h2>Storia</h2><p>GLSL, OpenGL Shading Language, arriva nel 2004 con OpenGL 2.0. Uno shader è un programma minuscolo che la scheda grafica esegue in parallelo, una volta per ogni vertice o per ogni pixel, milioni di volte al secondo. Con GLSL si calcolano luci, ombre ed effetti di giochi e film; nel browser funziona grazie a WebGL, e quello qui sotto gira davvero sulla scheda grafica del tuo dispositivo.</p><h2>A cosa serve</h2><p>Serve a scrivere i programmi che girano sulla scheda grafica: luci, ombre, acqua, effetti nei videogiochi e nella grafica 3D, e sfondi animati nelle pagine web con WebGL. Si usa insieme a un altro linguaggio, che prepara la scena e passa i dati alla scheda grafica. Non può leggere file o scrivere testo: calcola solo colori e posizioni.</p>
+<h2>Pregi</h2><ul><li>Velocissimo: la GPU calcola milioni di pixel insieme</li><li>Funziona anche nel browser, con WebGL</li><li>Risultati visivi immediati</li></ul><h2>Difetti</h2><ul><li>Ragionare pixel per pixel è difficile all'inizio</li><li>Debug complicato: non esiste un print</li><li>Piccole differenze tra schede grafiche</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// GLSL: questo programma gira una volta per ogni pixel, tutti insieme.
+// u_res è la grandezza dell'immagine, u_time i secondi passati.
+precision mediump float;
+uniform vec2 u_res;
+uniform float u_time;
+
+void main() {
+    // coordinate del pixel, da -1 a 1, con lo zero al centro
+    vec2 p = (gl_FragCoord.xy * 2.0 - u_res) / min(u_res.x, u_res.y);
+
+    float r = length(p);                  // distanza dal centro
+    float a = atan(p.y, p.x);             // angolo
+    float onde = sin(10.0 * r - u_time * 2.0) * 0.5 + 0.5;
+    float petali = cos(6.0 * a + u_time) * 0.5 + 0.5;
+
+    vec3 colore = vec3(0.55, 0.35, 0.95) * onde
+                + vec3(1.0, 0.6, 0.2) * petali * max(1.0 - r, 0.0);
+    gl_FragColor = vec4(colore, 1.0);
+}</pre>
+<h2>Curiosità</h2><p><b>La parola viene dal cinema.</b> «shader» lo diffuse Pixar alla fine degli anni '80 con RenderMan, il programma dei suoi film.</p><p><b>Forme senza triangoli.</b> Su Shadertoy molti paesaggi non contengono un solo modello 3D: ogni punto è calcolato da una formula della distanza.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../regex/">Regex</a></li><li><a href="../vhdl/">VHDL</a></li><li><a href="../ladder/">Ladder</a></li><li><a href="../lean/">Lean</a></li><li><a href="../solidity/">Solidity</a></li><li><a href="../mermaid/">Mermaid</a></li><li><a href="../jq/">jq</a></li><li><a href="../graphql/">GraphQL</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=OpenGL%20Shading%20Language">GLSL su Wikipedia</a></p></main></div></body></html>

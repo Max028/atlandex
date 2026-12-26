@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOML: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Un file di configurazione fatto per essere letto. Tom Preston-Werner, cofondatore di GitHub, lo pubblica nel 2013: il nome sta per «Tom's Obvious, Minimal…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/toml/">
+<meta property="og:title" content="TOML: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Un file di configurazione fatto per essere letto. Tom Preston-Werner, cofondatore di GitHub, lo pubblica nel 2013: il nome sta per «Tom's Obvious, Minimal…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/toml/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#ffffff;color:#1a1a1a;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#1a1a1a;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1a1a1a}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › TOML</nav><main><h1>TOML</h1><p class="t">Un file di configurazione fatto per essere letto.</p>
+<dl><dt>Categoria</dt><dd>Dati e configurazione</dd><dt>Anno</dt><dd>2013</dd><dt>Creato da</dt><dd>Tom Preston-Werner</dd><dt>Usato per</dt><dd>File di configurazione (Rust, Python)</dd><dt>Parentela</dt><dd>Derivato da <a href="../ini/">INI</a>, a cui dà regole precise</dd></dl>
+<a class="b" href="../../#toml">Apri la scheda completa</a>
+<h2>Storia</h2><p>Tom Preston-Werner, cofondatore di GitHub, lo pubblica nel 2013: il nome sta per «Tom's Obvious, Minimal Language». Voleva un formato semplice come i vecchi file INI, ma con regole precise e tipi chiari. Oggi è il formato di Cargo.toml in Rust e di pyproject.toml in Python; la versione 1.0 è del 2021.</p><h2>A cosa serve</h2><p>Non è un linguaggio di programmazione: è un formato per i file di impostazioni, pensato per essere ovvio da leggere e da scrivere. Si usa nei progetti Rust e Python e in molti strumenti moderni. Per dati molto annidati è meno comodo di JSON o YAML.</p>
+<h2>Pregi</h2><ul><li>Facile da leggere e scrivere a mano</li><li>Tipi chiari: date, numeri, testi, liste</li><li>Regole precise, senza le ambiguità di YAML</li></ul><h2>Difetti</h2><ul><li>Le strutture molto annidate diventano scomode</li><li>Meno diffuso di JSON e YAML</li><li>Pensato per le configurazioni, non per i dati</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice"># TOML: chiave = valore, raggruppati in [tabelle]
+titolo = &quot;Gita scolastica&quot;
+data = 2026-05-14
+posti = 48
+confermata = true
+
+[partenza]
+luogo = &quot;Piazza della stazione&quot;
+ora = 07:30:00
+
+[[tappe]]
+citta = &quot;Firenze&quot;
+visite = [&quot;Uffizi&quot;, &quot;Duomo&quot;]
+
+[[tappe]]
+citta = &quot;Pisa&quot;
+visite = [&quot;Torre&quot;]
+
+# Letto da un programma diventa (scritto in JSON):
+# { &quot;titolo&quot;: &quot;Gita scolastica&quot;, &quot;data&quot;: &quot;2026-05-14&quot;, &quot;posti&quot;: 48,
+#   &quot;confermata&quot;: true,
+#   &quot;partenza&quot;: { &quot;luogo&quot;: &quot;Piazza della stazione&quot;, &quot;ora&quot;: &quot;07:30:00&quot; },
+#   &quot;tappe&quot;: [ { &quot;citta&quot;: &quot;Firenze&quot;, &quot;visite&quot;: [&quot;Uffizi&quot;, &quot;Duomo&quot;] },
+#              { &quot;citta&quot;: &quot;Pisa&quot;, &quot;visite&quot;: [&quot;Torre&quot;] } ] }</pre>
+<h2>Curiosità</h2><p><b>Un autore prolifico.</b> Tom Preston-Werner ha creato anche Gravatar, le immagini dei profili, e le regole per numerare le versioni dei programmi.</p><p><b>Le date sono date.</b> A differenza di JSON, conosce le date: si scrivono senza virgolette, come 2013-02-23.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../xml/">XML</a></li><li><a href="../json/">JSON</a></li><li><a href="../yaml/">YAML</a></li><li><a href="../csv/">CSV</a></li><li><a href="../ini/">INI</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=TOML">TOML su Wikipedia</a></p></main></div></body></html>

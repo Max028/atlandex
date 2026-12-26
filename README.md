@@ -58,4 +58,10 @@ I motori sono opera dei rispettivi progetti e restano sotto le loro licenze.
 
 Classifiche di popolarità: [TIOBE Index](https://www.tiobe.com/tiobe-index/) e [Stack Overflow Developer Survey](https://survey.stackoverflow.co/2026/technology).
 
+## Licenza
+
+Il codice e i testi di Atlandex sono open source con [licenza MIT](LICENSE).
+
+La licenza MIT non copre il materiale di altri: i motori e i giochi in `rt/`, compresi i sorgenti modificati in `rt/doom/src` e `rt/giochi/src`, seguono le licenze elencate sopra. Nomi, loghi e marchi restano dei rispettivi proprietari; il logo SVG è distribuito con licenza CC BY-NC-SA 2.5.
+
 Realizzato con l'aiuto di Claude.

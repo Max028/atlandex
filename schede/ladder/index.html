@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ladder: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Programmare una fabbrica disegnando circuiti a relè. Quando nel 1968 General Motors chiede un'alternativa ai grandi armadi pieni di relè, Dick Morley…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/ladder/">
+<meta property="og:title" content="Ladder: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Programmare una fabbrica disegnando circuiti a relè. Quando nel 1968 General Motors chiede un'alternativa ai grandi armadi pieni di relè, Dick Morley…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/ladder/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#efefe9;color:#1a1a1a;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#e8a317;color:#111;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1a1a1a}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Ladder</nav><main><h1>Ladder</h1><p class="t">Programmare una fabbrica disegnando circuiti a relè.</p>
+<dl><dt>Categoria</dt><dd>Linguaggi speciali</dd><dt>Anno</dt><dd>1968</dd><dt>Creato da</dt><dd>Dick Morley (Modicon); standard IEC 61131-3 dal 1993</dd><dt>Usato per</dt><dd>PLC: macchine e impianti industriali</dd></dl>
+<a class="b" href="../../#ladder">Apri la scheda completa</a>
+<h2>Storia</h2><p>Quando nel 1968 General Motors chiede un'alternativa ai grandi armadi pieni di relè, Dick Morley progetta il primo PLC, il Modicon. Per farlo programmare dagli elettricisti, il linguaggio imita gli schemi elettrici: due linee verticali, come i montanti di una scala, e in mezzo i «pioli» con contatti e bobine. Nel 1993 lo standard IEC 61131-3 lo affianca ad altri linguaggi per PLC, come lo Structured Text, simile a Pascal; oggi comanda nastri trasportatori, ascensori e impianti in tutto il mondo.</p><h2>A cosa serve</h2><p>Si usa per programmare i PLC, i piccoli computer industriali che comandano nastri trasportatori, macchine, ascensori, semafori, impianti di imballaggio. Lo leggono anche tecnici ed elettricisti, perché assomiglia a uno schema elettrico. Per calcoli complessi, sugli stessi PLC si usa lo Structured Text.</p>
+<h2>Pregi</h2><ul><li>Leggibile da elettricisti e tecnici di manutenzione</li><li>Si vede lo stato dei contatti mentre la macchina gira</li><li>Standard internazionale (IEC 61131-3)</li></ul><h2>Difetti</h2><ul><li>Scomodo per calcoli e logiche complesse</li><li>Ogni produttore di PLC ha il suo ambiente</li><li>Nasce dagli schemi a relè: uno stile datato</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">(* Ladder: due «montanti» e tanti «pioli»; la corrente va da sinistra a destra.
+   ] [  contatto: passa se l'ingresso è acceso
+   ]/[  contatto negato: passa se l'ingresso è spento
+   ( )  bobina: l'uscita da accendere                                    *)
+
+ |    START           STOP          MOTORE    |
+ |----] [------+------]/[-----------( )-------|   piolo 1: avvio e autoritenuta
+ |             |                              |
+ |    MOTORE   |                              |
+ |----] [------+                              |
+ |                                            |
+ |    MOTORE       FINE_CORSA       LAMPADA   |
+ |----] [------------] [------------( )-------|   piolo 2: spia di arrivo
+ |                                            |
+
+(* Il piolo 1 scritto in Structured Text, un altro linguaggio IEC 61131-3: *)
+MOTORE := (START OR MOTORE) AND NOT STOP;
+
+(* Risultato: premendo START il motore parte e resta acceso anche
+   lasciando il pulsante; premendo STOP si ferma. *)</pre>
+<h2>Curiosità</h2><p><b>Il progetto numero 84.</b> Il primo PLC si chiamava 084 perché era l'ottantaquattresimo progetto dell'azienda di Dick Morley.</p><p><b>Stuxnet.</b> Il virus scoperto nel 2010 cambiava di nascosto i programmi dei PLC Siemens: danneggiò le centrifughe nucleari iraniane.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../regex/">Regex</a></li><li><a href="../vhdl/">VHDL</a></li><li><a href="../glsl/">GLSL</a></li><li><a href="../lean/">Lean</a></li><li><a href="../solidity/">Solidity</a></li><li><a href="../mermaid/">Mermaid</a></li><li><a href="../jq/">jq</a></li><li><a href="../graphql/">GraphQL</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Linguaggio%20ladder">Ladder su Wikipedia</a></p></main></div></body></html>

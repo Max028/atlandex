@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clojure: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Un Lisp moderno, con dati che non cambiano. Rich Hickey lo presenta nel 2007 dopo due anni di lavoro a sue spese: voleva un Lisp pratico, che girasse…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/clojure/">
+<meta property="og:title" content="Clojure: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Un Lisp moderno, con dati che non cambiano. Rich Hickey lo presenta nel 2007 dopo due anni di lavoro a sue spese: voleva un Lisp pratico, che girasse…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/clojure/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#ffffff;color:#1d2433;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#5881d8;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1d2433}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Clojure</nav><main><h1>Clojure</h1><p class="t">Un Lisp moderno, con dati che non cambiano.</p>
+<dl><dt>Categoria</dt><dd>Funzionali</dd><dt>Anno</dt><dd>2007</dd><dt>Creato da</dt><dd>Rich Hickey</dd><dt>Usato per</dt><dd>Backend, analisi di dati, sistemi concorrenti</dd><dt>Parentela</dt><dd>Dialetto del <a href="../lisp/">Lisp</a></dd></dl>
+<a class="b" href="../../#clojure">Apri la scheda completa</a>
+<h2>Storia</h2><p>Rich Hickey lo presenta nel 2007 dopo due anni di lavoro a sue spese: voleva un Lisp pratico, che girasse sulla macchina virtuale di Java e rendesse più sicuro il lavoro in parallelo. Oggi lo usa per esempio Nubank, una delle banche digitali più grandi al mondo.</p><h2>A cosa serve</h2><p>Si usa per servizi sui server, analisi di dati e applicazioni web, in aziende che apprezzano dati che non cambiano e codice breve. Funziona con tutte le librerie di Java e, come ClojureScript, nel browser. Le parentesi del Lisp all'inizio spaventano, e la comunità è piccola.</p>
+<h2>Pregi</h2><ul><li>Dati immutabili: meno errori difficili da trovare</li><li>Usa tutte le librerie Java</li><li>Si scrive e si prova dal vivo, nel REPL</li></ul><h2>Difetti</h2><ul><li>Tante parentesi, come ogni Lisp</li><li>Messaggi d'errore poco chiari</li><li>Avvio lento sulla macchina virtuale Java</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">;; Clojure: dati che non cambiano, funzioni e sequenze pigre
+(defn fattoriale [n]
+  (reduce * (range 1 (inc n))))
+
+(println &quot;10! =&quot; (fattoriale 10))
+
+;; una mappa non si modifica: se ne crea una nuova
+(def studente {:nome &quot;Ada&quot; :voti [8 9 7]})
+(def aggiornato (update studente :voti conj 10))
+(println &quot;Prima:&quot; (:voti studente))
+(println &quot;Dopo: &quot; (:voti aggiornato))
+
+(defn media [xs] (/ (reduce + xs) (count xs)))
+(println &quot;Media di&quot; (:nome aggiornato) &quot;=&quot; (media (:voti aggiornato)))
+
+;; una sequenza infinita, calcolata solo quanto serve
+(def fib (map first (iterate (fn [[a b]] [b (+ a b)]) [0 1])))
+(println &quot;Fibonacci:&quot; (take 10 fib))
+
+;; -&gt;&gt; fa scorrere i dati da una funzione all'altra
+(-&gt;&gt; (range 1 21)
+     (filter even?)
+     (map #(* % %))
+     (reduce +)
+     (println &quot;Somma dei quadrati pari fino a 20:&quot;))
+
+;; un atom è il modo controllato di cambiare uno stato
+(def contatore (atom 0))
+(dotimes [_ 5] (swap! contatore inc))
+(println &quot;Contatore:&quot; @contatore)
+</pre>
+<h2>Curiosità</h2><p><b>Tre iniziali nel nome.</b> Si pronuncia come «closure», chiusura, e contiene la C di C#, la L di Lisp e la J di Java.</p><p><b>Programmare in amaca.</b> In una conferenza rimasta famosa Rich Hickey consiglia di pensare a lungo, magari sdraiati su un'amaca, prima di scrivere codice.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../haskell/">Haskell</a></li><li><a href="../ocaml/">OCaml</a></li><li><a href="../erlang/">Erlang</a></li><li><a href="../elixir/">Elixir</a></li><li><a href="../fsharp/">F#</a></li><li><a href="../gleam/">Gleam</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Clojure">Clojure su Wikipedia</a></p></main></div></body></html>

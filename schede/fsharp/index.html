@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F#: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="La famiglia ML sulla piattaforma .NET. Don Syme lo sviluppa a Microsoft Research, a Cambridge, partendo da OCaml; la prima versione esce nel 2005. Porta…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/fsharp/">
+<meta property="og:title" content="F#: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="La famiglia ML sulla piattaforma .NET. Don Syme lo sviluppa a Microsoft Research, a Cambridge, partendo da OCaml; la prima versione esce nel 2005. Porta…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/fsharp/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f7fafc;color:#14232e;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#378bba;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #14232e}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › F#</nav><main><h1>F#</h1><p class="t">La famiglia ML sulla piattaforma .NET.</p>
+<dl><dt>Categoria</dt><dd>Funzionali</dd><dt>Anno</dt><dd>2005</dd><dt>Creato da</dt><dd>Don Syme (Microsoft Research, Cambridge)</dd><dt>Usato per</dt><dd>Finanza, analisi dati, .NET</dd><dt>Parentela</dt><dd>Derivato da <a href="../ocaml/">OCaml</a>, portato su .NET con idee di <a href="../csharp/">C#</a></dd></dl>
+<a class="b" href="../../#fsharp">Apri la scheda completa</a>
+<h2>Storia</h2><p>Don Syme lo sviluppa a Microsoft Research, a Cambridge, partendo da OCaml; la prima versione esce nel 2005. Porta la programmazione funzionale su .NET, con accesso a tutte le librerie di C#. Ha reso popolare l'operatore pipe |&gt;, poi copiato da molti altri linguaggi, ed è usato soprattutto in finanza e nell'analisi dei dati.</p><h2>A cosa serve</h2><p>Si usa in finanza, analisi dei dati, calcoli scientifici e servizi .NET, quando si vuole codice breve e tipi sicuri. Può usare tutte le librerie di C#. È molto meno diffuso di C#, quindi ci sono meno esempi e meno offerte di lavoro.</p>
+<h2>Pregi</h2><ul><li>Conciso: tipi dedotti quasi ovunque</li><li>Usa tutte le librerie .NET</li><li>Ottimo per dati e calcoli, con le unità di misura nei tipi</li></ul><h2>Difetti</h2><ul><li>Molto meno diffuso di C#, anche dentro .NET</li><li>Strumenti spesso in ritardo rispetto a C#</li><li>L'ordine dei file nel progetto conta</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// F#: funzioni, pipe |&gt; e unità di misura controllate dai tipi
+[&lt;Measure&gt;] type km
+[&lt;Measure&gt;] type h
+
+let velocita (d: float&lt;km&gt;) (t: float&lt;h&gt;) = d / t
+
+type Studente = { Nome: string; Voti: int list }
+
+let classe =
+    [ { Nome = &quot;Anna&quot;; Voti = [8; 9; 7] }
+      { Nome = &quot;Luca&quot;; Voti = [6; 5; 7] } ]
+
+classe
+|&gt; List.map (fun s -&gt; s.Nome, List.averageBy float s.Voti)
+|&gt; List.iter (fun (nome, media) -&gt; printfn &quot;%s: %.1f&quot; nome media)
+
+printfn &quot;%A&quot; (velocita 120.0&lt;km&gt; 1.5&lt;h&gt;)
+
+// Risultato:
+// Anna: 8.0
+// Luca: 6.0
+// 80.0</pre>
+<h2>Curiosità</h2><p><b>Metri e secondi.</b> Il compilatore conosce le unità di misura: sommare metri e secondi è un errore. La sonda Mars Climate Orbiter, nel 1999, andò persa proprio per unità confuse.</p><p><b>F sta per divertimento.</b> Secondo i suoi autori la F sta per «fun», divertimento.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../haskell/">Haskell</a></li><li><a href="../ocaml/">OCaml</a></li><li><a href="../erlang/">Erlang</a></li><li><a href="../elixir/">Elixir</a></li><li><a href="../clojure/">Clojure</a></li><li><a href="../gleam/">Gleam</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=F%20sharp">F# su Wikipedia</a></p></main></div></body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mojo: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="La sintassi di Python, la velocità dell'hardware. Chris Lattner, creatore di LLVM e di Swift, lo presenta nel 2023 con la sua azienda Modular. Mojo usa…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/mojo/">
+<meta property="og:title" content="Mojo: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="La sintassi di Python, la velocità dell'hardware. Chris Lattner, creatore di LLVM e di Swift, lo presenta nel 2023 con la sua azienda Modular. Mojo usa…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/mojo/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#0b0b0f;color:#f2f2f2;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#ff5a1f;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #f2f2f2}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Mojo</nav><main><h1>Mojo</h1><p class="t">La sintassi di Python, la velocità dell'hardware.</p>
+<dl><dt>Categoria</dt><dd>Dati, scienza e calcolo</dd><dt>Anno</dt><dd>2023</dd><dt>Creato da</dt><dd>Chris Lattner e l'azienda Modular</dd><dt>Usato per</dt><dd>Intelligenza artificiale, calcolo veloce</dd><dt>Parentela</dt><dd>Derivato da <a href="../python/">Python</a>, da cui prende la scrittura, e da <a href="../rust/">Rust</a>, da cui prende il controllo della memoria</dd></dl>
+<a class="b" href="../../#mojo">Apri la scheda completa</a>
+<h2>Storia</h2><p>Chris Lattner, creatore di LLVM e di Swift, lo presenta nel 2023 con la sua azienda Modular. Mojo usa una sintassi molto vicina a Python ma aggiunge tipi, compilazione e controllo della memoria, per sfruttare processori e schede grafiche nei calcoli dell'intelligenza artificiale. I suoi file possono avere come estensione perfino l'emoji del fuoco: .🔥</p><h2>A cosa serve</h2><p>Si usa per scrivere calcoli di intelligenza artificiale che sfruttano al massimo processori e schede grafiche, restando vicini a Python. È ancora giovane: cambia spesso e alcune parti non sono libere.</p>
+<h2>Pregi</h2><ul><li>Familiare per chi conosce Python</li><li>Compilato e molto veloce, su CPU e GPU</li><li>Pensato per l'intelligenza artificiale</li></ul><h2>Difetti</h2><ul><li>Giovanissimo e ancora in evoluzione</li><li>Non tutto il codice Python funziona già</li><li>Strumenti e licenze ancora in definizione</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice"># Mojo: sintassi alla Python, ma con tipi e compilazione
+from std.math import sqrt
+
+def fattoriale(n: Int) -&gt; Int:
+    var risultato = 1
+    for i in range(2, n + 1):
+        risultato *= i
+    return risultato
+
+struct Punto:
+    var x: Float64
+    var y: Float64
+
+    def __init__(out self, x: Float64, y: Float64):
+        self.x = x
+        self.y = y
+
+    def distanza(self) -&gt; Float64:
+        return sqrt(self.x * self.x + self.y * self.y)
+
+def main():
+    print(&quot;10! =&quot;, fattoriale(10))
+    var p = Punto(3.0, 4.0)
+    print(&quot;Distanza dall'origine:&quot;, p.distanza())
+
+# Risultato:
+# 10! = 3628800
+# Distanza dall'origine: 5.0</pre>
+<h2>Curiosità</h2><p><b>Un portafortuna.</b> In inglese «mojo» è un amuleto, o un potere magico.</p><p><b>Migliaia di volte Python.</b> Fu presentato con una prova in cui superava Python di 35.000 volte: un calcolo scelto apposta, il disegno dell'insieme di Mandelbrot.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../sql/">SQL</a></li><li><a href="../matlab/">MATLAB</a></li><li><a href="../r/">R</a></li><li><a href="../julia/">Julia</a></li><li><a href="../wolfram/">Wolfram</a></li><li><a href="../excel/">Excel</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Mojo%20(linguaggio%20di%20programmazione)">Mojo su Wikipedia</a></p></main></div></body></html>

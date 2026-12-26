@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swift: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il successore moderno di Objective-C. Chris Lattner inizia a progettarlo in Apple nel 2010 e viene presentato a sorpresa nel 2014. È open source dal 2015…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/swift/">
+<meta property="og:title" content="Swift: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il successore moderno di Objective-C. Chris Lattner inizia a progettarlo in Apple nel 2010 e viene presentato a sorpresa nel 2014. È open source dal 2015…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/swift/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f2f2f7;color:#1c1c1e;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#f05138;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1c1c1e}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Swift</nav><main><h1>Swift</h1><p class="t">Il successore moderno di Objective-C.</p>
+<dl><dt>Categoria</dt><dd>Applicazioni e app</dd><dt>Anno</dt><dd>2014</dd><dt>Creato da</dt><dd>Apple (Chris Lattner)</dd><dt>Usato per</dt><dd>App per iPhone, iPad, Mac</dd></dl>
+<a class="b" href="../../#swift">Apri la scheda completa</a>
+<h2>Storia</h2><p>Chris Lattner inizia a progettarlo in Apple nel 2010 e viene presentato a sorpresa nel 2014. È open source dal 2015 e oggi, con SwiftUI, è la via principale per creare app Apple.</p><h2>A cosa serve</h2><p>Serve per creare app per iPhone, iPad, Mac, Apple Watch e Apple TV, insieme a SwiftUI per le interfacce. Si usa anche per alcuni servizi su server Linux. Fuori dal mondo Apple è poco diffuso.</p>
+<h2>Pregi</h2><ul><li>Sintassi pulita e moderna</li><li>Sicuro: gestisce bene i valori mancanti</li><li>Prestazioni ottime</li></ul><h2>Difetti</h2><ul><li>Fuori dal mondo Apple si usa poco</li><li>È cambiato molto nelle prime versioni</li><li>Compilazione a volte lenta</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// Swift: enum, struct e closure
+enum Seme: String, CaseIterable {
+    case cuori = &quot;♥&quot;, quadri = &quot;♦&quot;, fiori = &quot;♣&quot;, picche = &quot;♠&quot;
+}
+
+struct Carta {
+    let valore: Int
+    let seme: Seme
+    var descrizione: String { &quot;\(valore)\(seme.rawValue)&quot; }
+}
+
+let mazzo = Seme.allCases.flatMap { s in (1...3).map { Carta(valore: $0, seme: s) } }
+print(&quot;Carte:&quot;, mazzo.map(\.descrizione).joined(separator: &quot; &quot;))
+print(&quot;Carte da 3:&quot;, mazzo.filter { $0.valore == 3 }.count)
+</pre>
+<h2>Curiosità</h2><p><b>Un nome già preso.</b> Esisteva già un Swift, un linguaggio per i supercomputer: i due convivono ancora.</p><p><b>Variabili con le faccine.</b> I nomi possono contenere emoji: 🐶 è un nome di variabile valido.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../java/">Java</a></li><li><a href="../csharp/">C#</a></li><li><a href="../vb/">Visual Basic</a></li><li><a href="../kotlin/">Kotlin</a></li><li><a href="../dart/">Dart</a></li><li><a href="../scala/">Scala</a></li><li><a href="../groovy/">Groovy</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Swift%20(linguaggio%20di%20programmazione)">Swift su Wikipedia</a></p></main></div></body></html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elixir: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Le idee di Erlang con una sintassi gentile. José Valim, che lavorava su Ruby on Rails, lo crea nel 2012 sulla macchina virtuale di Erlang, nata per le…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/elixir/">
+<meta property="og:title" content="Elixir: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Le idee di Erlang con una sintassi gentile. José Valim, che lavorava su Ruby on Rails, lo crea nel 2012 sulla macchina virtuale di Erlang, nata per le…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/elixir/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#fbf8fd;color:#2a1236;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#4e2a8e;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #2a1236}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Elixir</nav><main><h1>Elixir</h1><p class="t">Le idee di Erlang con una sintassi gentile.</p>
+<dl><dt>Categoria</dt><dd>Funzionali</dd><dt>Anno</dt><dd>2012</dd><dt>Creato da</dt><dd>José Valim</dd><dt>Usato per</dt><dd>Sistemi in tempo reale, chat, backend</dd></dl>
+<a class="b" href="../../#elixir">Apri la scheda completa</a>
+<h2>Storia</h2><p>José Valim, che lavorava su Ruby on Rails, lo crea nel 2012 sulla macchina virtuale di Erlang, nata per le centrali telefoniche. Ne eredita la capacità di gestire moltissime connessioni senza crollare.</p><h2>A cosa serve</h2><p>Si usa per servizi web e applicazioni in tempo reale: chat, notifiche, giochi online, sistemi che devono reggere molti utenti senza cadere, spesso con il framework Phoenix. È piacevole da scrivere. Per calcoli numerici pesanti o app per telefono si sceglie altro.</p>
+<h2>Pregi</h2><ul><li>Gestisce benissimo tanti utenti insieme</li><li>Se un pezzo si rompe, il resto continua</li><li>Sintassi leggibile, con la pipe |&gt;</li></ul><h2>Difetti</h2><ul><li>Community piccola</li><li>Pochi posti di lavoro</li><li>Programmazione funzionale: serve cambiare mentalità</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">defmodule Saluto do
+  def ciao(nome), do: &quot;Ciao, #{nome}!&quot;
+end
+
+[&quot;Ada&quot;, &quot;Grace&quot;, &quot;José&quot;]
+|&gt; Enum.map(&amp;Saluto.ciao/1)
+|&gt; Enum.each(&amp;IO.puts/1)
+</pre>
+<h2>Curiosità</h2><p><b>Due milioni su un computer.</b> Nel 2015 gli autori di Phoenix tennero aperte due milioni di connessioni su un solo server.</p><p><b>Cinque milioni in chat.</b> Nel 2017 Discord raccontò di gestire con Elixir quasi cinque milioni di persone collegate insieme.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../haskell/">Haskell</a></li><li><a href="../ocaml/">OCaml</a></li><li><a href="../erlang/">Erlang</a></li><li><a href="../clojure/">Clojure</a></li><li><a href="../fsharp/">F#</a></li><li><a href="../gleam/">Gleam</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Elixir%20(linguaggio%20di%20programmazione)">Elixir su Wikipedia</a></p></main></div></body></html>

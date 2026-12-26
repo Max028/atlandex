@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruby: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Pensato per la felicità del programmatore. Yukihiro Matsumoto lo pubblica in Giappone nel 1995 con l'obiettivo dichiarato di rendere felici i…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/ruby/">
+<meta property="og:title" content="Ruby: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Pensato per la felicità del programmatore. Yukihiro Matsumoto lo pubblica in Giappone nel 1995 con l'obiettivo dichiarato di rendere felici i…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/ruby/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#fdf3f1;color:#2b0d0b;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#b3261e;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #2b0d0b}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Ruby</nav><main><h1>Ruby</h1><p class="t">Pensato per la felicità del programmatore.</p>
+<dl><dt>Categoria</dt><dd>Web</dd><dt>Anno</dt><dd>1995</dd><dt>Creato da</dt><dd>Yukihiro «Matz» Matsumoto</dd><dt>Usato per</dt><dd>Siti web con Ruby on Rails</dd></dl>
+<a class="b" href="../../#ruby">Apri la scheda completa</a>
+<h2>Storia</h2><p>Yukihiro Matsumoto lo pubblica in Giappone nel 1995 con l'obiettivo dichiarato di rendere felici i programmatori. Il boom arriva nel 2004 con Ruby on Rails, il framework su cui sono nati GitHub e Shopify.</p><h2>A cosa serve</h2><p>Si usa soprattutto con Ruby on Rails per costruire siti e applicazioni web in fretta, e per script e strumenti di automazione. È piacevole da leggere e da scrivere. È meno veloce di altri linguaggi e oggi meno richiesto di qualche anno fa.</p>
+<h2>Pregi</h2><ul><li>Codice elegante, quasi in inglese</li><li>Rails rende velocissimo creare un sito</li><li>Community affezionata e gentile</li></ul><h2>Difetti</h2><ul><li>Prestazioni modeste</li><li>Popolarità in calo</li><li>Troppa «magia» nei progetti grandi</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice"># Ruby: blocchi, simboli e classi aperte
+class Integer
+  def fattoriale = (1..self).reduce(1, :*)
+end
+
+puts &quot;20! = #{20.fattoriale}&quot;
+
+frutti = %w[mela pera kiwi banana]
+frutti.each_with_index { |f, i| puts &quot;#{i + 1}. #{f.capitalize}&quot; }
+p frutti.group_by(&amp;:size)
+puts &quot;Ruby #{RUBY_VERSION}&quot;
+</pre>
+<h2>Curiosità</h2><p><b>Rubino o corallo.</b> Il nome fu scelto prima di scrivere una riga di codice. L'altro candidato era Coral.</p><p><b>Un regalo di Natale.</b> Dal 2013 ogni anno la nuova versione esce il 25 dicembre.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../javascript/">JavaScript</a></li><li><a href="../php/">PHP</a></li><li><a href="../actionscript/">ActionScript</a></li><li><a href="../typescript/">TypeScript</a></li><li><a href="../elm/">Elm</a></li><li><a href="../purescript/">PureScript</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Ruby%20(linguaggio%20di%20programmazione)">Ruby su Wikipedia</a></p></main></div></body></html>

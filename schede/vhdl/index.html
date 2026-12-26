@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VHDL: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Non si scrive un programma: si descrive un circuito. Nasce negli anni '80 per il Dipartimento della Difesa americano, che voleva documentare in modo…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/vhdl/">
+<meta property="og:title" content="VHDL: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Non si scrive un programma: si descrive un circuito. Nasce negli anni '80 per il Dipartimento della Difesa americano, che voleva documentare in modo…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/vhdl/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#0c1410;color:#d6f5df;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#39d98a;color:#111;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #d6f5df}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › VHDL</nav><main><h1>VHDL</h1><p class="t">Non si scrive un programma: si descrive un circuito.</p>
+<dl><dt>Categoria</dt><dd>Linguaggi speciali</dd><dt>Anno</dt><dd>1987</dd><dt>Creato da</dt><dd>Dipartimento della Difesa USA, poi standard IEEE 1076</dd><dt>Usato per</dt><dd>Progettare chip e circuiti digitali (FPGA)</dd><dt>Parentela</dt><dd>Derivato da <a href="../ada/">Ada</a>, da cui prende gran parte della scrittura</dd></dl>
+<a class="b" href="../../#vhdl">Apri la scheda completa</a>
+<h2>Storia</h2><p>Nasce negli anni '80 per il Dipartimento della Difesa americano, che voleva documentare in modo preciso i circuiti dei suoi fornitori; nel 1987 diventa lo standard IEEE 1076, con una sintassi presa da Ada. Con VHDL si descrivono porte logiche, registri e interi processori: un programma di sintesi trasforma la descrizione in un circuito vero, su un chip FPGA o in fabbrica. È molto usato nelle università e nell'industria europea; il suo rivale è Verilog.</p><h2>A cosa serve</h2><p>Non dà istruzioni da eseguire una dopo l'altra: descrive circuiti, con segnali che lavorano tutti insieme. Si usa per progettare chip, programmare schede FPGA, simulare un circuito prima di costruirlo, nelle telecomunicazioni, nell'automotive e nei corsi di elettronica. Non serve per scrivere programmi per un computer.</p>
+<h2>Pregi</h2><ul><li>Descrive hardware reale, non software</li><li>Rigoroso: tanti errori fermati presto</li><li>Standard aperto, usato in tutto il mondo</li></ul><h2>Difetti</h2><ul><li>Verboso</li><li>Bisogna pensare in parallelo: tutto succede insieme</li><li>Strumenti di sintesi pesanti e spesso commerciali</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">-- VHDL: un contatore a 4 bit, cioè un piccolo circuito
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity contatore is
+  port (
+    clk    : in  std_logic;                 -- il segnale di clock
+    reset  : in  std_logic;
+    valore : out unsigned(3 downto 0)       -- 4 fili d'uscita
+  );
+end entity;
+
+architecture comportamento of contatore is
+  signal n : unsigned(3 downto 0) := (others =&gt; '0');
+begin
+  process (clk)
+  begin
+    if rising_edge(clk) then                -- a ogni fronte di salita
+      if reset = '1' then
+        n &lt;= (others =&gt; '0');
+      else
+        n &lt;= n + 1;                         -- dopo 15 torna a 0
+      end if;
+    end if;
+  end process;
+  valore &lt;= n;
+end architecture;
+
+-- Risultato: in simulazione l'uscita vale 0, 1, 2 … 15, 0, 1 …
+-- un passo a ogni battito del clock. Sintetizzato su un FPGA
+-- diventa quattro flip-flop e un sommatore.</pre>
+<h2>Curiosità</h2><p><b>Una sigla dentro la sigla.</b> La V sta per VHSIC, che è a sua volta una sigla: «circuiti integrati ad altissima velocità».</p><p><b>Né zero né uno.</b> Nel tipo più usato, std_logic, un filo può avere nove valori: oltre a 0 e 1 c'è «sconosciuto», «scollegato», «non importa»…</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../regex/">Regex</a></li><li><a href="../glsl/">GLSL</a></li><li><a href="../ladder/">Ladder</a></li><li><a href="../lean/">Lean</a></li><li><a href="../solidity/">Solidity</a></li><li><a href="../mermaid/">Mermaid</a></li><li><a href="../jq/">jq</a></li><li><a href="../graphql/">GraphQL</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=VHDL">VHDL su Wikipedia</a></p></main></div></body></html>

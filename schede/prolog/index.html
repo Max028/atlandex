@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prolog: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Dici cosa è vero, e il computer trova le risposte. Alain Colmerauer e Philippe Roussel lo creano nel 1972 a Marsiglia, partendo dagli studi sulla logica…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/prolog/">
+<meta property="og:title" content="Prolog: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Dici cosa è vero, e il computer trova le risposte. Alain Colmerauer e Philippe Roussel lo creano nel 1972 a Marsiglia, partendo dagli studi sulla logica…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/prolog/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f5f8fb;color:#14263a;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#c4161c;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #14263a}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Prolog</nav><main><h1>Prolog</h1><p class="t">Dici cosa è vero, e il computer trova le risposte.</p>
+<dl><dt>Categoria</dt><dd>Le origini</dd><dt>Anno</dt><dd>1972</dd><dt>Creato da</dt><dd>Alain Colmerauer e Philippe Roussel (Marsiglia), dalle idee di Robert Kowalski</dd><dt>Usato per</dt><dd>Intelligenza artificiale, logica, linguistica</dd></dl>
+<a class="b" href="../../#prolog">Apri la scheda completa</a>
+<h2>Storia</h2><p>Alain Colmerauer e Philippe Roussel lo creano nel 1972 a Marsiglia, partendo dagli studi sulla logica di Robert Kowalski a Edimburgo. In Prolog non si scrivono istruzioni: si descrivono fatti e regole, poi si fanno domande, e il sistema cerca da solo tutte le risposte. Negli anni '80 è al centro del progetto giapponese dei computer di quinta generazione.</p><h2>A cosa serve</h2><p>Si usa per problemi fatti di regole e di ricerca di soluzioni: sistemi esperti, verifica di regole, pianificazione, analisi del linguaggio, rompicapo come il sudoku. Si insegna nei corsi di intelligenza artificiale e di logica. Non è adatto a programmi con interfacce grafiche o calcoli numerici pesanti.</p>
+<h2>Pregi</h2><ul><li>Ideale per regole, logica e ricerca di soluzioni</li><li>Programmi molto brevi per problemi complessi</li><li>Backtracking automatico: trova tutte le risposte</li></ul><h2>Difetti</h2><ul><li>Un modo di pensare molto diverso dal solito</li><li>Facile scrivere programmi che non finiscono mai</li><li>Poco adatto a interfacce e calcoli numerici</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">% Prolog: fatti, regole e domande
+genitore(anna, bruno).
+genitore(anna, carla).
+genitore(bruno, davide).
+genitore(carla, elena).
+
+% X è nonno o nonna di Z se è genitore di un genitore di Z
+nonno(X, Z) :- genitore(X, Y), genitore(Y, Z).
+
+% fratelli: stesso genitore, persone diverse
+fratelli(A, B) :- genitore(G, A), genitore(G, B), A \= B.
+
+:- initialization(main).
+main :-
+    forall(nonno(anna, N), (write(N), nl)),
+    ( fratelli(bruno, carla) -&gt; write(si) ; write(no) ), nl,
+    findall(F, genitore(anna, F), Figli),
+    write(Figli), nl.
+
+% Risultato:
+% davide
+% elena
+% si
+% [bruno,carla]</pre>
+<h2>Curiosità</h2><p><b>Un'idea della moglie.</b> Il nome lo suggerì la moglie di Philippe Roussel, uno dei due autori: sta per «programmation en logique».</p><p><b>Il papà di Erlang.</b> La prima versione di Erlang era scritta in Prolog, ma si rivelò troppo lenta per le centrali telefoniche.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../asm/">Assembly</a></li><li><a href="../fortran/">Fortran</a></li><li><a href="../lisp/">Lisp</a></li><li><a href="../algol/">ALGOL</a></li><li><a href="../cobol/">COBOL</a></li><li><a href="../basic/">BASIC</a></li><li><a href="../simula/">Simula</a></li><li><a href="../apl/">APL</a></li><li><a href="../pascal/">Pascal</a></li><li><a href="../forth/">Forth</a></li><li><a href="../smalltalk/">Smalltalk</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Prolog">Prolog su Wikipedia</a></p></main></div></body></html>

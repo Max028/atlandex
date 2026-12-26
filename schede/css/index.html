@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Colori, spazi e disposizione. Håkon Wium Lie lo propone nel 1994 lavorando al CERN, e la prima versione ufficiale esce nel 1996. Separa l'aspetto di una…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/css/">
+<meta property="og:title" content="CSS: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Colori, spazi e disposizione. Håkon Wium Lie lo propone nel 1994 lavorando al CERN, e la prima versione ufficiale esce nel 1996. Separa l'aspetto di una…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/css/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#fff6fb;color:#24123a;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#663399;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #24123a}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › CSS</nav><main><h1>CSS</h1><p class="t">Colori, spazi e disposizione.</p>
+<dl><dt>Categoria</dt><dd>Documenti e pagine</dd><dt>Anno</dt><dd>1996</dd><dt>Creato da</dt><dd>Håkon Wium Lie</dd><dt>Usato per</dt><dd>L'aspetto delle pagine web</dd></dl>
+<a class="b" href="../../#css">Apri la scheda completa</a>
+<h2>Storia</h2><p>Håkon Wium Lie lo propone nel 1994 lavorando al CERN, e la prima versione ufficiale esce nel 1996. Separa l'aspetto di una pagina dal suo contenuto: ogni trasformazione di questo sito, in fondo, è CSS.</p><h2>A cosa serve</h2><p>Non è un linguaggio di programmazione: non dà istruzioni da eseguire in ordine, ma regole che il browser applica. Serve a decidere l'aspetto delle pagine HTML: colori, caratteri, spazi, posizioni, animazioni, e come la pagina si adatta allo schermo del telefono o del computer. Chi fa siti lo usa sempre, insieme a HTML e JavaScript.</p>
+<h2>Pregi</h2><ul><li>Separa la grafica dal contenuto</li><li>Layout moderni potenti (grid, flex)</li><li>Animazioni senza programmare</li></ul><h2>Difetti</h2><ul><li>Comportamenti a volte imprevedibili</li><li>Centrare un elemento è un meme da anni</li><li>Non è un linguaggio di programmazione</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">/* CSS: queste regole si applicano alla scheda qui sotto */
+.scheda {
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg, #264de4, #2965f1);
+  color: white;
+  padding: 24px;
+  border-radius: 16px;
+  display: grid;
+  gap: 8px;
+  animation: entra 0.6s ease-out;
+}
+.scheda h2 { margin: 0; font-size: 28px; }
+.scheda span {
+  background: #ffffff33;
+  padding: 4px 10px;
+  border-radius: 99px;
+  justify-self: start;
+}
+@keyframes entra { from { transform: translateY(20px); opacity: 0; } }
+</pre>
+<h2>Curiosità</h2><p><b>Colori da mangiare.</b> Tra i nomi di colore ammessi ci sono papayawhip, peachpuff e lemonchiffon.</p><p><b>Un primato inatteso.</b> Il primo browser a rispettare quasi per intero i CSS 1 fu Internet Explorer 5, nel 2000. Quello per Mac.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../html/">HTML</a></li><li><a href="../latex/">LaTeX</a></li><li><a href="../markdown/">Markdown</a></li><li><a href="../bbcode/">BBCode</a></li><li><a href="../svg/">SVG</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=CSS">CSS su Wikipedia</a></p></main></div></body></html>

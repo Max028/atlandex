@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logo: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Una tartaruga che disegna mentre impari. Wally Feurzeig, Seymour Papert e Cynthia Solomon lo creano nel 1967 a Cambridge, nel Massachusetts, per insegnare…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/logo/">
+<meta property="og:title" content="Logo: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Una tartaruga che disegna mentre impari. Wally Feurzeig, Seymour Papert e Cynthia Solomon lo creano nel 1967 a Cambridge, nel Massachusetts, per insegnare…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/logo/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f4fbf4;color:#1e2b1e;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#2e8b57;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1e2b1e}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Logo</nav><main><h1>Logo</h1><p class="t">Una tartaruga che disegna mentre impari.</p>
+<dl><dt>Categoria</dt><dd>Per imparare e per gioco</dd><dt>Anno</dt><dd>1967</dd><dt>Creato da</dt><dd>Wally Feurzeig, Seymour Papert e Cynthia Solomon</dd><dt>Usato per</dt><dd>Scuola: geometria e primi programmi</dd><dt>Parentela</dt><dd>Derivato dal <a href="../lisp/">Lisp</a></dd></dl>
+<a class="b" href="../../#logo">Apri la scheda completa</a>
+<h2>Storia</h2><p>Wally Feurzeig, Seymour Papert e Cynthia Solomon lo creano nel 1967 a Cambridge, nel Massachusetts, per insegnare la matematica ai bambini. Il programma comanda una tartaruga, prima un piccolo robot sul pavimento e poi un triangolo sullo schermo, che lascia una traccia mentre si muove. Per decenni è stato il primo linguaggio nelle scuole di tutto il mondo, Italia compresa, ed è il nonno di Scratch.</p><h2>A cosa serve</h2><p>Oggi si usa per avvicinare bambini e ragazzi alla geometria e alla programmazione: si danno ordini alla tartaruga e si vede subito il disegno. Si trova in versioni gratuite e online, e in NetLogo, usato anche per simulazioni scientifiche. Per programmi veri si passa ad altro.</p>
+<h2>Pregi</h2><ul><li>Si vede subito cosa fa ogni istruzione</li><li>Insegna geometria e ragionamento insieme</li><li>Ha anche liste e ricorsione, come Lisp da cui deriva</li></ul><h2>Difetti</h2><ul><li>Quasi nessuno lo usa dopo la scuola</li><li>Tanti dialetti diversi</li><li>Lento e limitato per programmi grandi</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">; Logo: la tartaruga disegna mentre si muove
+; FD avanti, BK indietro, RT destra, LT sinistra,
+; PU penna su, PD penna giù, REPEAT ripeti, SETPC colore
+; (vanno bene anche AVANTI, DESTRA, RIPETI…)
+
+TO QUADRATO :LATO
+  REPEAT 4 [FD :LATO RT 90]
+END
+
+TO FIORE :N
+  REPEAT :N [QUADRATO 60 RT 360 / :N]
+END
+
+SETPC &quot;teal
+FIORE 12
+
+PU FD 120 PD
+SETPC &quot;orange
+REPEAT 5 [FD 40 RT 144]</pre>
+<h2>Curiosità</h2><p><b>Niente a che fare con i marchi.</b> Il nome viene dal greco «logos», parola: voleva essere il linguaggio delle parole, non solo dei numeri.</p><p><b>La tartaruga in Python.</b> La stessa tartaruga vive ancora in Python: basta scrivere import turtle.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../scratch/">Scratch</a></li><li><a href="../sonicpi/">Sonic Pi</a></li><li><a href="../brainfuck/">Brainfuck</a></li><li><a href="../holyc/">HolyC</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Logo%20(informatica)">Logo su Wikipedia</a></p></main></div></body></html>

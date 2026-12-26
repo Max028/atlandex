@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erlang: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Lascia che si guasti: qualcuno lo farà ripartire. Joe Armstrong, Robert Virding e Mike Williams lo sviluppano dal 1986 nei laboratori Ericsson per le…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/erlang/">
+<meta property="og:title" content="Erlang: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Lascia che si guasti: qualcuno lo farà ripartire. Joe Armstrong, Robert Virding e Mike Williams lo sviluppano dal 1986 nei laboratori Ericsson per le…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/erlang/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#ffffff;color:#2a1a1d;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#a90533;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #2a1a1d}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Erlang</nav><main><h1>Erlang</h1><p class="t">Lascia che si guasti: qualcuno lo farà ripartire.</p>
+<dl><dt>Categoria</dt><dd>Funzionali</dd><dt>Anno</dt><dd>1986</dd><dt>Creato da</dt><dd>Joe Armstrong, Robert Virding e Mike Williams (Ericsson)</dd><dt>Usato per</dt><dd>Telecomunicazioni, messaggistica, sistemi sempre accesi</dd></dl>
+<a class="b" href="../../#erlang">Apri la scheda completa</a>
+<h2>Storia</h2><p>Joe Armstrong, Robert Virding e Mike Williams lo sviluppano dal 1986 nei laboratori Ericsson per le centrali telefoniche, che non devono fermarsi mai. Un programma Erlang è fatto di migliaia di piccoli processi che si scambiano messaggi; se uno si guasta, un supervisore lo fa ripartire. Diventa open source nel 1998 e oggi regge WhatsApp, RabbitMQ e la macchina virtuale BEAM su cui girano anche Elixir e Gleam.</p><h2>A cosa serve</h2><p>Si usa per sistemi che non devono fermarsi mai: messaggistica, telecomunicazioni, code di messaggi, server di giochi online. Regge milioni di connessioni insieme e ripara da solo i propri guasti. Non è adatto a calcoli numerici pesanti; per progetti nuovi molti preferiscono Elixir, che gira sulla stessa macchina.</p>
+<h2>Pregi</h2><ul><li>Milioni di processi leggeri in parallelo</li><li>Si aggiorna senza spegnersi</li><li>Tolleranza ai guasti integrata (OTP)</li></ul><h2>Difetti</h2><ul><li>Sintassi insolita, ereditata da Prolog</li><li>Lento nei calcoli numerici</li><li>Stringhe scomode da gestire</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">%% Erlang: processi che si scambiano messaggi
+-module(ping).
+-export([main/0]).
+
+conta(0) -&gt; 0;
+conta(N) -&gt; N + conta(N - 1).
+
+eco() -&gt;
+    receive
+        {Da, Testo} -&gt;
+            Da ! {self(), string:uppercase(Testo)},
+            eco()
+    end.
+
+main() -&gt;
+    io:format(&quot;Somma da 1 a 10: ~p~n&quot;, [conta(10)]),
+    Pid = spawn(fun eco/0),
+    Pid ! {self(), &quot;ciao&quot;},
+    receive
+        {Pid, Risposta} -&gt; io:format(&quot;Il processo risponde: ~s~n&quot;, [Risposta])
+    end,
+    Quadrati = [X * X || X &lt;- lists:seq(1, 5)],
+    io:format(&quot;Quadrati: ~p~n&quot;, [Quadrati]).
+
+%% Risultato:
+%% Somma da 1 a 10: 55
+%% Il processo risponde: CIAO
+%% Quadrati: [1,4,9,16,25]</pre>
+<h2>Curiosità</h2><p><b>Un nome, due motivi.</b> Ricorda Agner Krarup Erlang, il matematico danese che studiò il traffico telefonico, ma è anche l'abbreviazione di «Ericsson Language».</p><p><b>Il film.</b> Nel 1990 gli autori girarono «Erlang: The Movie», un video in cui si telefonano e correggono un errore della centrale mentre la chiamata continua.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../haskell/">Haskell</a></li><li><a href="../ocaml/">OCaml</a></li><li><a href="../elixir/">Elixir</a></li><li><a href="../clojure/">Clojure</a></li><li><a href="../fsharp/">F#</a></li><li><a href="../gleam/">Gleam</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Erlang%20(linguaggio%20di%20programmazione)">Erlang su Wikipedia</a></p></main></div></body></html>

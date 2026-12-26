@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INI: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il file di configurazione più semplice e più vecchio. I file INI si diffondono con MS-DOS e con Windows 1.0, nel 1985: sezioni tra parentesi quadre e…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/ini/">
+<meta property="og:title" content="INI: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il file di configurazione più semplice e più vecchio. I file INI si diffondono con MS-DOS e con Windows 1.0, nel 1985: sezioni tra parentesi quadre e…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/ini/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#ececec;color:#000000;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#000080;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #000000}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › INI</nav><main><h1>INI</h1><p class="t">Il file di configurazione più semplice e più vecchio.</p>
+<dl><dt>Categoria</dt><dd>Dati e configurazione</dd><dt>Anno</dt><dd>1985</dd><dt>Creato da</dt><dd>Microsoft (MS-DOS e Windows); mai uno standard ufficiale</dd><dt>Usato per</dt><dd>File di configurazione semplici</dd></dl>
+<a class="b" href="../../#ini">Apri la scheda completa</a>
+<h2>Storia</h2><p>I file INI si diffondono con MS-DOS e con Windows 1.0, nel 1985: sezioni tra parentesi quadre e righe chiave = valore. Windows li ha usati per anni per i suoi programmi (WIN.INI, SYSTEM.INI), poi li ha in gran parte sostituiti con il Registro. Non c'è mai stato uno standard ufficiale, ma sono ancora ovunque, per esempio nella configurazione di PHP, di Git e di molti giochi; TOML ne è il discendente con regole precise.</p><h2>A cosa serve</h2><p>Non è un linguaggio di programmazione: è un formato per i file di impostazioni, con sezioni e righe chiave = valore. Lo si trova ancora nella configurazione di PHP, di Git, di molti giochi e programmi Windows. Non ha regole ufficiali, quindi ogni programma lo legge un po' a modo suo; per progetti nuovi si usa spesso TOML.</p>
+<h2>Pregi</h2><ul><li>Leggibilissimo</li><li>Facile da modificare a mano</li><li>Letto da quasi ogni linguaggio</li></ul><h2>Difetti</h2><ul><li>Nessuno standard: ogni programma lo legge a modo suo</li><li>Solo testo: niente veri numeri, liste o date</li><li>Nessun livello oltre alle sezioni</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">; INI: sezioni tra parentesi quadre, poi chiave = valore
+; le righe che iniziano con ; sono commenti
+
+[gioco]
+titolo = Avventura nel castello
+versione = 1.2
+
+[video]
+risoluzione = 1920x1080
+schermo_intero = si
+volume_musica = 70
+
+[giocatore]
+nome = Ada
+livello = 3</pre>
+<h2>Curiosità</h2><p><b>Ancora in Windows.</b> Nella cartella di Windows ci sono ancora win.ini e system.ini: servono ai vecchi programmi a 16 bit.</p><p><b>Il file che compare da solo.</b> Il file desktop.ini, che spunta sulla scrivania quando si mostrano i file nascosti, ricorda l'icona e l'aspetto di una cartella.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../xml/">XML</a></li><li><a href="../json/">JSON</a></li><li><a href="../yaml/">YAML</a></li><li><a href="../toml/">TOML</a></li><li><a href="../csv/">CSV</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=File%20INI">INI su Wikipedia</a></p></main></div></body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lua: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Piccolo, veloce, da infilare ovunque. Nasce nel 1993 alla Pontificia Università Cattolica di Rio de Janeiro; «lua» in portoghese significa luna. È pensato…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/lua/">
+<meta property="og:title" content="Lua: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Piccolo, veloce, da infilare ovunque. Nasce nel 1993 alla Pontificia Università Cattolica di Rio de Janeiro; «lua» in portoghese significa luna. È pensato…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/lua/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#000050;color:#f2f2ff;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#9aa8ff;color:#111;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #f2f2ff}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Lua</nav><main><h1>Lua</h1><p class="t">Piccolo, veloce, da infilare ovunque.</p>
+<dl><dt>Categoria</dt><dd>Script e automazione</dd><dt>Anno</dt><dd>1993</dd><dt>Creato da</dt><dd>PUC-Rio (Ierusalimschy, de Figueiredo, Celes)</dd><dt>Usato per</dt><dd>Videogiochi, plugin, sistemi integrati</dd></dl>
+<a class="b" href="../../#lua">Apri la scheda completa</a>
+<h2>Storia</h2><p>Nasce nel 1993 alla Pontificia Università Cattolica di Rio de Janeiro; «lua» in portoghese significa luna. È pensato per vivere dentro altri programmi ed è il linguaggio di Roblox e di tante mod per videogiochi.</p><h2>A cosa serve</h2><p>Si usa dentro altri programmi per renderli personalizzabili: script e mod di videogiochi, configurazione di editor come Neovim, plugin di programmi, piccoli dispositivi. È minuscolo, veloce e si impara in poco tempo. Da solo ha poche librerie: dà il meglio dentro un programma che lo ospita.</p>
+<h2>Pregi</h2><ul><li>Leggerissimo e velocissimo</li><li>Facile da integrare in altri programmi</li><li>Sintassi semplice</li></ul><h2>Difetti</h2><ul><li>Libreria standard minimale</li><li>Gli array partono da 1</li><li>Da solo, fuori da un programma ospite, si usa poco</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">-- Lua 5.4: tabelle, funzioni e metatabelle
+local Vettore = {}
+Vettore.__index = Vettore
+Vettore.__add = function(a, b) return Vettore.new(a.x + b.x, a.y + b.y) end
+Vettore.__tostring = function(v) return &quot;(&quot; .. v.x .. &quot;, &quot; .. v.y .. &quot;)&quot; end
+function Vettore.new(x, y) return setmetatable({x = x, y = y}, Vettore) end
+
+local s = Vettore.new(1, 2) + Vettore.new(3, 4)
+print(&quot;Somma dei vettori: &quot; .. tostring(s))
+
+local voti = {matematica = 8, storia = 7, inglese = 9}
+local somma = 0
+for materia, voto in pairs(voti) do somma = somma + voto end
+print(&quot;Media: &quot; .. somma / 3)
+print(_VERSION)
+</pre>
+<h2>Curiosità</h2><p><b>Prima il sole, poi la luna.</b> Uno dei suoi antenati si chiamava SOL: in portoghese vuol dire sole.</p><p><b>Nato da un divieto.</b> Fino al 1992 il Brasile limitava l'importazione di computer e programmi: conveniva costruirsi gli strumenti in casa.</p><p><b>Si conta da uno.</b> Le liste cominciano dalla posizione 1, mentre in quasi tutti gli altri linguaggi si parte da 0.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../perl/">Perl</a></li><li><a href="../bash/">Bash</a></li><li><a href="../python/">Python</a></li><li><a href="../powershell/">PowerShell</a></li><li><a href="../awk/">AWK</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Lua%20(linguaggio%20di%20programmazione)">Lua su Wikipedia</a></p></main></div></body></html>

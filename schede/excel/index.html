@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il linguaggio più usato al mondo, anche da chi non lo sa. Le formule nascono con VisiCalc, il primo foglio di calcolo, nel 1979, e Microsoft Excel le…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/excel/">
+<meta property="og:title" content="Excel: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il linguaggio più usato al mondo, anche da chi non lo sa. Le formule nascono con VisiCalc, il primo foglio di calcolo, nel 1979, e Microsoft Excel le…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/excel/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f3f6f3;color:#1f2a1f;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#00842f;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1f2a1f}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Excel</nav><main><h1>Excel</h1><p class="t">Il linguaggio più usato al mondo, anche da chi non lo sa.</p>
+<dl><dt>Categoria</dt><dd>Dati, scienza e calcolo</dd><dt>Anno</dt><dd>1985</dd><dt>Creato da</dt><dd>Microsoft; le formule nascono con VisiCalc (1979)</dd><dt>Usato per</dt><dd>Fogli di calcolo, conti, analisi</dd></dl>
+<a class="b" href="../../#excel">Apri la scheda completa</a>
+<h2>Storia</h2><p>Le formule nascono con VisiCalc, il primo foglio di calcolo, nel 1979, e Microsoft Excel le rende universali dal 1985. Si scrivono nelle celle, cominciano con «=» e si ricalcolano da sole quando cambia un valore: è programmazione senza che sembri. Con le funzioni LET e LAMBDA, arrivate negli ultimi anni, sono diventate un linguaggio di programmazione completo; in Excel in italiano anche i nomi delle funzioni sono tradotti.</p><h2>A cosa serve</h2><p>Serve a fare calcoli sulle tabelle senza scrivere un programma: bilanci, preventivi, voti, statistiche, piccoli archivi. Lo usano ogni giorno milioni di persone in ufficio, a scuola e a casa, spesso senza pensare di programmare. Per grandi quantità di dati o calcoli ripetuti tutti i giorni conviene un database o un linguaggio vero.</p>
+<h2>Pregi</h2><ul><li>Lo usano ogni giorno centinaia di milioni di persone</li><li>Ricalcolo automatico: cambi un numero e tutto si aggiorna</li><li>Risultati visibili subito, cella per cella</li></ul><h2>Difetti</h2><ul><li>Errori facili da non vedere, anche nei conti importanti</li><li>Le formule lunghe sono illeggibili</li><li>I nomi delle funzioni cambiano con la lingua di Excel</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">' Formule di Excel (nomi italiani). Il foglio:
+'    A           B      C
+' 1  Studente    Voto   Esito
+' 2  Anna        8      =SE(B2&gt;=6;&quot;promosso&quot;;&quot;rimandato&quot;)
+' 3  Luca        5      =SE(B3&gt;=6;&quot;promosso&quot;;&quot;rimandato&quot;)
+' 4  Sara        9      =SE(B4&gt;=6;&quot;promosso&quot;;&quot;rimandato&quot;)
+
+B6:  =MEDIA(B2:B4)
+B7:  =MAX(B2:B4)
+B8:  =CONTA.SE(C2:C4;&quot;promosso&quot;)
+B9:  =INDICE(A2:A4;CONFRONTA(B7;B2:B4;0))
+B10: =LET(m;MEDIA(B2:B4);ARROTONDA(m;1))
+
+' Risultato:
+' C2 promosso   C3 rimandato   C4 promosso
+' B6 7,333333   B7 9   B8 2   B9 Sara   B10 7,3</pre>
+<h2>Curiosità</h2><p><b>I Mondiali di Excel.</b> Esiste un vero campionato, con telecronaca e finale dal vivo a Las Vegas.</p><p><b>Geni ribattezzati.</b> Excel trasformava in date nomi di geni come MARCH1. Nel giro di un anno circa 27 geni umani hanno cambiato nome.</p><p><b>Le righe dimenticate.</b> Nel 2013 si scoprì che in un famoso studio sul debito pubblico, di Reinhart e Rogoff, una formula saltava alcuni Paesi.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../sql/">SQL</a></li><li><a href="../matlab/">MATLAB</a></li><li><a href="../r/">R</a></li><li><a href="../julia/">Julia</a></li><li><a href="../wolfram/">Wolfram</a></li><li><a href="../mojo/">Mojo</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Microsoft%20Excel">Excel su Wikipedia</a></p></main></div></body></html>

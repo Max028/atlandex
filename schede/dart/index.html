@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dart: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il linguaggio di Flutter. Google lo presenta nel 2011 come possibile sostituto di JavaScript nei browser, ma quel piano non decolla. Rinasce con Flutter,…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/dart/">
+<meta property="og:title" content="Dart: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il linguaggio di Flutter. Google lo presenta nel 2011 come possibile sostituto di JavaScript nei browser, ma quel piano non decolla. Rinasce con Flutter,…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/dart/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#fafafa;color:#202124;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#0175c2;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #202124}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Dart</nav><main><h1>Dart</h1><p class="t">Il linguaggio di Flutter.</p>
+<dl><dt>Categoria</dt><dd>Applicazioni e app</dd><dt>Anno</dt><dd>2011</dd><dt>Creato da</dt><dd>Google (Lars Bak e Kasper Lund)</dd><dt>Usato per</dt><dd>App mobili con Flutter</dd></dl>
+<a class="b" href="../../#dart">Apri la scheda completa</a>
+<h2>Storia</h2><p>Google lo presenta nel 2011 come possibile sostituto di JavaScript nei browser, ma quel piano non decolla. Rinasce con Flutter, il framework di Google per creare app iOS e Android con un solo codice.</p><h2>A cosa serve</h2><p>Oggi si usa quasi sempre con Flutter, per scrivere una sola app che gira su Android, iPhone, web e computer. Fuori da Flutter è poco usato.</p>
+<h2>Pregi</h2><ul><li>Flutter è eccellente per le app multipiattaforma</li><li>Ricarica a caldo: vedi subito le modifiche</li><li>Sintassi familiare a chi conosce Java o JavaScript</li></ul><h2>Difetti</h2><ul><li>Fuori da Flutter quasi nessuno lo usa</li><li>Dipende dalle scelte di Google</li><li>Ecosistema più piccolo dei concorrenti</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// Dart: classi, null safety e async
+class Contatore {
+  int _valore = 0;
+  void incrementa([int passo = 1]) =&gt; _valore += passo;
+  int get valore =&gt; _valore;
+}
+
+Future&lt;String&gt; saluta(String nome) async {
+  await Future.delayed(Duration(milliseconds: 100));
+  return 'Ciao, $nome!';
+}
+
+void main() async {
+  final c = Contatore()
+    ..incrementa()
+    ..incrementa(5);
+  print('Contatore: ${c.valore}');
+  String? nessuno;
+  print('Lunghezza: ${nessuno?.length ?? 0}');
+  print(await saluta('Flutter'));
+}
+</pre>
+<h2>Curiosità</h2><p><b>Un browser su misura.</b> Per provarlo, Google distribuì Dartium, una versione speciale di Chromium che eseguiva Dart senza tradurlo.</p><p><b>Il colibrì Dash.</b> La mascotte di Dart e Flutter è un colibrì, perché Dart vuole essere veloce. Nacque come pupazzo da regalare a una conferenza.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../java/">Java</a></li><li><a href="../csharp/">C#</a></li><li><a href="../vb/">Visual Basic</a></li><li><a href="../swift/">Swift</a></li><li><a href="../kotlin/">Kotlin</a></li><li><a href="../scala/">Scala</a></li><li><a href="../groovy/">Groovy</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Dart%20(linguaggio%20di%20programmazione)">Dart su Wikipedia</a></p></main></div></body></html>

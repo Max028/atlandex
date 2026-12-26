@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mermaid: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Scrivi testo, ottieni un diagramma. Knut Sveidqvist lo crea nel 2014 perché disegnare diagrammi a mano nella documentazione era lento e difficile da…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/mermaid/">
+<meta property="og:title" content="Mermaid: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Scrivi testo, ottieni un diagramma. Knut Sveidqvist lo crea nel 2014 perché disegnare diagrammi a mano nella documentazione era lento e difficile da…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/mermaid/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#fff7fa;color:#231a2b;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#ff3670;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #231a2b}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Mermaid</nav><main><h1>Mermaid</h1><p class="t">Scrivi testo, ottieni un diagramma.</p>
+<dl><dt>Categoria</dt><dd>Linguaggi speciali</dd><dt>Anno</dt><dd>2014</dd><dt>Creato da</dt><dd>Knut Sveidqvist</dd><dt>Usato per</dt><dd>Diagrammi nella documentazione</dd></dl>
+<a class="b" href="../../#mermaid">Apri la scheda completa</a>
+<h2>Storia</h2><p>Knut Sveidqvist lo crea nel 2014 perché disegnare diagrammi a mano nella documentazione era lento e difficile da aggiornare. Con Mermaid si descrivono diagrammi di flusso, sequenze, diagrammi di Gantt e altro con poche righe di testo, e una libreria JavaScript li disegna. Dal 2022 GitHub mostra i diagrammi Mermaid direttamente dentro i file Markdown.</p><h2>A cosa serve</h2><p>Non è un linguaggio di programmazione: descrive diagrammi con poche righe di testo. Si usa nella documentazione di progetti, nei file README, nelle wiki e negli appunti per disegnare diagrammi di flusso, sequenze, schemi di database e piani di lavoro, che si aggiornano cambiando il testo. Per disegni liberi o molto curati serve un programma di grafica.</p>
+<h2>Pregi</h2><ul><li>Diagrammi che si aggiornano come il testo</li><li>Supportato da GitHub, GitLab, Notion e molti editor</li><li>Tanti tipi di diagramma</li></ul><h2>Difetti</h2><ul><li>Poco controllo sulla disposizione</li><li>I diagrammi grandi diventano confusi</li><li>Una sintassi diversa per ogni tipo di diagramma</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">%% Mermaid: un diagramma di flusso scritto come testo
+flowchart TD
+    A([Sveglia]) --&gt; B{È domenica?}
+    B -- Sì --&gt; C[Dormi ancora]
+    B -- No --&gt; D[Colazione]
+    D --&gt; E{Piove?}
+    E -- Sì --&gt; F[Prendi l'autobus]
+    E -- No --&gt; G[Vai in bici]
+    F --&gt; H([A scuola])
+    G --&gt; H
+
+%% Risultato: un diagramma con due decisioni a rombo,
+%% frecce con le scritte Sì / No e gli ovali di inizio e fine.</pre>
+<h2>Curiosità</h2><p><b>Merito della Sirenetta.</b> Mentre Sveidqvist lo scriveva, i suoi figli guardavano «La sirenetta», «The Little Mermaid» in inglese.</p><p><b>Un premio curioso.</b> Nel 2019 vinse un premio per il software libero in JavaScript come «uso più entusiasmante della tecnologia».</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../regex/">Regex</a></li><li><a href="../vhdl/">VHDL</a></li><li><a href="../glsl/">GLSL</a></li><li><a href="../ladder/">Ladder</a></li><li><a href="../lean/">Lean</a></li><li><a href="../solidity/">Solidity</a></li><li><a href="../jq/">jq</a></li><li><a href="../graphql/">GraphQL</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Mermaid">Mermaid su Wikipedia</a></p></main></div></body></html>

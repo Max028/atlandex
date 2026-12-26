@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LLVM IR: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Quello che diventa il tuo codice prima di diventare macchina. Chris Lattner e Vikram Adve avviano LLVM nel 2000 all'Università dell'Illinois; la prima…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/llvm/">
+<meta property="og:title" content="LLVM IR: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Quello che diventa il tuo codice prima di diventare macchina. Chris Lattner e Vikram Adve avviano LLVM nel 2000 all'Università dell'Illinois; la prima…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/llvm/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f3f8fa;color:#10262e;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#0b6480;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #10262e}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › LLVM IR</nav><main><h1>LLVM IR</h1><p class="t">Quello che diventa il tuo codice prima di diventare macchina.</p>
+<dl><dt>Categoria</dt><dd>Dietro le quinte</dd><dt>Anno</dt><dd>2003</dd><dt>Creato da</dt><dd>Chris Lattner e Vikram Adve (Università dell'Illinois)</dd><dt>Usato per</dt><dd>Il passaggio intermedio dei compilatori</dd></dl>
+<a class="b" href="../../#llvm">Apri la scheda completa</a>
+<h2>Storia</h2><p>Chris Lattner e Vikram Adve avviano LLVM nel 2000 all'Università dell'Illinois; la prima versione esce nel 2003. L'IR, la rappresentazione intermedia, è un linguaggio simile all'assembly ma indipendente dal processore: i compilatori di C, C++, Rust, Swift, Zig e altri traducono il codice in LLVM IR, che viene ottimizzato e poi trasformato nelle istruzioni del processore. In questo atlante clang passa da qui ogni volta che esegui C o C++.</p><h2>A cosa serve</h2><p>Lo usano i compilatori di C, C++, Rust, Swift e altri, come passaggio tra il codice scritto e le istruzioni del processore. Le persone lo leggono per capire cosa fa il compilatore, e lo scrivono solo se costruiscono un linguaggio nuovo. Non si usa per scrivere programmi normali.</p>
+<h2>Pregi</h2><ul><li>Un solo ottimizzatore per tanti linguaggi</li><li>Indipendente dal processore</li><li>Leggibile, a differenza del codice macchina</li></ul><h2>Difetti</h2><ul><li>Non pensato per essere scritto a mano</li><li>Cambia un po' a ogni versione</li><li>Prolisso: poco codice diventa lungo</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">; LLVM IR: come clang traduce una funzione C prima di farne codice macchina
+;
+;   int somma_quadrati(int a, int b) { return a*a + b*b; }
+
+define i32 @somma_quadrati(i32 %a, i32 %b) {
+entry:
+  %aa = mul nsw i32 %a, %a        ; a * a
+  %bb = mul nsw i32 %b, %b        ; b * b
+  %s  = add nsw i32 %aa, %bb      ; somma
+  ret i32 %s
+}
+
+@formato = private constant [4 x i8] c&quot;%d\0A\00&quot;
+declare i32 @printf(ptr, ...)
+
+define i32 @main() {
+  %r = call i32 @somma_quadrati(i32 3, i32 4)
+  call i32 (ptr, ...) @printf(ptr @formato, i32 %r)
+  ret i32 0
+}
+
+; Risultato (con lli o clang): 25</pre>
+<h2>Curiosità</h2><p><b>Una sigla che non lo è più.</b> Voleva dire «macchina virtuale di basso livello», ma il progetto è cresciuto tanto che oggi LLVM è solo un nome.</p><p><b>Tre linguaggi, una persona.</b> Chris Lattner, che lo iniziò da studente, ha poi creato anche Swift e Mojo.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../makefile/">Makefile</a></li><li><a href="../dockerfile/">Dockerfile</a></li><li><a href="../wasm/">WebAssembly</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=LLVM">LLVM IR su Wikipedia</a></p></main></div></body></html>

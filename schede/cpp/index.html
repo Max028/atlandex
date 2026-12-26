@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Potentissimo, ma è dieci linguaggi in uno. Bjarne Stroustrup inizia nel 1979 ai Bell Labs con «C con le classi», rinominato C++ nel 1983 e pubblicato nel…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/cpp/">
+<meta property="og:title" content="C++: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Potentissimo, ma è dieci linguaggi in uno. Bjarne Stroustrup inizia nel 1979 ai Bell Labs con «C con le classi», rinominato C++ nel 1983 e pubblicato nel…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/cpp/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#1d4f8f;color:#eaf2ff;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#ffffff;color:#111;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #eaf2ff}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › C++</nav><main><h1>C++</h1><p class="t">Potentissimo, ma è dieci linguaggi in uno.</p>
+<dl><dt>Categoria</dt><dd>Sistemi e prestazioni</dd><dt>Anno</dt><dd>1985</dd><dt>Creato da</dt><dd>Bjarne Stroustrup (Bell Labs)</dd><dt>Usato per</dt><dd>Videogiochi, browser, software ad alte prestazioni</dd><dt>Parentela</dt><dd>Derivato dal <a href="../c/">C</a> e da <a href="../simula/">Simula</a>, da cui prende le classi</dd></dl>
+<a class="b" href="../../#cpp">Apri la scheda completa</a>
+<h2>Storia</h2><p>Bjarne Stroustrup inizia nel 1979 ai Bell Labs con «C con le classi», rinominato C++ nel 1983 e pubblicato nel 1985. Motori dei videogiochi, browser e Photoshop sono scritti in C++.</p><h2>A cosa serve</h2><p>Si sceglie quando servono velocità e controllo in programmi grandi: motori di videogiochi come Unreal, browser, programmi di grafica e video, software finanziario e scientifico, robotica. È uno dei linguaggi più potenti, ma anche dei più complessi da imparare bene. Per una prima esperienza o per programmi semplici ci sono strade più facili.</p>
+<h2>Pregi</h2><ul><li>Prestazioni massime</li><li>Astrazioni potenti senza costi nascosti</li><li>Usato ovunque servano velocità e controllo</li></ul><h2>Difetti</h2><ul><li>Enorme e complicatissimo</li><li>Eredita i pericoli di memoria del C</li><li>Messaggi d'errore lunghi pagine</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// C++: template, STL e lambda
+#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+template &lt;typename T&gt;
+T massimo(const std::vector&lt;T&gt;&amp; v) { return *std::max_element(v.begin(), v.end()); }
+
+int main() {
+    std::vector&lt;int&gt; numeri{4, 8, 15, 16, 23, 42};
+    std::cout &lt;&lt; &quot;Massimo: &quot; &lt;&lt; massimo(numeri) &lt;&lt; '\n';
+
+    std::map&lt;std::string, int&gt; conteggio;
+    for (std::string p : {&quot;uno&quot;, &quot;due&quot;, &quot;uno&quot;, &quot;tre&quot;, &quot;uno&quot;}) conteggio[p]++;
+    for (const auto&amp; [parola, n] : conteggio) std::cout &lt;&lt; parola &lt;&lt; &quot; x&quot; &lt;&lt; n &lt;&lt; '\n';
+
+    std::sort(numeri.begin(), numeri.end(), [](int a, int b) { return a &gt; b; });
+    for (int n : numeri) std::cout &lt;&lt; n &lt;&lt; ' ';
+    std::cout &lt;&lt; '\n';
+}
+</pre>
+<h2>Curiosità</h2><p><b>Numeri primi negli errori.</b> Nel 1994 Erwin Unruh mostrò un programma che non si compilava, ma i cui messaggi di errore elencavano i numeri primi: i template sapevano calcolare.</p><p><b>Un nome proposto da un collega.</b> L'idea di chiamarlo C++ fu di Rick Mascitti, nel 1983.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../c/">C</a></li><li><a href="../ada/">Ada</a></li><li><a href="../objc/">Objective-C</a></li><li><a href="../rust/">Rust</a></li><li><a href="../go/">Go</a></li><li><a href="../zig/">Zig</a></li><li><a href="../nim/">Nim</a></li><li><a href="../crystal/">Crystal</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=C%2B%2B">C++ su Wikipedia</a></p></main></div></body></html>

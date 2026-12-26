@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fortran: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il primo linguaggio di alto livello di successo, ancora al lavoro. Il team di John Backus in IBM lo rilascia nel 1957: il nome sta per FORmula…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/fortran/">
+<meta property="og:title" content="Fortran: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il primo linguaggio di alto livello di successo, ancora al lavoro. Il team di John Backus in IBM lo rilascia nel 1957: il nome sta per FORmula…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/fortran/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#efe4c4;color:#3a2e1a;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#a33b24;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #3a2e1a}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Fortran</nav><main><h1>Fortran</h1><p class="t">Il primo linguaggio di alto livello di successo, ancora al lavoro.</p>
+<dl><dt>Categoria</dt><dd>Le origini</dd><dt>Anno</dt><dd>1957</dd><dt>Creato da</dt><dd>IBM (John Backus)</dd><dt>Usato per</dt><dd>Calcolo scientifico, meteo, supercomputer</dd></dl>
+<a class="b" href="../../#fortran">Apri la scheda completa</a>
+<h2>Storia</h2><p>Il team di John Backus in IBM lo rilascia nel 1957: il nome sta per FORmula TRANslation. Le versioni moderne hanno array potenti e calcolo parallelo integrato, ed è ancora molto usato sui supercomputer.</p><h2>A cosa serve</h2><p>Oggi fa girare i grandi calcoli scientifici: previsioni meteo e modelli del clima, fisica, chimica, ingegneria, simulazioni sui supercomputer. Molte librerie matematiche usate da Python e R sono scritte in Fortran. Non serve per siti, app o programmi con finestre: è uno strumento da scienziati e ingegneri.</p>
+<h2>Pregi</h2><ul><li>Imbattibile nel calcolo numerico</li><li>Gestione degli array eccellente</li><li>Enormi librerie scientifiche collaudate</li></ul><h2>Difetti</h2><ul><li>Inutile fuori dal calcolo scientifico</li><li>Pochi giovani lo studiano</li><li>Il codice vecchio è spesso un labirinto</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">C     FORTRAN 77: TRADOTTO IN C DA F2C, POI COMPILATO DA CLANG
+      PROGRAM TABELLINE
+      INTEGER I, J
+      REAL MEDIA
+      DO 20 I = 1, 5
+         WRITE (*, 100) (I * J, J = 1, 5)
+   20 CONTINUE
+  100 FORMAT (5I4)
+      MEDIA = 0.0
+      DO 30 I = 1, 10
+         MEDIA = MEDIA + I
+   30 CONTINUE
+      MEDIA = MEDIA / 10.0
+      WRITE (*, 200) MEDIA
+  200 FORMAT (' MEDIA DA 1 A 10 = ', F5.2)
+      END
+</pre>
+<h2>Curiosità</h2><p><b>Dio è reale.</b> Se non si dice altro, le variabili che iniziano con una lettera dalla I alla N sono numeri interi, le altre reali. Da qui la battuta: «GOD è reale, salvo che lo si dichiari intero».</p><p><b>La settima colonna.</b> Sulle schede perforate le istruzioni cominciavano dalla colonna 7. Le ultime otto servivano a numerare le schede, nel caso il mazzo cadesse a terra.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../asm/">Assembly</a></li><li><a href="../lisp/">Lisp</a></li><li><a href="../algol/">ALGOL</a></li><li><a href="../cobol/">COBOL</a></li><li><a href="../basic/">BASIC</a></li><li><a href="../simula/">Simula</a></li><li><a href="../apl/">APL</a></li><li><a href="../pascal/">Pascal</a></li><li><a href="../forth/">Forth</a></li><li><a href="../smalltalk/">Smalltalk</a></li><li><a href="../prolog/">Prolog</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Fortran">Fortran su Wikipedia</a></p></main></div></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gleam: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="I tipi sicuri sulla macchina di Erlang. Louis Pilfold comincia a progettarlo intorno al 2016 e pubblica la prima versione nel 2019; la 1.0 arriva nel…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/gleam/">
+<meta property="og:title" content="Gleam: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="I tipi sicuri sulla macchina di Erlang. Louis Pilfold comincia a progettarlo intorno al 2016 e pubblica la prima versione nel 2019; la 1.0 arriva nel…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/gleam/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#fefefc;color:#292d3e;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#ffaff3;color:#111;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #292d3e}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Gleam</nav><main><h1>Gleam</h1><p class="t">I tipi sicuri sulla macchina di Erlang.</p>
+<dl><dt>Categoria</dt><dd>Funzionali</dd><dt>Anno</dt><dd>2019</dd><dt>Creato da</dt><dd>Louis Pilfold</dd><dt>Usato per</dt><dd>Servizi web, sistemi concorrenti</dd></dl>
+<a class="b" href="../../#gleam">Apri la scheda completa</a>
+<h2>Storia</h2><p>Louis Pilfold comincia a progettarlo intorno al 2016 e pubblica la prima versione nel 2019; la 1.0 arriva nel 2024. Gleam porta un sistema di tipi rigoroso sulla macchina virtuale BEAM di Erlang, e può essere tradotto anche in JavaScript. Ha una sintassi piccola e amichevole, e la sua mascotte è una stellina rosa chiamata Lucy.</p><h2>A cosa serve</h2><p>Si usa per servizi web e sistemi concorrenti sulla stessa macchina di Erlang ed Elixir, o per il browser traducendolo in JavaScript. È pensato per essere semplice da imparare. È giovane, quindi le librerie sono ancora poche.</p>
+<h2>Pregi</h2><ul><li>Tipi controllati senza annotazioni ovunque</li><li>Gira sulla BEAM e in JavaScript</li><li>Messaggi d'errore chiari e gentili</li></ul><h2>Difetti</h2><ul><li>Linguaggio giovane, con poche librerie proprie</li><li>Niente cicli for: solo ricorsione e funzioni</li><li>Comunità ancora piccola</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// Gleam: tipi, pattern matching e la pipe |&gt;
+import gleam/int
+import gleam/io
+import gleam/list
+
+pub type Animale {
+  Gatto(nome: String)
+  Cane(nome: String, anni: Int)
+}
+
+fn descrivi(a: Animale) -&gt; String {
+  case a {
+    Gatto(nome) -&gt; nome &lt;&gt; &quot; fa miao&quot;
+    Cane(nome, anni) -&gt; nome &lt;&gt; &quot; ha &quot; &lt;&gt; int.to_string(anni) &lt;&gt; &quot; anni&quot;
+  }
+}
+
+pub fn main() {
+  [Gatto(&quot;Micia&quot;), Cane(&quot;Fido&quot;, 3)]
+  |&gt; list.map(descrivi)
+  |&gt; list.each(io.println)
+
+  [1, 2, 3, 4, 5]
+  |&gt; list.map(fn(x) { x * x })
+  |&gt; int.sum
+  |&gt; int.to_string
+  |&gt; io.println
+}
+
+// Risultato:
+// Micia fa miao
+// Fido ha 3 anni
+// 55</pre>
+<h2>Curiosità</h2><p><b>Fa rima con beam.</b> Il nome è un sinonimo di «beam», raggio, e BEAM è la macchina virtuale di Erlang su cui gira.</p><p><b>Diviso zero fa zero.</b> Invece di bloccarsi, una divisione per zero dà zero.</p><p><b>Un if a metà.</b> Per scegliere tra più strade c'è solo «case». La parola «if» esiste, ma serve appena ad aggiungere una condizione a un caso.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../haskell/">Haskell</a></li><li><a href="../ocaml/">OCaml</a></li><li><a href="../erlang/">Erlang</a></li><li><a href="../elixir/">Elixir</a></li><li><a href="../clojure/">Clojure</a></li><li><a href="../fsharp/">F#</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Gleam">Gleam su Wikipedia</a></p></main></div></body></html>

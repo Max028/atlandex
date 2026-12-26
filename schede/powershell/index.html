@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerShell: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Una shell che passa oggetti, non solo testo. Jeffrey Snover ne descrive l'idea nel 2002, nel «Monad Manifesto», e Microsoft lo pubblica nel 2006 come…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/powershell/">
+<meta property="og:title" content="PowerShell: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Una shell che passa oggetti, non solo testo. Jeffrey Snover ne descrive l'idea nel 2002, nel «Monad Manifesto», e Microsoft lo pubblica nel 2006 come…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/powershell/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#012456;color:#eeedf0;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#5391fe;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #eeedf0}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › PowerShell</nav><main><h1>PowerShell</h1><p class="t">Una shell che passa oggetti, non solo testo.</p>
+<dl><dt>Categoria</dt><dd>Script e automazione</dd><dt>Anno</dt><dd>2006</dd><dt>Creato da</dt><dd>Jeffrey Snover (Microsoft)</dd><dt>Usato per</dt><dd>Automazione di Windows e del cloud</dd></dl>
+<a class="b" href="../../#powershell">Apri la scheda completa</a>
+<h2>Storia</h2><p>Jeffrey Snover ne descrive l'idea nel 2002, nel «Monad Manifesto», e Microsoft lo pubblica nel 2006 come Windows PowerShell. A differenza delle shell Unix, i comandi si passano oggetti con proprietà, non semplici righe di testo. Dal 2016 è open source e gira anche su Linux e macOS; è lo strumento standard per amministrare Windows, Azure e Microsoft 365.</p><h2>A cosa serve</h2><p>Serve ad amministrare computer e servizi Microsoft: creare utenti, configurare Windows, gestire server, Azure e Microsoft 365, automatizzare lavori ripetitivi in ufficio. È già installato su ogni Windows. Su Linux e macOS funziona, ma lì si usa di più Bash.</p>
+<h2>Pregi</h2><ul><li>Gli oggetti nella pipeline evitano di analizzare testo</li><li>Nomi dei comandi prevedibili: Verbo-Nome</li><li>Accesso completo a .NET e a Windows</li></ul><h2>Difetti</h2><ul><li>Verboso rispetto a Bash</li><li>Avvio lento</li><li>Due versioni (5.1 e 7) e regole di esecuzione che confondono</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice"># PowerShell: i comandi si passano oggetti, non testo
+$studenti = @(
+    [pscustomobject]@{ Nome = 'Anna'; Voto = 8 }
+    [pscustomobject]@{ Nome = 'Luca'; Voto = 5 }
+    [pscustomobject]@{ Nome = 'Sara'; Voto = 9 }
+)
+
+# filtrare, ordinare e formattare lavorando sulle proprietà
+$studenti |
+    Where-Object Voto -ge 6 |
+    Sort-Object Voto -Descending |
+    ForEach-Object { &quot;{0} ha preso {1}&quot; -f $_.Nome, $_.Voto }
+
+$media = ($studenti | Measure-Object Voto -Average).Average
+&quot;Media della classe: $([math]::Round($media, 1))&quot;
+
+# Risultato:
+# Sara ha preso 9
+# Anna ha preso 8
+# Media della classe: 7.3</pre>
+<h2>Curiosità</h2><p><b>Degradato per un'idea.</b> Il progetto di Jeffrey Snover incontrò tante resistenze che in Microsoft gli costò una retrocessione. Anni dopo diventò uno dei massimi tecnici dell'azienda.</p><p><b>Verbi approvati.</b> I comandi hanno sempre la forma verbo-nome, come Get-Date, e i verbi consigliati stanno in un elenco: si legge con Get-Verb.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../perl/">Perl</a></li><li><a href="../bash/">Bash</a></li><li><a href="../python/">Python</a></li><li><a href="../lua/">Lua</a></li><li><a href="../awk/">AWK</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=PowerShell">PowerShell su Wikipedia</a></p></main></div></body></html>

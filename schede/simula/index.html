@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simula: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Qui sono nati le classi e gli oggetti. Ole-Johan Dahl e Kristen Nygaard lo sviluppano al Centro di calcolo norvegese di Oslo per simulare sistemi come…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/simula/">
+<meta property="og:title" content="Simula: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Qui sono nati le classi e gli oggetti. Ole-Johan Dahl e Kristen Nygaard lo sviluppano al Centro di calcolo norvegese di Oslo per simulare sistemi come…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/simula/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f3efe6;color:#1c1c1c;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#b22525;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1c1c1c}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Simula</nav><main><h1>Simula</h1><p class="t">Qui sono nati le classi e gli oggetti.</p>
+<dl><dt>Categoria</dt><dd>Le origini</dd><dt>Anno</dt><dd>1967</dd><dt>Creato da</dt><dd>Ole-Johan Dahl e Kristen Nygaard (Centro di calcolo norvegese, Oslo)</dd><dt>Usato per</dt><dd>Simulazioni, ricerca</dd><dt>Parentela</dt><dd>Derivato da <a href="../algol/">ALGOL</a></dd></dl>
+<a class="b" href="../../#simula">Apri la scheda completa</a>
+<h2>Storia</h2><p>Ole-Johan Dahl e Kristen Nygaard lo sviluppano al Centro di calcolo norvegese di Oslo per simulare sistemi come code, porti e fabbriche. Simula 67, del 1967, introduce classi, oggetti, ereditarietà e metodi virtuali: le idee della programmazione a oggetti. Bjarne Stroustrup lo usava prima di creare il C++, e Alan Kay ne trasse ispirazione per Smalltalk; nel 2001 i due autori ricevono il premio Turing.</p><h2>A cosa serve</h2><p>Oggi non si usa più per lavorare: lo si studia perché è il punto di partenza della programmazione a oggetti, quella di Java, C++, Python e quasi tutti i linguaggi moderni. Leggerlo aiuta a capire da dove vengono classi, oggetti ed ereditarietà. Esiste un compilatore libero, GNU Cim, per chi vuole provarlo.</p>
+<h2>Pregi</h2><ul><li>Ha inventato classi, oggetti ed ereditarietà</li><li>Pensato per simulare il mondo reale</li><li>Basato su ALGOL, chiaro e strutturato</li></ul><h2>Difetti</h2><ul><li>Oggi praticamente non si usa più</li><li>Compilatori rari e lenti all'epoca</li><li>Rimasto quasi solo nel mondo della ricerca</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">! Simula 67: classi, oggetti ed ereditarietà, già nel 1967 ;
+Begin
+   Class Animale(Nome); Text Nome;
+   Virtual: Procedure Verso;
+   Begin
+      Procedure Presenta;
+      Begin
+         OutText(Nome); OutText(&quot; fa &quot;); Verso; OutImage;
+      End;
+   End;
+
+   Animale Class Gatto;
+   Begin
+      Procedure Verso; OutText(&quot;miao&quot;);
+   End;
+
+   Animale Class Cane;
+   Begin
+      Procedure Verso; OutText(&quot;bau&quot;);
+   End;
+
+   Ref(Animale) A;
+   A :- New Gatto(&quot;Micia&quot;); A.Presenta;
+   A :- New Cane(&quot;Fido&quot;);   A.Presenta;
+End;
+
+! Risultato:
+! Micia fa miao
+! Fido fa bau ;</pre>
+<h2>Curiosità</h2><p><b>Dentro c'è ALGOL.</b> Simula nasce come estensione di ALGOL 60, e ne accetta quasi tutta la sintassi.</p><p><b>Insieme fino alla fine.</b> I due autori, Dahl e Nygaard, morirono a poche settimane l'uno dall'altro, nell'estate del 2002.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../asm/">Assembly</a></li><li><a href="../fortran/">Fortran</a></li><li><a href="../lisp/">Lisp</a></li><li><a href="../algol/">ALGOL</a></li><li><a href="../cobol/">COBOL</a></li><li><a href="../basic/">BASIC</a></li><li><a href="../apl/">APL</a></li><li><a href="../pascal/">Pascal</a></li><li><a href="../forth/">Forth</a></li><li><a href="../smalltalk/">Smalltalk</a></li><li><a href="../prolog/">Prolog</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Simula">Simula su Wikipedia</a></p></main></div></body></html>

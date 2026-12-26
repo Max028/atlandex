@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assembly: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Parlare direttamente al processore. Il primo assembly risale alla fine degli anni '40: invece dei numeri binari si scrivono nomi brevi come mov e add.…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/asm/">
+<meta property="og:title" content="Assembly: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Parlare direttamente al processore. Il primo assembly risale alla fine degli anni '40: invece dei numeri binari si scrivono nomi brevi come mov e add.…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/asm/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#0b3d1e;color:#e6f2df;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#d4a84b;color:#111;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #e6f2df}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Assembly</nav><main><h1>Assembly</h1><p class="t">Parlare direttamente al processore.</p>
+<dl><dt>Categoria</dt><dd>Le origini</dd><dt>Anno</dt><dd>fine anni '40</dd><dt>Creato da</dt><dd>Uno per ogni processore</dd><dt>Usato per</dt><dd>Boot, driver, ottimizzazioni estreme</dd></dl>
+<a class="b" href="../../#asm">Apri la scheda completa</a>
+<h2>Storia</h2><p>Il primo assembly risale alla fine degli anni '40: invece dei numeri binari si scrivono nomi brevi come mov e add. Ogni famiglia di processori ha il suo, e oggi si usa solo dove serve un controllo totale.</p><h2>A cosa serve</h2><p>Si usa dove serve parlare direttamente al processore: il codice che avvia il computer, pezzi di sistemi operativi e driver, le parti più veloci di giochi e programmi di calcolo, i microcontrollori con pochissima memoria. Serve anche a capire cosa ha prodotto un compilatore, a cercare errori difficili e ad analizzare programmi sospetti. Per tutto il resto è troppo lento da scrivere: si sceglie un linguaggio di livello più alto.</p>
+<h2>Pregi</h2><ul><li>Controllo assoluto su ogni istruzione</li><li>Codice minuscolo e velocissimo</li><li>Insegna come funziona davvero un computer</li></ul><h2>Difetti</h2><ul><li>Lentissimo da scrivere</li><li>Diverso per ogni processore</li><li>Un errore e crolla tutto</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">; Assembly x86-64: Keystone assembla, Unicorn emula la CPU
+    mov rax, 1              ; write(stdout, msg, 21)
+    mov rdi, 1
+    lea rsi, [rip + msg]
+    mov rdx, 21
+    syscall
+
+    mov rbx, 5              ; conto alla rovescia da 5
+ciclo:
+    mov al, bl
+    add al, 0x30            ; cifra ASCII
+    mov byte ptr [rip + cifra], al
+    mov rax, 1
+    mov rdi, 1
+    lea rsi, [rip + cifra]
+    mov rdx, 2
+    syscall
+    dec rbx
+    jnz ciclo
+
+    mov rax, 60             ; exit(0)
+    xor rdi, rdi
+    syscall
+msg:
+    .ascii &quot;Conto alla rovescia:\n&quot;
+cifra:
+    .ascii &quot;0\n&quot;
+</pre>
+<h2>Curiosità</h2><p><b>Brucia, piccola.</b> Nel codice della discesa sulla Luna la parte che accende il motore si chiama BURN_BABY_BURN. Oggi il sorgente è su GitHub.</p><p><b>Una pila alta quanto lei.</b> In una foto del 1969 Margaret Hamilton, che guidava il gruppo del software dell'Apollo, posa accanto ai suoi listati stampati.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../fortran/">Fortran</a></li><li><a href="../lisp/">Lisp</a></li><li><a href="../algol/">ALGOL</a></li><li><a href="../cobol/">COBOL</a></li><li><a href="../basic/">BASIC</a></li><li><a href="../simula/">Simula</a></li><li><a href="../apl/">APL</a></li><li><a href="../pascal/">Pascal</a></li><li><a href="../forth/">Forth</a></li><li><a href="../smalltalk/">Smalltalk</a></li><li><a href="../prolog/">Prolog</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Assembly">Assembly su Wikipedia</a></p></main></div></body></html>

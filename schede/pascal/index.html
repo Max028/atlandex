@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pascal: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il linguaggio che ha insegnato a programmare a generazioni. Niklaus Wirth, professore al Politecnico di Zurigo, lo pubblica nel 1970 per insegnare la…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/pascal/">
+<meta property="og:title" content="Pascal: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il linguaggio che ha insegnato a programmare a generazioni. Niklaus Wirth, professore al Politecnico di Zurigo, lo pubblica nel 1970 per insegnare la…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/pascal/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#0000a8;color:#ffffff;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#00a8a8;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #ffffff}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Pascal</nav><main><h1>Pascal</h1><p class="t">Il linguaggio che ha insegnato a programmare a generazioni.</p>
+<dl><dt>Categoria</dt><dd>Le origini</dd><dt>Anno</dt><dd>1970</dd><dt>Creato da</dt><dd>Niklaus Wirth (Politecnico di Zurigo)</dd><dt>Usato per</dt><dd>Didattica, Delphi, applicazioni desktop</dd><dt>Parentela</dt><dd>Derivato da <a href="../algol/">ALGOL</a></dd></dl>
+<a class="b" href="../../#pascal">Apri la scheda completa</a>
+<h2>Storia</h2><p>Niklaus Wirth, professore al Politecnico di Zurigo, lo pubblica nel 1970 per insegnare la programmazione strutturata in modo chiaro e rigoroso. Negli anni '80 Turbo Pascal di Borland lo rende velocissimo sui PC, e per anni è il primo linguaggio di scuole e università, anche in Italia. Da lì nasce Delphi, ancora usato per applicazioni Windows.</p><h2>A cosa serve</h2><p>Oggi si usa con Free Pascal e Lazarus, gratuiti, e con Delphi per programmi gestionali Windows che molte aziende mantengono ancora. Resta un ottimo linguaggio per imparare a programmare con ordine, perché obbliga a dichiarare tutto ed è facile da leggere. È meno diffuso di una volta, quindi si trovano meno librerie e meno esempi.</p>
+<h2>Pregi</h2><ul><li>Chiaro e rigoroso, pensato per insegnare</li><li>Tipi controllati: molti errori emergono subito</li><li>Compilazione velocissima</li></ul><h2>Difetti</h2><ul><li>Verboso: begin, end e var ovunque</li><li>Il Pascal standard era limitato e ogni versione lo estendeva a modo suo</li><li>Oggi poco richiesto nel lavoro</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">{ Pascal: programma strutturato, tipi dichiarati, funzioni }
+program Pagella;
+
+const
+  N = 4;
+
+type
+  Voti = array[1..N] of Integer;
+
+var
+  v: Voti;
+  i, somma: Integer;
+
+function Giudizio(media: Real): String;
+begin
+  if media &gt;= 8 then Giudizio := 'ottimo'
+  else if media &gt;= 6 then Giudizio := 'sufficiente'
+  else Giudizio := 'insufficiente';
+end;
+
+begin
+  v[1] := 7; v[2] := 9; v[3] := 6; v[4] := 8;
+  somma := 0;
+  for i := 1 to N do
+    somma := somma + v[i];
+  WriteLn('Somma dei voti: ', somma);
+  WriteLn('Media: ', somma / N :0:2);
+  WriteLn('Giudizio: ', Giudizio(somma / N));
+end.
+
+{ Risultato:
+  Somma dei voti: 30
+  Media: 7.50
+  Giudizio: sufficiente }</pre>
+<h2>Curiosità</h2><p><b>Un nome da matematico.</b> È dedicato a Blaise Pascal, che nel Seicento, ancora ragazzo, costruì una calcolatrice per aiutare il padre con le tasse.</p><p><b>Non il mio preferito.</b> Nel 1981 Brian Kernighan, coautore del libro sul C, scrisse un articolo intitolato «Perché il Pascal non è il mio linguaggio preferito».</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../asm/">Assembly</a></li><li><a href="../fortran/">Fortran</a></li><li><a href="../lisp/">Lisp</a></li><li><a href="../algol/">ALGOL</a></li><li><a href="../cobol/">COBOL</a></li><li><a href="../basic/">BASIC</a></li><li><a href="../simula/">Simula</a></li><li><a href="../apl/">APL</a></li><li><a href="../forth/">Forth</a></li><li><a href="../smalltalk/">Smalltalk</a></li><li><a href="../prolog/">Prolog</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Pascal%20(linguaggio%20di%20programmazione)">Pascal su Wikipedia</a></p></main></div></body></html>

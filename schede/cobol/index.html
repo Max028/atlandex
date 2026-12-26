@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COBOL: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Regge ancora le banche. Lo definisce nel 1959 un comitato di aziende e governo statunitense, partendo dal lavoro di Grace Hopper. Doveva essere leggibile…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/cobol/">
+<meta property="og:title" content="COBOL: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Regge ancora le banche. Lo definisce nel 1959 un comitato di aziende e governo statunitense, partendo dal lavoro di Grace Hopper. Doveva essere leggibile…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/cobol/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#000000;color:#3cff6e;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#5aa0ff;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #3cff6e}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › COBOL</nav><main><h1>COBOL</h1><p class="t">Regge ancora le banche.</p>
+<dl><dt>Categoria</dt><dd>Le origini</dd><dt>Anno</dt><dd>1959</dd><dt>Creato da</dt><dd>Comitato CODASYL, da un'idea di Grace Hopper</dd><dt>Usato per</dt><dd>Banche, assicurazioni, enti pubblici</dd></dl>
+<a class="b" href="../../#cobol">Apri la scheda completa</a>
+<h2>Storia</h2><p>Lo definisce nel 1959 un comitato di aziende e governo statunitense, partendo dal lavoro di Grace Hopper. Doveva essere leggibile anche da chi non programma, per questo sembra inglese tutto maiuscolo.</p><h2>A cosa serve</h2><p>Fa ancora girare una parte enorme dei conti del mondo: banche, assicurazioni, pensioni, enti pubblici, prenotazioni. Sono programmi grandi e affidabili che nessuno vuole riscrivere, quindi servono persone che sappiano leggerli e modificarli. Per un progetto nuovo non lo sceglie nessuno, ma chi lo conosce trova lavoro.</p>
+<h2>Pregi</h2><ul><li>Ottimo per calcoli contabili precisi</li><li>Sistemi stabili da decenni</li><li>Sorprendentemente leggibile</li></ul><h2>Difetti</h2><ul><li>Verbosissimo</li><li>Pochi programmatori lo conoscono ancora</li><li>Modificare codice antico è rischioso</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">*&gt; COBOL: GnuCOBOL lo traduce in C, clang lo compila in WebAssembly
+IDENTIFICATION DIVISION.
+PROGRAM-ID. STIPENDI.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 STIPENDIO      PIC 9(5)V99 VALUE 1850.50.
+01 AUMENTO        PIC 9(3)V99.
+01 TOTALE         PIC 9(6)V99.
+01 TOTALE-STAMPA  PIC Z(5)9.99.
+01 MESE           PIC 99.
+PROCEDURE DIVISION.
+    COMPUTE AUMENTO = STIPENDIO * 0.03
+    COMPUTE TOTALE = (STIPENDIO + AUMENTO) * 12
+    MOVE TOTALE TO TOTALE-STAMPA
+    DISPLAY &quot;STIPENDIO ANNUO CON AUMENTO: &quot; TOTALE-STAMPA
+    PERFORM VARYING MESE FROM 1 BY 3 UNTIL MESE &gt; 12
+        DISPLAY &quot;VERIFICA DEL MESE &quot; MESE
+    END-PERFORM
+    STOP RUN.
+</pre>
+<h2>Curiosità</h2><p><b>Una lapide in regalo.</b> Uno degli autori, esasperato dai ritardi, comprò una pietra tombale con inciso COBOL e la spedì al Pentagono. Il linguaggio è ancora vivo.</p><p><b>L'anno 2000.</b> Per risparmiare spazio molti programmi scrivevano gli anni con due cifre: prima del 1° gennaio 2000 si dovettero ricontrollare milioni di righe.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../asm/">Assembly</a></li><li><a href="../fortran/">Fortran</a></li><li><a href="../lisp/">Lisp</a></li><li><a href="../algol/">ALGOL</a></li><li><a href="../basic/">BASIC</a></li><li><a href="../simula/">Simula</a></li><li><a href="../apl/">APL</a></li><li><a href="../pascal/">Pascal</a></li><li><a href="../forth/">Forth</a></li><li><a href="../smalltalk/">Smalltalk</a></li><li><a href="../prolog/">Prolog</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=COBOL">COBOL su Wikipedia</a></p></main></div></body></html>

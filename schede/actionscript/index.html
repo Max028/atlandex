@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ActionScript: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il linguaggio dei giochi nel browser, prima che i telefoni ne avessero. Flash nacque nel 1996 per le animazioni e sapeva fare poco altro: avanti, fermo,…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/actionscript/">
+<meta property="og:title" content="ActionScript: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il linguaggio dei giochi nel browser, prima che i telefoni ne avessero. Flash nacque nel 1996 per le animazioni e sapeva fare poco altro: avanti, fermo,…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/actionscript/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#e4e4e8;color:#1d1d22;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#b01116;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1d1d22}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › ActionScript</nav><main><h1>ActionScript</h1><p class="t">Il linguaggio dei giochi nel browser, prima che i telefoni ne avessero.</p>
+<dl><dt>Categoria</dt><dd>Web</dd><dt>Anno</dt><dd>1999 (il nome è del 2000)</dd><dt>Creato da</dt><dd>Macromedia (Gary Grossman), poi Adobe</dd><dt>Usato per</dt><dd>Giochi e animazioni in Flash</dd><dt>Parentela</dt><dd>Dialetto di <a href="https://it.wikipedia.org/wiki/ECMAScript">ECMAScript</a>, lo standard di <a href="../javascript/">JavaScript</a></dd></dl>
+<a class="b" href="../../#actionscript">Apri la scheda completa</a>
+<h2>Storia</h2><p>Flash nacque nel 1996 per le animazioni e sapeva fare poco altro: avanti, fermo, salta a quel fotogramma. Nel 1999 Flash 4 aggiunse variabili, condizioni e cicli, e nel 2000 Flash 5 diede a quei comandi un nome, ActionScript, e una forma simile a JavaScript. Bastavano una persona sola e un programma per disegnare, animare e programmare un gioco che si apriva in una pagina web: Newgrounds, Miniclip e molti altri siti si riempirono di partite da cinque minuti, e il gioco occasionale diventò un'abitudine di massa. Nel 2006 ActionScript 3.0 lo rese un linguaggio completo e molto più veloce. I telefoni però fecero a meno di Flash, e alla fine del 2020 Adobe lo spense.</p><h2>A cosa serve</h2><p>Oggi serve soprattutto a tenere in vita ciò che esiste già: aprire, correggere o studiare i giochi e le animazioni Flash di una volta. Con Adobe AIR si possono ancora creare programmi per computer e telefono. Per un gioco nuovo da mettere in una pagina web si usa JavaScript.</p>
+<h2>Pregi</h2><ul><li>Disegno, animazione e codice nello stesso programma</li><li>Un gioco intero in un solo file, da aprire nel browser</li><li>Facile da iniziare: si parte da un pulsante e da un fotogramma</li></ul><h2>Difetti</h2><ul><li>Dal 2021 i browser non aprono più Flash</li><li>Flash Player ha avuto tante falle di sicurezza</li><li>Tre versioni diverse tra loro: i vecchi esempi spesso non valgono per la 3.0</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// ActionScript 3.0: una palla che rimbalza, da prendere con un clic
+package {
+    import flash.display.Sprite;
+    import flash.events.Event;
+    import flash.events.MouseEvent;
+
+    public class Palla extends Sprite {
+        private var palla:Sprite = new Sprite();
+        private var vx:Number = 4;
+        private var vy:Number = 3;
+        private var punti:int = 0;
+
+        public function Palla() {
+            palla.graphics.beginFill(0xCC0000);
+            palla.graphics.drawCircle(0, 0, 20);
+            palla.graphics.endFill();
+            palla.x = 100;
+            palla.y = 80;
+            palla.buttonMode = true;
+            addChild(palla);
+
+            addEventListener(Event.ENTER_FRAME, muovi);
+            palla.addEventListener(MouseEvent.MOUSE_DOWN, presa);
+        }
+
+        // chiamata a ogni fotogramma
+        private function muovi(e:Event):void {
+            palla.x += vx;
+            palla.y += vy;
+            if (palla.x &lt; 20 || palla.x &gt; stage.stageWidth - 20) vx = -vx;
+            if (palla.y &lt; 20 || palla.y &gt; stage.stageHeight - 20) vy = -vy;
+        }
+
+        private function presa(e:MouseEvent):void {
+            punti++;
+            vx *= 1.1;
+            vy *= 1.1;
+            trace(&quot;Punti: &quot; + punti);
+        }
+    }
+}
+
+// Cosa succede:
+// una palla rossa rimbalza sui bordi della scena.
+// A ogni clic riuscito va più veloce, e nel pannello Output compare
+// Punti: 1
+// Punti: 2
+</pre>
+<h2>Curiosità</h2><p><b>Happy Tree Friends.</b> La serie con gli animaletti teneri che finiscono malissimo nacque sul web ed era fatta in Flash. Nel 2006 contava circa 16 milioni di visioni al mese.</p><p><b>A tutto reality.</b> Anche Total Drama Island, dal 2007 in televisione, fu annunciata come serie animata in Flash. In seguito ha usato anche un altro programma, Toon Boom Harmony.</p><p><b>Un programma, due mestieri.</b> Quei cartoni non erano scritti in ActionScript: si disegnavano con lo stesso programma Flash che serviva a fare i giochi.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../javascript/">JavaScript</a></li><li><a href="../php/">PHP</a></li><li><a href="../ruby/">Ruby</a></li><li><a href="../typescript/">TypeScript</a></li><li><a href="../elm/">Elm</a></li><li><a href="../purescript/">PureScript</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=ActionScript">ActionScript su Wikipedia</a></p></main></div></body></html>

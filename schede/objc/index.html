@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Objective-C: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il C con i messaggi tra parentesi quadre. Brad Cox e Tom Love lo creano nei primi anni '80 aggiungendo al C gli oggetti di Smalltalk. Lo adotta NeXT,…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/objc/">
+<meta property="og:title" content="Objective-C: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il C con i messaggi tra parentesi quadre. Brad Cox e Tom Love lo creano nei primi anni '80 aggiungendo al C gli oggetti di Smalltalk. Lo adotta NeXT,…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/objc/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#8a8a8a;color:#000000;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#000000;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #000000}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Objective-C</nav><main><h1>Objective-C</h1><p class="t">Il C con i messaggi tra parentesi quadre.</p>
+<dl><dt>Categoria</dt><dd>Sistemi e prestazioni</dd><dt>Anno</dt><dd>1984</dd><dt>Creato da</dt><dd>Brad Cox e Tom Love</dd><dt>Usato per</dt><dd>App Apple prima di Swift</dd><dt>Parentela</dt><dd>Derivato dal <a href="../c/">C</a> e da <a href="../smalltalk/">Smalltalk</a>, da cui prende gli oggetti e i messaggi</dd></dl>
+<a class="b" href="../../#objc">Apri la scheda completa</a>
+<h2>Storia</h2><p>Brad Cox e Tom Love lo creano nei primi anni '80 aggiungendo al C gli oggetti di Smalltalk. Lo adotta NeXT, l'azienda di Steve Jobs, e attraverso NeXT arriva in Apple con Mac OS X e Cocoa.</p><h2>A cosa serve</h2><p>Oggi serve soprattutto a mantenere app per iPhone e Mac scritte negli anni passati, e a capire le librerie di Apple, che ne portano ancora i nomi. Per una app Apple nuova si usa Swift, che può lavorare insieme al codice Objective-C già esistente.</p>
+<h2>Pregi</h2><ul><li>Molto dinamico e flessibile</li><li>Compatibile al 100% con il C</li><li>Ha costruito il software Apple per decenni</li></ul><h2>Difetti</h2><ul><li>Sintassi verbosa e insolita</li><li>Gestione della memoria storicamente scomoda</li><li>Ormai sostituito da Swift</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// Objective-C: classi e messaggi sul runtime libobjc2 (senza Foundation)
+#include &lt;objc/runtime.h&gt;
+#include &lt;stdio.h&gt;
+
+__attribute__((objc_root_class))
+@interface Oggetto { Class isa; }
++ (id)new;
+@end
+
+@implementation Oggetto
++ (id)new { return class_createInstance(self, 0); }
+@end
+
+@interface Contatore : Oggetto { int valore; }
+- (void)aggiungi:(int)n;
+- (int)valore;
+@end
+
+@implementation Contatore
+- (void)aggiungi:(int)n { valore += n; }
+- (int)valore { return valore; }
+@end
+
+int main(void) {
+    Contatore *c = [Contatore new];
+    [c aggiungi:5];
+    [c aggiungi:37];
+    printf(&quot;Valore: %d\n&quot;, [c valore]);
+    printf(&quot;Classe: %s\n&quot;, object_getClassName(c));
+    return 0;
+}
+</pre>
+<h2>Curiosità</h2><p><b>Due lettere da NeXT.</b> I nomi di Apple come NSString cominciano per NS perché vengono da NeXTSTEP, il sistema dell'azienda di Steve Jobs.</p><p><b>Dietro le quinte di Doom.</b> L'editor con cui id Software disegnò i livelli di Doom era scritto in Objective-C, su computer NeXT.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../c/">C</a></li><li><a href="../cpp/">C++</a></li><li><a href="../ada/">Ada</a></li><li><a href="../rust/">Rust</a></li><li><a href="../go/">Go</a></li><li><a href="../zig/">Zig</a></li><li><a href="../nim/">Nim</a></li><li><a href="../crystal/">Crystal</a></li></ul>
+<p><a href="https://it.wikipedia.org/w/index.php?go=Vai&amp;search=Objective-C">Objective-C su Wikipedia</a></p></main></div></body></html>
