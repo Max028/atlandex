@@ -2568,7 +2568,7 @@ body:is(.t-cobol,.t-basic,.t-holyc) .cmds .cmd pre{font-size:18px;line-height:1.
   <div class="i-list" id="i-list"></div>
   <h2 class="i-sec" id="s-parentele"><svg class="par" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v6.5h7.5M6.5 4.5l3 3-3 3"/></svg>Dialetti e derivati</h2>
   <div class="i-grid i-parenti"><section class="panel"><h2>Dialetti</h2><p>Un dialetto è una variante di un altro linguaggio: chi conosce quello di partenza riesce già a leggerlo. L'atlante ne presenta alcuni dei più importanti.</p><div class="chips" id="i-dialetto"></div></section><section class="panel"><h2>Derivati</h2><p>Un derivato nasce da uno o più linguaggi o formati, ma poi ha preso la sua strada. Se il genitore ha una scheda, da lì ci si arriva con un clic.</p><div class="chips" id="i-derivato"></div></section></div>
-  <p class="i-nota">La freccia <svg class="par" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v6.5h7.5M6.5 4.5l3 3-3 3"/></svg>prima di un nome segna dialetti e derivati: nella scheda, la voce «Parentela» dice da dove vengono. Gli antenati che non hanno una scheda portano a Wikipedia: qui ci sono solo i linguaggi più importanti e alcuni di nicchia degni di nota. Senza freccia non vuol dire nato dal nulla: quasi tutti hanno preso idee da altri.</p>
+  <p class="i-nota">La freccia <svg class="par" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v6.5h7.5M6.5 4.5l3 3-3 3"/></svg>segna dialetti e derivati, qui e nei menu delle schede: in ogni scheda, la voce «Parentela» dice da dove vengono. Gli antenati che non hanno una scheda portano a Wikipedia: qui ci sono solo i linguaggi più importanti e alcuni di nicchia degni di nota. Nemmeno gli altri sono nati dal nulla: quasi tutti hanno preso idee da chi c'era prima.</p>
 </main>
 <main class="intro pag" id="p-prova" hidden>
   <section class="hero cmp-hero"><div class="ht"><h1>Da provare subito</h1><p class="tag">Giochi e programmi storici che si aprono qui dentro.</p></div></section>
@@ -3447,7 +3447,7 @@ codeEl().addEventListener("keydown",e=>{
 const intro=$("intro");
 $("i-go").href="#"+HOME;
 $("i-stats").textContent=`${LANGS.length} schede in ${CATS.length} categorie · ${LANGS.filter(l=>RUN[l.id][2]!=="none").length} si possono eseguire nel browser`;
-$("i-list").innerHTML=CATS.map(([n,d],i)=>`<section class="panel"><h2>${esc(n)}</h2><p>${esc(d)}</p><div class="chips">${inCat(i).map(l=>`<a class="chip" href="#${l.id}">${nome(l)}${siEsegue(l)?ESEGUE+'<span class="ese-t"> (si esegue)</span>':""}</a>`).join("")}</div></section>`).join("");
+$("i-list").innerHTML=CATS.map(([n,d],i)=>`<section class="panel"><h2>${esc(n)}</h2><p>${esc(d)}</p><div class="chips">${inCat(i).map(l=>`<a class="chip" href="#${l.id}">${esc(l.name)}${siEsegue(l)?ESEGUE+'<span class="ese-t"> (si esegue)</span>':""}</a>`).join("")}</div></section>`).join("");
 $("i-ese").innerHTML=`Il segno ${ESEGUE} dopo un nome vuol dire che in quella scheda il codice si esegue davvero: sono ${LANGS.filter(siEsegue).length} su ${LANGS.length}. Le altre si leggono.`;
 for(const t of ["dialetto","derivato"])$("i-"+t).innerHTML=LANGS.filter(l=>PARENTELA[l.id]?.[0]===t).map(l=>`<a class="chip" href="#${l.id}">${nome(l)}</a>`).join("");
 let introLook=null;
