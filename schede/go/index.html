@@ -6,7 +6,7 @@
 <dl><dt>Categoria</dt><dd>Sistemi e prestazioni</dd><dt>Anno</dt><dd>2009</dd><dt>Creato da</dt><dd>Google (Griesemer, Pike, Thompson)</dd><dt>Usato per</dt><dd>Servizi di rete, cloud, DevOps</dd></dl>
 <a class="b" href="../../#go">Apri la scheda completa</a>
 <h2>Storia</h2><p>Nasce in Google nel 2007 da Robert Griesemer, Rob Pike e Ken Thompson, uno dei padri di Unix, e diventa pubblico nel 2009. L'obiettivo era compilare in fretta e far lavorare bene grandi team: Docker e Kubernetes sono scritti in Go.</p><h2>A cosa serve</h2><p>Serve per servizi di rete e strumenti del cloud: server web, API, programmi che gestiscono molte richieste insieme, strumenti a riga di comando. Si impara in fretta e un programma diventa un solo file da copiare sul server. È meno adatto a interfacce grafiche, giochi e calcoli scientifici.</p>
-<h2>Pregi</h2><ul><li>Pochissime regole, si impara in fretta</li><li>Compilazione velocissima</li><li>Concorrenza facile con goroutine e canali</li></ul><h2>Difetti</h2><ul><li>Gestione degli errori ripetitiva</li><li>Poco espressivo per astrazioni complesse</li><li>Ha aspettato fino al 2022 per i generics</li></ul>
+<h2>Pregi</h2><ul><li>Pochissime regole, si impara in fretta</li><li>Compilazione velocissima</li><li>Concorrenza facile con goroutine e canali</li></ul><h2>Difetti</h2><ul><li>Gestione degli errori ripetitiva</li><li>Poco espressivo per astrazioni complesse</li><li>Ha aspettato fino al 2022 per i generics, il codice che vale per più tipi</li></ul>
 <h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// Go: goroutine e canali.
 // Questo compilatore Go 1.12 ha solo il runtime, niente fmt: println scrive su stderr.
 package main
