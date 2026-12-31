@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blood: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Veloce come Rust, ma con meno cose da scrivere: questa è la promessa. Kit Langton lavora ad Anomaly, l'azienda di OpenCode, un assistente IA per…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/blood/">
+<meta property="og:title" content="Blood: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Veloce come Rust, ma con meno cose da scrivere: questa è la promessa. Kit Langton lavora ad Anomaly, l'azienda di OpenCode, un assistente IA per…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/blood/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#050102;color:#f6d3cd;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#ff4438;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #f6d3cd}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Blood</nav><main><h1>Blood</h1><p class="t">Veloce come Rust, ma con meno cose da scrivere: questa è la promessa.</p>
+<dl><dt>Categoria</dt><dd>Sistemi e prestazioni</dd><dt>Anno</dt><dd>2026</dd><dt>Creato da</dt><dd>Kit Langton (Anomaly)</dd><dt>Usato per</dt><dd>Strumenti da terminale, server, esperimenti</dd></dl>
+<a class="b" href="../../#blood">Apri la scheda completa</a>
+<h2>Storia</h2><p>Kit Langton lavora ad Anomaly, l'azienda di OpenCode, un assistente IA per programmare. Annuncia Blood il 7 novembre 2026 e il 22 dicembre ne esce la prima versione, gratuita e con licenza MIT. L'idea è controllare la memoria prima di eseguire il programma, come fa Rust, ma senza chiedere le annotazioni che lo rendono difficile. In nove giorni il progetto ha raccolto più di 30.000 stelle su GitHub.</p><h2>A cosa serve</h2><p>Vuole servire a tutto: strumenti da terminale, server, programmi con finestre e moduli WebAssembly per il browser. Punta su due cose insieme: programmi veloci, senza pulizia automatica della memoria, e controlli rapidissimi, utili soprattutto quando il codice lo scrive un assistente IA. Oggi però serve per provare e curiosare: è troppo giovane per un progetto da cui dipende qualcuno.</p>
+<h2>Pregi</h2><ul><li>Memoria controllata prima di partire, senza pulizia automatica</li><li>Ogni funzione dice che cosa usa: file, rete, orologio</li><li>I test sono parte del linguaggio e trovano da soli i casi sbagliati</li></ul><h2>Difetti</h2><ul><li>Appena nato: ogni versione può rompere il codice di quella prima</li><li>Il controllo della memoria lascia ancora passare alcuni errori</li><li>Su Windows è sperimentale, e manca un compilatore nel browser</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// needs: che cosa usa la funzione
+// fails: come può fallire
+namespace saluti
+
+fn saluto(nome: str) -&gt; str {
+    &quot;Ciao, $nome!&quot;
+}
+
+// legge un file: se manca, vale il testo vuoto
+fn quanti_nomi(file: str) -&gt; u64 needs { std.sys.Fs } {
+    let testo = std.sys.Fs.read_text(file) ?? &quot;&quot;
+    testo.trim().split(&quot;\n&quot;).len()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(&quot;${saluto(&quot;mondo&quot;)}\n&quot;)?
+}
+
+// il test usa un disco finto, in memoria: nessun file vero viene toccato
+test &quot;conta i nomi&quot; {
+    provide { std.sys.MemFs } {
+        std.sys.write_text(&quot;/nomi.txt&quot;, &quot;Ada\nAlan\nGrace\n&quot;)?
+        assert quanti_nomi(&quot;/nomi.txt&quot;) == 3
+    }
+}
+
+// Risultato di «blood run»:
+// Ciao, mondo!
+</pre>
+<h2>Curiosità</h2><p><b>Un ascensore famoso.</b> Il video di presentazione comincia davanti a un ascensore dalle porte rosse, come quello di Shining. Invece di un'ondata di sangue ne esce una gocciolina con il cappello di Natale.</p><p><b>Risposta sincera.</b> Su Hacker News hanno chiesto all'autore quali fossero gli svantaggi del suo linguaggio. Ha risposto che lo stava ancora cercando di capire.</p><p><b>Il perché del nome.</b> Una spiegazione ufficiale non l'abbiamo trovata. C'è chi scherza sul doppio senso di «written in Blood», scritto col sangue.</p>
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../c/">C</a></li><li><a href="../cpp/">C++</a></li><li><a href="../ada/">Ada</a></li><li><a href="../objc/">Objective-C</a></li><li><a href="../rust/">Rust</a></li><li><a href="../go/">Go</a></li><li><a href="../zig/">Zig</a></li><li><a href="../nim/">Nim</a></li><li><a href="../crystal/">Crystal</a></li></ul>
+<p><a href="https://github.com/anomalyco/blood">Blood su GitHub</a></p></main></div></body></html>

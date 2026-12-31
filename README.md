@@ -6,7 +6,7 @@
 
 → **[Apri l'atlante](https://max028.github.io/atlandex/)** · [Tutte le schede](https://max028.github.io/atlandex/#categorie) · [Da dove comincio?](https://max028.github.io/atlandex/#percorsi) · [Linea del tempo](https://max028.github.io/atlandex/#tempo)
 
-86 schede su linguaggi e formati, dai pionieri degli anni '40 a oggi. Ognuna racconta storia, uso, pregi e difetti, ha comandi ed esempi, e si veste nello stile del suo linguaggio. 42 schede eseguono codice vero nel browser, senza installare niente.
+87 schede su linguaggi e formati, dai pionieri degli anni '40 a oggi. Ognuna racconta storia, uso, pregi e difetti, ha comandi ed esempi, e si veste nello stile del suo linguaggio. 42 schede eseguono codice vero nel browser, senza installare niente.
 
 È un progetto amatoriale e dimostrativo, pensato per chi comincia e per gli appassionati. Non è affiliato a chi ha creato i linguaggi: nomi, loghi e marchi appartengono ai rispettivi proprietari.
 
@@ -18,7 +18,7 @@ Colori, caratteri, forme e animazioni vengono dal logo, dai siti o dall'epoca de
 
 ## Cosa c'è dentro
 
-- **[86 schede](https://max028.github.io/atlandex/#categorie)** divise per categoria: storia, a cosa serve, curiosità, pregi e difetti, strumenti, comandi ed esempi.
+- **[87 schede](https://max028.github.io/atlandex/#categorie)** divise per categoria: storia, a cosa serve, curiosità, pregi e difetti, strumenti, comandi ed esempi.
 - **Parentele**: da quali linguaggi deriva ognuno e che cosa ne ha preso.
 - **[Nove percorsi](https://max028.github.io/atlandex/#percorsi)** per scegliere da dove partire: da zero, come alle superiori, siti, videogiochi, app per il telefono…
 - **[Prima dei linguaggi](https://max028.github.io/atlandex/#prefazione)**: dal telaio Jacquard al Fortran, passando per i cavi dell'ENIAC.
