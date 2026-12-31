@@ -2081,7 +2081,7 @@ body:is(.t-cobol,.t-basic,.t-holyc) .cmds .cmd pre{font-size:18px;line-height:1.
 
 /* Solidity: blocchi di pietra incatenati uno all'altro */
 .t-solidity .hero,.t-solidity .panel{border:0;border-radius:0;background:var(--card);box-shadow:1px 1px 0 #8f96b3,2px 2px 0 #8f96b3,3px 3px 0 #8f96b3,4px 4px 0 #8f96b3,5px 5px 0 #7a819f,6px 6px 0 #7a819f,7px 7px 0 #7a819f,8px 8px 0 #7a819f}
-@media(min-width:821px){.t-solidity .sheet{row-gap:40px}.t-solidity .sheet>:is(.scopo,.story,.curiosita)::after,.t-solidity .hero::after{content:"";position:absolute;z-index:2;left:44px;bottom:-38px;width:9px;height:26px;border:5px solid #3c4365;border-radius:12px;background:none;box-shadow:26px 0 0 -5px var(--bg),26px 0 0 0 #3c4365}}
+@media(min-width:821px){.t-solidity .sheet{row-gap:40px}.t-solidity .sheet>:is(.hero,.scopo,.story,.curiosita)::after{content:"";position:absolute;z-index:2;left:44px;bottom:-38px;width:9px;height:26px;border:5px solid #3c4365;border-radius:12px;background:none;box-shadow:26px 0 0 -5px var(--bg),26px 0 0 0 #3c4365}}
 .t-solidity .chip{border:0;border-radius:0;background:#dfe2ef;box-shadow:1px 1px 0 #8f96b3,2px 2px 0 #8f96b3,3px 3px 0 #7a819f,4px 4px 0 #7a819f;margin:0 4px 4px 0}
 .t-solidity .chip[aria-pressed=true]{background:#3f4aa8;color:#fff;box-shadow:none;transform:translate(4px,4px)}
 .t-solidity :is(.btn,.wiki,.step){border:0;border-radius:0;margin-right:5px;box-shadow:1px 1px 0 #2a3170,2px 2px 0 #2a3170,3px 3px 0 #20265a,4px 4px 0 #20265a,5px 5px 0 #20265a}.t-solidity :is(.btn.ghost,.step){background:#dfe2ef;color:#20265a}
@@ -2092,7 +2092,7 @@ body:is(.t-cobol,.t-basic,.t-holyc) .cmds .cmd pre{font-size:18px;line-height:1.
 .t-mermaid .hero{border:2px solid #ff3670;border-radius:99px;padding-inline:clamp(28px,6vw,84px)}
 .t-mermaid .panel{border:2px solid #ff3670;border-radius:0;background:#fff}
 .t-mermaid .story{border-radius:26px}.t-mermaid .live{border-width:2px;box-shadow:inset 7px 0 0 #fff,inset 9px 0 0 #ff3670,inset -7px 0 0 #fff,inset -9px 0 0 #ff3670;padding-inline:30px}
-@media(min-width:821px){.t-mermaid .sheet{row-gap:46px}.t-mermaid .hero::after,.t-mermaid .sheet>:is(.scopo,.story,.curiosita)::after{content:"";position:absolute;left:calc(50% - 7px);top:calc(100% + 2px);width:14px;height:44px;background:linear-gradient(to bottom left,transparent 50%,#33101c 51%) 0 100%/7px 11px,linear-gradient(to bottom right,transparent 50%,#33101c 51%) 7px 100%/7px 11px,repeating-linear-gradient(#33101c 0 5px,transparent 5px 9px) 6px 0/2px 34px;background-repeat:no-repeat}.t-mermaid .hero::after{left:25%}}
+@media(min-width:821px){.t-mermaid .sheet{row-gap:46px}.t-mermaid .sheet>:is(.hero,.scopo,.story,.curiosita)::after{content:"";position:absolute;left:calc(50% - 7px);top:calc(100% + 2px);width:14px;height:44px;background:linear-gradient(to top right,transparent 50%,#33101c 51%) 0 100%/7px 11px,linear-gradient(to top left,transparent 50%,#33101c 51%) 7px 100%/7px 11px,repeating-linear-gradient(#33101c 0 5px,transparent 5px 9px) 6px 0/2px 34px;background-repeat:no-repeat}.t-mermaid .sheet>.hero::after{left:25%}}
 .t-mermaid .hero{border-radius:60px}
 .t-mermaid .chip{border:0;border-radius:0;background:#ffdbe5}.t-mermaid .chip:nth-child(3n+1){border-radius:99px}
 .t-mermaid .chip:nth-child(3n){clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);padding-inline:20px}
