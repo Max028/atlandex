@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PL/I: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Un solo linguaggio per tutti: scienziati e uffici. Nei primi anni '60 chi fa scienza usa il Fortran e chi lavora in ufficio il COBOL. IBM sta preparando…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/pli/">
+<meta property="og:title" content="PL/I: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Un solo linguaggio per tutti: scienziati e uffici. Nei primi anni '60 chi fa scienza usa il Fortran e chi lavora in ufficio il COBOL. IBM sta preparando…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/pli/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#cdd1cb;color:#1b1d1e;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#ffb52e;color:#111;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #1b1d1e}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › PL/I</nav><main><h1>PL/I</h1><p class="t">Un solo linguaggio per tutti: scienziati e uffici.</p>
+<dl><dt>Categoria</dt><dd>Le origini</dd><dt>Anno</dt><dd>1964</dd><dt>Creato da</dt><dd>IBM e gli utenti dei suoi computer (gruppo SHARE)</dd><dt>Usato per</dt><dd>Programmi aziendali e scientifici sui grandi computer</dd><dt>Parentela</dt><dd>Derivato da <a href="../algol/">ALGOL</a>, da cui prende i blocchi, <a href="../fortran/">Fortran</a>, da cui prende i calcoli, e <a href="../cobol/">COBOL</a>, da cui prende i record</dd></dl>
+<a class="b" href="../../#pli">Apri la scheda completa</a>
+<h2>Storia</h2><p>Nei primi anni '60 chi fa scienza usa il Fortran e chi lavora in ufficio il COBOL. IBM sta preparando il System/360, una famiglia di computer per entrambi, e vuole anche un linguaggio solo. Dal 1963 ci lavora un gruppo di IBM e di SHARE, l'associazione dei suoi utenti; la prima definizione è del 1964, il compilatore del 1966. PL/I sa fare quasi tutto, ma è enorme: i compilatori sono grandi e lenti, e molti restano al linguaggio che conoscono già.</p><h2>A cosa serve</h2><p>Oggi resta soprattutto sui grandi computer IBM, dove mantiene programmi aziendali scritti decenni fa: archivi, conti, elaborazioni di grandi quantità di dati. IBM vende ancora il compilatore, e ne esiste uno anche per Linux. Per un progetto nuovo non si sceglie quasi mai: chi lo impara di solito deve lavorare su programmi che ci sono già.</p>
+<h2>Pregi</h2><ul><li>Adatto sia ai calcoli scientifici sia ai conti di un'azienda</li><li>Tra i primi a gestire gli errori mentre il programma gira</li><li>Potente già negli anni '60: puntatori, ricorsione, testo, archivi</li></ul><h2>Difetti</h2><ul><li>Molto grande: pochi lo conoscono tutto</li><li>Una variabile scritta male può essere creata da sola, senza avviso</li><li>Oggi vive quasi solo sui grandi computer IBM</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">/* PL/I: un record da ufficio e una formula da laboratorio, nello stesso programma */
+UNIONE: PROCEDURE OPTIONS(MAIN);
+
+   /* come in COBOL: un record, con i soldi in decimale esatto */
+   DECLARE 1 CLIENTE,
+             2 NOME  CHARACTER(5),
+             2 SALDO FIXED DECIMAL(9,2);
+   DECLARE STAMPA PICTURE 'ZZZ,ZZ9V.99';
+
+   /* come in Fortran: numeri per la scienza e array interi */
+   DECLARE LATI(2) FLOAT DECIMAL(6) INITIAL(3, 4);
+   DECLARE IPOTENUSA FLOAT DECIMAL(6);
+
+   CLIENTE.NOME  = 'Grace';
+   CLIENTE.SALDO = 1234.50;
+   STAMPA = CLIENTE.SALDO;
+   PUT SKIP EDIT(CLIENTE.NOME, ': ', STAMPA)(A, A, A);
+
+   LATI = LATI * 2;
+   IPOTENUSA = SQRT(LATI(1)**2 + LATI(2)**2);
+   PUT SKIP EDIT('Ipotenusa: ', IPOTENUSA)(A, F(5,2));
+
+END UNIONE;
+
+/* Risultato:
+   Grace:   1,234.50
+   Ipotenusa: 10.00 */
+</pre>
+<h2>Curiosità</h2><p><b>Nessuna parola è proibita.</b> Le parole del linguaggio si possono usare anche come nomi di variabili. Si può quindi scrivere IF IF = THEN THEN THEN = ELSE; e il compilatore capisce.</p><p><b>La malattia mortale.</b> Nel 1975 l'informatico Edsger Dijkstra lo chiamò così, in un elenco di verità scomode. Al Fortran andò meglio: era solo una malattia infantile.</p><p><b>Un nome già preso.</b> All'inizio si chiamava NPL, New Programming Language, ma NPL era già la sigla del laboratorio nazionale di fisica britannico.</p><p><b>Il compilatore che non si arrende.</b> PL/C, la versione per studenti della Cornell University, correggeva da solo gli errori di scrittura e cercava di compilare qualsiasi cosa.</p>
+
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../asm/">Assembly</a></li><li><a href="../fortran/">Fortran</a></li><li><a href="../lisp/">Lisp</a></li><li><a href="../algol/">ALGOL</a></li><li><a href="../cobol/">COBOL</a></li><li><a href="../basic/">BASIC</a></li><li><a href="../simula/">Simula</a></li><li><a href="../apl/">APL</a></li><li><a href="../pascal/">Pascal</a></li><li><a href="../forth/">Forth</a></li><li><a href="../smalltalk/">Smalltalk</a></li><li><a href="../prolog/">Prolog</a></li></ul>
+<p><a href="https://it.wikipedia.org/wiki/PL%2FI">PL/I su Wikipedia</a></p></main></div></body></html>
