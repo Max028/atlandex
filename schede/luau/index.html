@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luau: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il Lua dentro i giochi di Roblox. Dal 2006 circa i giochi di Roblox si scrivono in Lua. Con milioni di righe di codice, però, servivano più velocità e un…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/luau/">
+<meta property="og:title" content="Luau: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il Lua dentro i giochi di Roblox. Dal 2006 circa i giochi di Roblox si scrivono in Lua. Con milioni di righe di codice, però, servivano più velocità e un…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/luau/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#a9d8ff;color:#0b1a3a;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#335fff;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #0b1a3a}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Luau</nav><main><h1>Luau</h1><p class="t">Il Lua dentro i giochi di Roblox.</p>
+<dl><dt>Categoria</dt><dd>Script e automazione</dd><dt>Anno</dt><dd>2019</dd><dt>Creato da</dt><dd>Roblox</dd><dt>Usato per</dt><dd>Giochi su Roblox</dd><dt>Parentela</dt><dd>Dialetto di <a href="../lua/">Lua</a>, a cui aggiunge i tipi</dd></dl>
+<a class="b" href="../../#luau">Apri la scheda completa</a>
+<h2>Storia</h2><p>Dal 2006 circa i giochi di Roblox si scrivono in Lua. Con milioni di righe di codice, però, servivano più velocità e un modo per trovare gli errori prima di giocare. Siccome cambiare Lua avrebbe rotto i giochi già fatti, Roblox ne costruisce una versione propria che li fa ancora funzionare: arriva nel 2019, e dal 2021 il codice è aperto a tutti.</p><h2>A cosa serve</h2><p>Serve a creare i giochi di Roblox: decide che cosa succede quando un giocatore tocca un blocco, raccoglie una moneta o apre una porta. Si scrive in Roblox Studio, gratuito. Per molti ragazzi è il primo linguaggio vero, dopo i blocchi colorati. Lo usano anche altri videogiochi, per le regole e per le mod.</p>
+<h2>Pregi</h2><ul><li>Si vede subito il risultato, dentro un gioco vero</li><li>Chi sa Lua lo sa già quasi tutto</li><li>I tipi sono facoltativi: si comincia senza e si aggiungono dopo</li></ul><h2>Difetti</h2><ul><li>Fuori da Roblox lo usano in pochi</li><li>Molte guide spiegano Roblox più che il linguaggio</li><li>Non legge file e non fa programmi da solo: vive dentro un altro programma</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">-- Luau: una tabella con i tipi e una classifica
+--!strict
+type Giocatore = {
+  nome: string,
+  punti: number,
+  squadra: string?, -- il ? vuol dire che può mancare
+}
+
+local giocatori: { Giocatore } = {
+  { nome = &quot;Ada&quot;, punti = 120, squadra = &quot;Blu&quot; },
+  { nome = &quot;Linus&quot;, punti = 95 },
+  { nome = &quot;Grace&quot;, punti = 150, squadra = &quot;Rossa&quot; },
+}
+
+local function premia(g: Giocatore, monete: number)
+  g.punti += monete
+end
+
+premia(giocatori[2], 40)
+
+table.sort(giocatori, function(a: Giocatore, b: Giocatore)
+  return a.punti &gt; b.punti
+end)
+
+for posto, g in giocatori do
+  local squadra = if g.squadra then g.squadra else &quot;nessuna&quot;
+  print(`{posto}. {g.nome}: {g.punti} punti, squadra {squadra}`)
+end
+</pre>
+<h2>Curiosità</h2><p><b>Una festa hawaiana.</b> Alle Hawaii un luau è una grande festa con cibo e musica. Il linguaggio si pronuncia più o meno «lù-au» e si scrive con la u piccola: LuaU è sbagliato.</p><p><b>Un nome da meccanici.</b> All'inizio si chiamava Faster Lua VM, cioè «motore di Lua più veloce».</p><p><b>Uscito da Roblox.</b> Lo usano anche Alan Wake 2 e Warframe. Passando a Luau, gli autori di Alan Wake 2 hanno buttato via circa 80.000 righe di vecchio codice.</p><p><b>In una stanza chiusa.</b> Non può leggere i file del computer: così si può giocare a un gioco scritto da uno sconosciuto con molti meno rischi.</p>
+
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../perl/">Perl</a></li><li><a href="../bash/">Bash</a></li><li><a href="../python/">Python</a></li><li><a href="../lua/">Lua</a></li><li><a href="../vba/">VBA</a></li><li><a href="../powershell/">PowerShell</a></li><li><a href="../awk/">AWK</a></li></ul>
+<p><a href="https://en.wikipedia.org/wiki/Luau_(programming_language)">Luau su Wikipedia, in inglese</a></p></main></div></body></html>

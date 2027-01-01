@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delphi: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il Pascal che disegna le finestre. Negli anni '90 fare un programma per Windows è lungo e difficile. Borland, già famosa per Turbo Pascal, nel 1995…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/delphi/">
+<meta property="og:title" content="Delphi: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il Pascal che disegna le finestre. Negli anni '90 fare un programma per Windows è lungo e difficile. Borland, già famosa per Turbo Pascal, nel 1995…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/delphi/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#f3efe6;color:#2a1210;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#b3121f;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #2a1210}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Delphi</nav><main><h1>Delphi</h1><p class="t">Il Pascal che disegna le finestre.</p>
+<dl><dt>Categoria</dt><dd>Applicazioni e app</dd><dt>Anno</dt><dd>1995</dd><dt>Creato da</dt><dd>Borland (Anders Hejlsberg)</dd><dt>Usato per</dt><dd>Gestionali e programmi per Windows</dd><dt>Parentela</dt><dd>Dialetto dell'<a href="https://it.wikipedia.org/wiki/Object_Pascal">Object Pascal</a>, cioè del <a href="../pascal/">Pascal</a> con l'aggiunta degli oggetti</dd></dl>
+<a class="b" href="../../#delphi">Apri la scheda completa</a>
+<h2>Storia</h2><p>Negli anni '90 fare un programma per Windows è lungo e difficile. Borland, già famosa per Turbo Pascal, nel 1995 pubblica Delphi: si trascinano pulsanti e caselle su una finestra, si scrive solo che cosa devono fare, e ne esce un programma veloce. Per anni è il grande rivale di Visual Basic, e in tante aziende si scrivono così i gestionali. Dal 2008 è di Embarcadero, che continua ad aggiornarlo.</p><h2>A cosa serve</h2><p>Serve soprattutto a fare programmi per Windows con finestre, pulsanti e tabelle collegate a un database: gestionali, programmi per negozi, studi e fabbriche. Le finestre si disegnano con il mouse e il programma finito è spesso un solo file, veloce ad avviarsi. Oggi può creare anche app per macOS, iPhone, Android e Linux, ma quasi sempre lo usa chi ha già un programma scritto così da far crescere.</p>
+<h2>Pregi</h2><ul><li>Finestre complete in pochi minuti</li><li>Programmi veloci, spesso in un solo file da copiare</li><li>I programmi di tanti anni fa si aggiornano quasi sempre senza riscriverli</li></ul><h2>Difetti</h2><ul><li>Le versioni professionali costano molto</li><li>Oggetti da liberare a mano: se lo si dimentica, la memoria si riempie</li><li>Meno offerte di lavoro e meno giovani che lo imparano</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// Delphi: una classe con una proprietà controllata
+program Negozio;
+
+{$APPTYPE CONSOLE}
+
+uses
+  System.SysUtils;
+
+type
+  TProdotto = class
+  private
+    FNome: string;
+    FPrezzo: Double;
+    procedure SetPrezzo(Valore: Double);
+  public
+    constructor Create(const ANome: string; APrezzo: Double);
+    property Nome: string read FNome;
+    property Prezzo: Double read FPrezzo write SetPrezzo;
+  end;
+
+constructor TProdotto.Create(const ANome: string; APrezzo: Double);
+begin
+  FNome := ANome;
+  Prezzo := APrezzo;
+end;
+
+// sembra un semplice dato, ma ogni modifica passa di qui
+procedure TProdotto.SetPrezzo(Valore: Double);
+begin
+  if Valore &lt; 0 then
+    raise Exception.Create('Il prezzo non può essere negativo');
+  FPrezzo := Valore;
+end;
+
+begin
+  var Vaso := TProdotto.Create('Vaso greco', 40);
+  try
+    Vaso.Prezzo := Vaso.Prezzo * 0.75;
+    WriteLn(Vaso.Nome, ': ', Vaso.Prezzo:0:2, ' euro');
+    try
+      Vaso.Prezzo := -5;
+    except
+      on E: Exception do
+        WriteLn('Errore: ', E.Message);
+    end;
+  finally
+    Vaso.Free;
+  end;
+end.
+
+// Risultato:
+// Vaso greco: 30.00 euro
+// Errore: Il prezzo non può essere negativo
+</pre>
+<h2>Curiosità</h2><p><b>Chiedilo all'oracolo.</b> Il nome nasce da un gioco di parole. Serviva a parlare con i database, e il più famoso si chiamava Oracle: se vuoi parlare con l'oracolo, vai a Delfi.</p><p><b>Doveva chiamarsi AppBuilder.</b> Delphi era solo il nome in codice. Poco prima dell'uscita un'altra azienda, Novell, pubblicò un prodotto chiamato AppBuilder, e il nome in codice diventò quello vero.</p><p><b>La versione che non invecchia.</b> Delphi 7 è del 2002, ma c'è ancora chi lo usa: è leggero, stabile, e funziona anche sui Windows di oggi.</p><p><b>Lo stesso papà.</b> Anders Hejlsberg aveva già scritto Turbo Pascal. Dopo Delphi passò a Microsoft, dove ha guidato la nascita di C# e di TypeScript.</p>
+
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../java/">Java</a></li><li><a href="../csharp/">C#</a></li><li><a href="../vb/">Visual Basic</a></li><li><a href="../swift/">Swift</a></li><li><a href="../kotlin/">Kotlin</a></li><li><a href="../dart/">Dart</a></li><li><a href="../scala/">Scala</a></li><li><a href="../groovy/">Groovy</a></li></ul>
+<p><a href="https://it.wikipedia.org/wiki/Embarcadero_Delphi">Delphi su Wikipedia</a></p></main></div></body></html>

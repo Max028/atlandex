@@ -283,6 +283,66 @@ const ENGINES = {
     };
   },
 
+  // Luau's official web build (one file, the WebAssembly is inside). print() goes through console.log.
+  async luau() {
+    await new Promise((resolve, reject) => {
+      self.Module = { onRuntimeInitialized: resolve, onAbort: reject };
+      importScripts(here("luau/luau.js"));
+    });
+    const esegui = self.Module.cwrap("executeScript", "string", ["string"]), controlla = self.Module.cwrap("checkScript", "string", ["string", "number"]);
+    return code => {
+      // Come in Roblox: con --!strict gli errori di tipo si vedono, ma il programma parte lo stesso.
+      if (/^(\s*--[^\n]*\n)*\s*--!strict\b/.test(code)) {
+        const tipi = controlla(code, 0);
+        if (tipi) write("err", "Controllo dei tipi:\n" + tipi.replace(/^(\d+): /gm, "riga $1: ") + "\n");
+      }
+      const errore = esegui(code);
+      if (!errore) return { exitCode: 0 };
+      write("err", errore.replace(/^stdin:/gm, "riga ") + (/\b(script|workspace|game|Instance|Vector3|Color3|Enum|task)\b/.test(code) && /attempt to (index|call) (a )?nil/.test(errore) ? "\nscript, workspace, Instance e gli altri oggetti del gioco esistono solo dentro Roblox.\n" : ""));
+      return { exitCode: 1 };
+    };
+  },
+
+  // The Zig compiler (built for WASI by the zigtools playground) makes a WebAssembly program, which then runs here.
+  async zig() {
+    importScripts(here("zig/wasi.js"));
+    const { WASI, File, Directory, OpenFile, PreopenDirectory, ConsoleStdout } = self.wasiShim;
+    const [zig, rt, tar] = await Promise.all([
+      fetch(here("zig/zig.wasm")).then(r => r.arrayBuffer()).then(b => WebAssembly.compile(b)),
+      fetch(here("zig/compiler_rt.wasm")).then(r => r.arrayBuffer()).then(b => new Uint8Array(b)),
+      gunzip(here("zig/lib.tar.gz")).then(b => new Uint8Array(b)),
+    ]);
+    // la libreria standard è un archivio tar: blocchi da 512 byte, un'intestazione e poi il contenuto
+    const lib = new Map(), dec = new TextDecoder(), testo = (p, n) => dec.decode(tar.subarray(p, p + n)).replace(/\0[\s\S]*$/, "");
+    for (let p = 0, lungo = ""; p + 512 <= tar.length && tar[p];) {
+      const n = parseInt(testo(p + 124, 12), 8) || 0, tipo = String.fromCharCode(tar[p + 156] || 48), corpo = tar.subarray(p + 512, p + 512 + n);
+      const prefisso = testo(p + 345, 155), nome = lungo || (prefisso ? prefisso + "/" : "") + testo(p, 100);
+      lungo = tipo === "L" ? dec.decode(corpo).replace(/\0+$/, "") : "";
+      if (tipo === "0" && nome.startsWith("lib/")) {
+        const vie = nome.slice(4).split("/"), ultimo = vie.pop();
+        let d = lib;
+        for (const v of vie) { if (!d.has(v)) d.set(v, new Directory(new Map())); d = d.get(v).contents; }
+        d.set(ultimo, new File(corpo, { readonly: true }));
+      }
+      p += 512 + Math.ceil(n / 512) * 512;
+    }
+    const cache = new PreopenDirectory("/cache", new Map());
+    const avvia = async (modulo, args, cartelle, flusso) => {
+      const uscita = () => { const d = new TextDecoder(), c = new ConsoleStdout(b => write(flusso, d.decode(b, { stream: true }))); c.fd_pwrite = () => ({ ret: 70, nwritten: 0 }); return c; };
+      const wasi = new WASI(args, [], [new OpenFile(new File([])), uscita(), uscita(), ...cartelle], { debug: false });
+      return wasi.start(await WebAssembly.instantiate(modulo, { wasi_snapshot_preview1: wasi.wasiImport }));
+    };
+    return async code => {
+      const qui = new PreopenDirectory(".", new Map([["main.zig", new File(new TextEncoder().encode(code))], ["compiler_rt.o", new File(rt)]]));
+      const esito = await avvia(zig, ["zig.wasm", "build-exe", "main.zig", "compiler_rt.o", "-fno-compiler-rt", "-fno-ubsan-rt"], [qui, new PreopenDirectory("/lib", lib), cache], "err");
+      const fatto = qui.dir.contents.get("main.wasm");
+      if (esito || !fatto) return { exitCode: esito || 1 };
+      // std.debug.print scrive sul canale degli errori: qui è la stampa normale del programma
+      try { return { exitCode: await avvia(await WebAssembly.compile(fatto.data), ["main.wasm"], [new PreopenDirectory(".", new Map())], "out") }; }
+      catch (e) { write("err", "Il programma si è fermato: " + (e.message || e) + "\n"); return { exitCode: 1 }; }
+    };
+  },
+
   async sql() {
     importScripts(here("sql/sql-wasm.js"));
     const SQL = await initSqlJs({ locateFile: f => here("sql/" + f) });

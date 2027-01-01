@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VBA: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il programmatore nascosto dentro Excel. All'inizio degli anni '90 Excel aveva un suo linguaggio per le macro, scomodo e pieno di formule. Microsoft decide…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/vba/">
+<meta property="og:title" content="VBA: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il programmatore nascosto dentro Excel. All'inizio degli anni '90 Excel aveva un suo linguaggio per le macro, scomodo e pieno di formule. Microsoft decide…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/vba/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#c9c6b8;color:#16181c;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#0a3d9c;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #16181c}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › VBA</nav><main><h1>VBA</h1><p class="t">Il programmatore nascosto dentro Excel.</p>
+<dl><dt>Categoria</dt><dd>Script e automazione</dd><dt>Anno</dt><dd>1993</dd><dt>Creato da</dt><dd>Microsoft</dd><dt>Usato per</dt><dd>Macro di Excel, Word e Access</dd><dt>Parentela</dt><dd>Dialetto di <a href="../vb/">Visual Basic</a>, messo dentro i programmi di Office</dd></dl>
+<a class="b" href="../../#vba">Apri la scheda completa</a>
+<h2>Storia</h2><p>All'inizio degli anni '90 Excel aveva un suo linguaggio per le macro, scomodo e pieno di formule. Microsoft decide di metterci dentro Visual Basic, appena uscito e già amatissimo: nel 1993 arriva con Excel 5, poi passa a Word, Access e al resto di Office. Il nome intero è Visual Basic for Applications. Impiegati e contabili che non avevano mai programmato cominciano così ad automatizzare il proprio lavoro.</p><h2>A cosa serve</h2><p>Serve a far fare a Excel, Word e Access i lavori ripetitivi: riempire moduli, unire fogli, preparare il rapporto del lunedì, mandare lettere a un elenco di clienti. Una macro è un piccolo programma salvato dentro il documento. Non serve per creare programmi a sé stanti, e nella versione di Excel per browser le macro non partono.</p>
+<h2>Pregi</h2><ul><li>È già lì: se hai Excel sul computer non installi niente</li><li>Il registratore di macro scrive il codice al posto tuo</li><li>Lavora insieme a Excel, Word, Access e Outlook</li></ul><h2>Difetti</h2><ul><li>Funziona solo dentro Office, non da solo</li><li>I virus lo hanno usato molto, e oggi spesso è bloccato</li><li>L'editor è quasi lo stesso di vent'anni fa</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">' Una macro di Excel: riempie il registro, fa la media
+' e colora di rosso chi deve recuperare
+Sub Registro()
+    Dim nomi As Variant, voti As Variant, i As Long
+    nomi = Array(&quot;Ada&quot;, &quot;Alan&quot;, &quot;Grace&quot;, &quot;Linus&quot;)
+    voti = Array(9, 5, 8, 7)
+
+    Range(&quot;A1&quot;).Value = &quot;Nome&quot;
+    Range(&quot;B1&quot;).Value = &quot;Voto&quot;
+    Range(&quot;A1:B1&quot;).Font.Bold = True
+
+    For i = 0 To 3
+        Cells(i + 2, 1).Value = nomi(i)
+        Cells(i + 2, 2).Value = voti(i)
+        If voti(i) &lt; 6 Then Cells(i + 2, 2).Interior.Color = vbRed
+    Next i
+
+    Range(&quot;A6&quot;).Value = &quot;Media&quot;
+    Range(&quot;B6&quot;).Formula = &quot;=AVERAGE(B2:B5)&quot;
+    MsgBox &quot;Media della classe: &quot; &amp; Range(&quot;B6&quot;).Value
+End Sub
+</pre>
+<h2>Curiosità</h2><p><b>Una parolaccia, e via.</b> Nel 1992 il progetto fu presentato a Bill Gates in persona. Joel Spolsky, che lo aveva scritto, racconta che un collega contava le parolacce di Gates: furono quattro, il minimo che si ricordasse.</p><p><b>Il 29 febbraio che non c'è.</b> Per Excel il 1900 è bisestile, ma non lo era: un errore copiato apposta da Lotus 1-2-3. VBA non lo ripete, così nei primi due mesi del 1900 i due contano i giorni in modo diverso.</p><p><b>Melissa.</b> Il virus del 1999 era una macro di Word: si spediva da sola ai primi cinquanta contatti e intasò la posta di molte aziende.</p><p><b>Porte chiuse.</b> Le macro sono state così usate per i virus che nel 2022 Microsoft ha deciso di bloccare quelle dei file scaricati da Internet.</p>
+
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../perl/">Perl</a></li><li><a href="../bash/">Bash</a></li><li><a href="../python/">Python</a></li><li><a href="../lua/">Lua</a></li><li><a href="../luau/">Luau</a></li><li><a href="../powershell/">PowerShell</a></li><li><a href="../awk/">AWK</a></li></ul>
+<p><a href="https://it.wikipedia.org/wiki/Visual_Basic_for_Applications">VBA su Wikipedia</a></p></main></div></body></html>

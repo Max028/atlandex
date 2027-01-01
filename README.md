@@ -6,7 +6,7 @@
 
 → **[Apri l'atlante](https://max028.github.io/atlandex/)** · [Tutte le schede](https://max028.github.io/atlandex/#categorie) · [Da dove comincio?](https://max028.github.io/atlandex/#percorsi) · [Linea del tempo](https://max028.github.io/atlandex/#tempo)
 
-88 schede su linguaggi e formati, dai pionieri degli anni '40 a oggi. Ognuna racconta storia, uso, pregi e difetti, ha comandi ed esempi, e si veste nello stile del suo linguaggio. 42 schede eseguono codice vero nel browser, senza installare niente.
+92 schede su linguaggi e formati, dai pionieri degli anni '40 a oggi. Ognuna racconta storia, uso, pregi e difetti, ha comandi ed esempi, e si veste nello stile del suo linguaggio. 46 schede eseguono codice vero nel browser, senza installare niente.
 
 È un progetto amatoriale e dimostrativo, pensato per chi comincia e per gli appassionati. Non è affiliato a chi ha creato i linguaggi: nomi, loghi e marchi appartengono ai rispettivi proprietari.
 
@@ -18,7 +18,7 @@ Colori, caratteri, forme e animazioni vengono dal logo, dai siti o dall'epoca de
 
 ## Cosa c'è dentro
 
-- **[88 schede](https://max028.github.io/atlandex/#categorie)** divise per categoria: storia, a cosa serve, curiosità, pregi e difetti, strumenti, comandi ed esempi.
+- **[92 schede](https://max028.github.io/atlandex/#categorie)** divise per categoria: storia, a cosa serve, curiosità, pregi e difetti, strumenti, comandi ed esempi.
 - **Parentele**: da quali linguaggi deriva ognuno e che cosa ne ha preso.
 - **[Nove percorsi](https://max028.github.io/atlandex/#percorsi)** per scegliere da dove partire: da zero, come alle superiori, siti, videogiochi, app per il telefono…
 - **[Prima dei linguaggi](https://max028.github.io/atlandex/#prefazione)**: dal telaio Jacquard al Fortran, passando per i cavi dell'ENIAC.
@@ -88,6 +88,8 @@ I motori sono opera dei rispettivi progetti e restano sotto le loro licenze.
 | PHP | [PHP](https://www.php.net/) 7.4 | PHP License |
 | Perl | [Perl](https://www.perl.org/) con [WebPerl](https://webperl.zero-g.net/) | Artistic o GPL |
 | Lua | [Lua](https://www.lua.org/) con wasmoon | MIT |
+| Luau | [Luau](https://github.com/luau-lang/luau) di Roblox | MIT |
+| Zig | [Zig](https://ziglang.org/) 0.17, compilato in WebAssembly dal [playground di zigtools](https://github.com/zigtools/playground), con [browser_wasi_shim](https://github.com/bjorn3/browser_wasi_shim) | MIT |
 | Bash | [GNU Bash](https://www.gnu.org/software/bash/) su [Linux](https://kernel.org/) (Alpine), [v86](https://github.com/copy/v86) | GPL 3, GPL 2, BSD |
 | R | [R](https://www.r-project.org/) con [webR](https://docs.r-wasm.org/) | GPL, MIT |
 | MATLAB | [GNU Octave](https://octave.org/) | GPL 3 |

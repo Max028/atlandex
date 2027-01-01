@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arduino: storia, a cosa serve ed esempio di codice · Atlandex</title><meta name="description" content="Il codice che accende le luci. A Ivrea, nel 2005, una scuola di design ha un problema: le schede per far dialogare gli oggetti con il computer costano…"><link rel="canonical" href="https://max028.github.io/atlandex/schede/arduino/">
+<meta property="og:title" content="Arduino: storia, a cosa serve ed esempio di codice · Atlandex"><meta property="og:description" content="Il codice che accende le luci. A Ivrea, nel 2005, una scuola di design ha un problema: le schede per far dialogare gli oggetti con il computer costano…"><meta property="og:type" content="article"><meta property="og:url" content="https://max028.github.io/atlandex/schede/arduino/"><meta property="og:image" content="https://max028.github.io/atlandex/anteprima.png"><meta property="og:locale" content="it_IT">
+<style>body{margin:0;background:#e9ece4;color:#12292b;font:17px/1.6 system-ui,sans-serif}.p{max-width:760px;margin:0 auto;padding:20px 18px 48px}a{color:inherit}h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;overflow-wrap:anywhere}h2{font-size:22px;margin:32px 0 8px}.t{font-size:20px;margin:0 0 18px}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}dt{font-weight:700}dd{margin:0}pre{margin:0;padding:16px;overflow:auto;background:#16181a;color:#f1f1ea;font:14px/1.55 ui-monospace,Consolas,monospace;border-radius:8px}.b{display:inline-block;margin:22px 0 0;padding:12px 20px;background:#00797f;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;border:1px solid #12292b}ul{padding-left:20px}li{margin:4px 0}.g{display:flex;flex-wrap:wrap;gap:4px 16px;list-style:none;padding:0}</style></head><body><div class="p"><nav><a href="../../">Atlandex</a> › <a href="../">Schede</a> › Arduino</nav><main><h1>Arduino</h1><p class="t">Il codice che accende le luci.</p>
+<dl><dt>Categoria</dt><dd>Per imparare e per gioco</dd><dt>Anno</dt><dd>2005</dd><dt>Creato da</dt><dd>Massimo Banzi, David Cuartielles e altri (Ivrea)</dd><dt>Usato per</dt><dd>Elettronica, robot, scuola</dd><dt>Parentela</dt><dd>Dialetto del <a href="../cpp/">C++</a>, con i comandi per le schede presi da <a href="https://en.wikipedia.org/wiki/Wiring_(software)">Wiring</a></dd></dl>
+<a class="b" href="../../#arduino">Apri la scheda completa</a>
+<h2>Storia</h2><p>A Ivrea, nel 2005, una scuola di design ha un problema: le schede per far dialogare gli oggetti con il computer costano troppo per gli studenti. Un gruppo di insegnanti e allievi ne costruisce una semplice ed economica, con un linguaggio facile, e regala a tutti i progetti. In pochi anni finisce nelle scuole e nei garage di mezzo mondo. Dal 2025 l'azienda è della statunitense Qualcomm.</p><h2>A cosa serve</h2><p>Serve a far fare qualcosa a un oggetto vero: accendere luci, leggere sensori, muovere motori. Si usa a scuola, nei laboratori e in casa, per robot, stazioni meteo, serre che si annaffiano da sole e prototipi di prodotti nuovi. Si scrive sul computer, si collega la scheda con il cavo USB e da quel momento il programma vive lì dentro, anche senza computer.</p>
+<h2>Pregi</h2><ul><li>Dopo pochi minuti una luce si accende davvero</li><li>Costa poco, e i progetti degli altri si trovano ovunque</li><li>Il programma resta nella scheda e riparte da solo</li></ul><h2>Difetti</h2><ul><li>Oltre al codice bisogna imparare un po' di elettronica</li><li>La scheda classica ha pochissima memoria: 2 KB</li><li>Per trovare gli errori si va spesso a tentativi, scrivendo messaggi al computer</li></ul>
+<h2>Com'è fatto il codice</h2><pre tabindex="0" aria-label="Esempio di codice">// Il primo programma di tutti: il LED lampeggia.
+// La scheda è simulata: sotto leggi che cosa fa.
+
+int volte = 0;
+
+void setup() {  // una volta sola, all'accensione
+  pinMode(LED_BUILTIN, OUTPUT);
+  Serial.begin(9600);
+  Serial.println(&quot;Scheda accesa!&quot;);
+}
+
+void loop() {  // poi questo, all'infinito
+  digitalWrite(LED_BUILTIN, HIGH);  // accende
+  delay(1000);  // aspetta un secondo
+  digitalWrite(LED_BUILTIN, LOW);   // spegne
+  delay(1000);
+
+  volte++;
+  Serial.print(&quot;Lampeggi: &quot;);
+  Serial.println(volte);
+}
+</pre>
+<h2>Curiosità</h2><p><b>Il nome di un bar.</b> I fondatori si trovavano al Bar di Re Arduino, a Ivrea. Il locale si chiama così per Arduino d'Ivrea, re d'Italia nel 1002.</p><p><b>Nato da una tesi.</b> Parte da Wiring, il progetto di tesi del colombiano Hernando Barragán, studente nella stessa scuola di Ivrea.</p><p><b>Una scheda, due nomi.</b> I fondatori litigarono sul marchio, e per un po' fuori dagli Stati Uniti le schede si chiamarono Genuino. Nel 2016 fecero pace.</p><p><b>Copiare è permesso.</b> I progetti della scheda sono pubblici: chiunque può costruirne una uguale e venderla, ma non con il nome Arduino.</p>
+
+<h2>Nella stessa categoria</h2><ul class="g"><li><a href="../logo/">Logo</a></li><li><a href="../scratch/">Scratch</a></li><li><a href="../sonicpi/">Sonic Pi</a></li><li><a href="../brainfuck/">Brainfuck</a></li><li><a href="../holyc/">HolyC</a></li></ul>
+<p><a href="https://it.wikipedia.org/wiki/Arduino_(hardware)">Arduino su Wikipedia</a></p></main></div></body></html>
